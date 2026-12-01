@@ -1,0 +1,131 @@
+# ==============================================================================
+# ShipCrop.com - Hostinger / Apache / LiteSpeed Production Configuration
+# ==============================================================================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Pass Authorization & Session Headers to PHP on Apache/LiteSpeed
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+  RewriteRule .* - [E=HTTP_X_ADMIN_TOKEN:%{HTTP:X-Admin-Token}]
+  RewriteRule .* - [E=HTTP_X_AUTH_TOKEN:%{HTTP:X-Auth-Token}]
+
+  # 1. Force Canonical Domain: non-WWW & HTTPS on Hostinger
+  # Redirect www.shipcrop.com -> https://shipcrop.com
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # Redirect HTTP -> HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # 2. Redirect index.html to Root /
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  # 3. Permanent 301 Redirect for .html URLs to Clean URLs (Except admin.html)
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^.]+)\.html\ HTTP/
+  RewriteCond %{REQUEST_URI} !^/admin\.html$ [NC]
+  RewriteRule ^([^.]+)\.html$ /$1 [R=301,L]
+
+  # 4. Route API Requests to PHP Handler (when Node.js is not active)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^api/(.*)$ api/index.php?endpoint=$1 [QSA,L]
+
+  # 5. Clean Friendly URLs for Marketplace Tools
+  RewriteRule ^amazon-shipping-label-cropper/?$ amazon-shipping-label-cropper.html [L]
+  RewriteRule ^flipkart-shipping-label-cropper/?$ flipkart-shipping-label-cropper.html [L]
+  RewriteRule ^meesho-shipping-label-cropper/?$ meesho-shipping-label-cropper.html [L]
+  RewriteRule ^healthmug-shipping-label-cropper/?$ healthmug-shipping-label-cropper.html [L]
+
+  # 6. Clean Friendly URLs for PDF Tools Suite
+  RewriteRule ^tracking/?$ tracking.html [L]
+  RewriteRule ^tracking-center/?$ tracking.html [L]
+  RewriteRule ^orderflow/?$ orderflow.html [L]
+  RewriteRule ^tools/?$ tools.html [L]
+  RewriteRule ^merge-pdf/?$ merge-pdf.html [L]
+  RewriteRule ^split-pdf/?$ split-pdf.html [L]
+  RewriteRule ^remove-pdf-pages/?$ remove-pdf-pages.html [L]
+  RewriteRule ^pdf-to-image/?$ pdf-to-image.html [L]
+  RewriteRule ^image-to-pdf/?$ image-to-pdf.html [L]
+
+  # 7. Clean Friendly URLs for General Pages
+  RewriteRule ^admin/?$ admin.html [L]
+  RewriteRule ^contact/?$ contact.html [L]
+  RewriteRule ^about/?$ about.html [L]
+  RewriteRule ^privacy/?$ privacy.html [L]
+  RewriteRule ^terms/?$ terms.html [L]
+
+  # 8. Fallback Clean URL rule
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^([^\.]+)$ $1.html [NC,L]
+</IfModule>
+
+# Custom Error 404 Handler
+ErrorDocument 404 /404.html
+
+# 9. Prevent Directory Browsing
+Options -Indexes
+
+# 10. Protect Server Configuration, Database Credentials and Private Storage from Direct Download
+<FilesMatch "^(config\.php|db\.php|schema\.sql|messages\.json|admin\.json|admin_sessions\.json|admin_attempts\.json)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order Allow,Deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Block access to data directory
+RewriteRule ^data(/.*)?$ - [F,L,NC]
+
+# 11. Accurate MIME Types
+<IfModule mod_mime.c>
+  AddType application/javascript          js mjs
+  AddType text/css                        css
+  AddType image/svg+xml                   svg svgz
+  AddType application/json                json
+  AddType application/pdf                 pdf
+  AddType application/wasm                wasm
+  AddType image/webp                      webp
+</IfModule>
+
+# 12. Gzip & Deflate Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+  AddOutputFilterByType DEFLATE application/javascript application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# 13. Cache Control: Instant Refresh for HTML/JSON, Fast Cache for Static Assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType application/pdf "access plus 1 month"
+</IfModule>
+
+# 14. Security & Performance Headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  
+  # Ensure live updates are never cached in browser
+  <FilesMatch "\.(html|json)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
