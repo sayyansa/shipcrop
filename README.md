@@ -26,8 +26,9 @@ This repository holds the website's deploy tree (HTML, CSS, JS, PHP API) as of 2
 
 ## Not included in this snapshot
 
-- **Binary assets**: marketplace logos, favicon, preview images, and the vendor PDF fonts/CMaps (`vendor/cmaps/*.bcmap`, `vendor/standard_fonts/*.pfb` / `*.ttf`). These live on the web server and in the local deploy package; the GitHub snapshot channel used for this upload accepts UTF-8 text files only.
 - **`data/` and `messages.json`**: live customer data and support chats — never committed.
+
+Binary assets (marketplace logos, favicon, preview images, the ShipCrop logo, and the vendor PDF fonts/CMaps) were uploaded separately on 2026-12-02 — the repository now contains the complete deploy tree except live data.
 
 ## Server configuration
 
