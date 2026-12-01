@@ -1838,7 +1838,12 @@ class LabelDetector {
           const minY = Math.min(...labelTextItems.map(it => it.transform[5] - (it.height || 9.0)));
           lowestLabelTextY = Math.min(lowestLabelTextY, minY);
         }
-        const maskTopY = Math.min(562.0 * scaleY, lowestLabelTextY - 6.0 * scaleY);
+        const rawMaskTopY = Math.min(562.0 * scaleY, lowestLabelTextY - 6.0 * scaleY);
+        // Leak guard: the white mask must fully cover the invoice's first row right
+        // below the dotted line (it previously stopped ~26 pt short, leaving a thin
+        // strip of invoice text visible). Raise the mask top, capped below the
+        // label's own GST line (~592 pt on A4) so label content is never whited out.
+        const maskTopY = Math.min(588.0 * scaleY, rawMaskTopY + 26.0 * scaleY);
 
         const candBox = isPreCropped
           ? { minX: 12.0, maxX: 314.0, minY: 10.0, maxY: 210.0 }
