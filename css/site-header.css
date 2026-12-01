@@ -1,0 +1,901 @@
+/**
+ * ==============================================================================
+ * ShipCrop — Unified Site Header & Navigation Component Stylesheet
+ * Single Authoritative Source of Truth for:
+ * 1. Desktop Navigation Bar (Sticky, Centered, Unified 72px Height)
+ * 2. Brand Identity (38x38px Logo, Brand Name & Tagline)
+ * 3. Nav Links & Active State Pill Highlight (Zero-Shift Rock-Solid Positioning)
+ * 4. Desktop Login Button (#btnDesktopHeaderAuth - Solid Blue Pill)
+ * 5. PDF Tools Mega Menu Dropdown & Search
+ * 6. Mobile Header Actions (Login + 3-line Hamburger Menu)
+ * 7. Mobile Navigation Drawer & Backdrop
+ * ==============================================================================
+ */
+
+/* -------------------------------------------------------------
+ * Global Zero-Shift Scrollbar Stabilizer
+ * Prevents horizontal layout shifts between short and long pages
+ * ------------------------------------------------------------- */
+html {
+  overflow-y: scroll !important;
+  scrollbar-gutter: stable;
+}
+
+@media (max-width: 768px) {
+  html {
+    overflow-y: auto !important;
+    scrollbar-gutter: auto !important;
+  }
+}
+
+/* -------------------------------------------------------------
+ * 1. Site Header Container (Strict 72px Height, Glassmorphism)
+ * ------------------------------------------------------------- */
+.site-header {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: 72px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 4px 16px rgba(0, 0, 0, 0.02) !important;
+  z-index: 1000 !important;
+  box-sizing: border-box !important;
+}
+
+.site-header .container,
+.site-header .header-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  height: 72px !important;
+  margin: 0 !important;
+  padding: 0 28px !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+}
+
+/* -------------------------------------------------------------
+ * 2. Brand Identity (Logo + Name + Tagline) - Fixed Width
+ * ------------------------------------------------------------- */
+.site-header .brand-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  text-decoration: none !important;
+  color: #0f172a !important;
+  user-select: none !important;
+  z-index: 10 !important;
+  height: 38px !important;
+  width: 195px !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.site-header .brand-logo-img {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 8px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.2s ease !important;
+}
+
+.site-header .brand-link:hover .brand-logo-img {
+  transform: scale(1.04) !important;
+}
+
+.site-header .brand-text-block {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  line-height: 1.15 !important;
+}
+
+.site-header .brand-name {
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.025em !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.site-header .brand-tagline {
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  color: #2563eb !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  margin-top: 1px !important;
+}
+
+/* -------------------------------------------------------------
+ * 3. Desktop Navigation (Centered, Zero-Shift Fixed Positions)
+ * ------------------------------------------------------------- */
+@media (min-width: 769px) {
+  .site-header .nav-container {
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 72px !important;
+    width: max-content !important;
+    max-width: calc(100% - 320px) !important;
+    z-index: 5 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header .nav-links {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .site-header .nav-links {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: max-content !important;
+    box-sizing: border-box !important;
+  }
+}
+
+.site-header .nav-links .nav-auth-item,
+.site-header .nav-links #navAuthItem {
+  display: none !important;
+}
+
+.site-header .nav-links li {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .site-header .nav-links {
+    gap: 8px !important;
+  }
+  .site-header .nav-links > li > a {
+    font-size: 13px !important;
+    padding: 0 12px !important;
+  }
+}
+
+/* Base style for nav items: uniform generous pill padding across all pages */
+.site-header .nav-links > li > a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 38px !important;
+  width: auto !important;
+  padding: 0 16px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  border-radius: 9999px !important;
+  text-decoration: none !important;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease !important;
+  background: transparent !important;
+  border: 1.5px solid transparent !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  user-select: none !important;
+  white-space: nowrap !important;
+  white-space: nowrap !important;
+}
+
+.site-header .nav-links > li > a:hover {
+  color: #2563eb !important;
+  background: #f1f5f9 !important;
+  border-color: transparent !important;
+}
+
+/* -------------------------------------------------------------
+ * 4. Active Page Highlight Indicator (Solid Vibrant Blue Pill)
+ * Exactly same 38px height & padding = ZERO layout shift!
+ * ------------------------------------------------------------- */
+.site-header .nav-links > li > a.active,
+.site-header .nav-links > li > a.nav-pill-active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  border: 1.5px solid #2563eb !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3) !important;
+}
+
+.site-header .nav-links > li > a.active:hover,
+.site-header .nav-links > li > a.nav-pill-active:hover {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+
+/* Inactive link base styles (applies to all links including Shipping Labels) */
+.site-header .nav-links > li > a.nav-ecommerce-highlight,
+.site-header .nav-links > li > a.nav-pill-outline {
+  background: transparent !important;
+  border: 1.5px solid transparent !important;
+  color: #334155 !important;
+  font-weight: 600 !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+}
+
+.site-header .nav-links > li > a.nav-ecommerce-highlight:hover,
+.site-header .nav-links > li > a.nav-pill-outline:hover {
+  color: #2563eb !important;
+  background: #f1f5f9 !important;
+  border-color: transparent !important;
+}
+
+/* Shipping labels button — Solid Blue Pill when active */
+.site-header .nav-links > li > a.nav-ecommerce-highlight.active,
+.site-header .nav-links > li > a.nav-ecommerce-highlight.nav-pill-active,
+.site-header .nav-links > li > a.nav-pill-outline.active,
+.site-header .nav-links > li > a.nav-pill-outline.nav-pill-active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: 1.5px solid #2563eb !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* PDF Tools link with chevron */
+.site-header .nav-tools-link .dropdown-chevron {
+  transition: transform 0.2s ease !important;
+  opacity: 0.75 !important;
+}
+
+.site-header .nav-dropdown-item:hover .dropdown-chevron,
+.site-header .nav-dropdown-item.open .dropdown-chevron {
+  transform: rotate(180deg) !important;
+  opacity: 1 !important;
+}
+
+/* -------------------------------------------------------------
+ * 5. Desktop Login Button (#btnDesktopHeaderAuth) - Fixed Right
+ * ------------------------------------------------------------- */
+.site-header .header-desktop-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  margin-left: auto !important;
+  z-index: 10 !important;
+  width: 195px !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  .site-header .header-desktop-actions {
+    display: none !important;
+  }
+}
+
+.desktop-auth-btn,
+#btnDesktopHeaderAuth {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  height: 38px !important;
+  padding: 0 22px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  text-decoration: none !important;
+  user-select: none !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+.desktop-auth-btn:hover,
+#btnDesktopHeaderAuth:hover {
+  background: #1d4ed8 !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+  transform: translateY(-1px) !important;
+  color: #ffffff !important;
+}
+
+.desktop-auth-btn:active,
+#btnDesktopHeaderAuth:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25) !important;
+}
+
+/* When logged in: Green pill with account name */
+.sc-user-logged-in .desktop-auth-btn,
+.sc-user-logged-in #btnDesktopHeaderAuth,
+.desktop-auth-btn.logged-in,
+#btnDesktopHeaderAuth.logged-in {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25) !important;
+}
+
+.sc-user-logged-in .desktop-auth-btn:hover,
+.sc-user-logged-in #btnDesktopHeaderAuth:hover,
+.desktop-auth-btn.logged-in:hover,
+#btnDesktopHeaderAuth.logged-in:hover {
+  background: #15803d !important;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35) !important;
+  color: #ffffff !important;
+}
+
+.sc-user-logged-in .mobile-auth-btn,
+.sc-user-logged-in #btnMobileHeaderAuth,
+.mobile-auth-btn.logged-in,
+#btnMobileHeaderAuth.logged-in {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25) !important;
+}
+
+/* Zero-Flicker Pre-Hydration: Hide fallback 'Login' label while logged in */
+html.sc-user-logged-in .mobile-auth-btn:not(.logged-in) span,
+html.sc-user-logged-in #btnMobileHeaderAuth:not(.logged-in) span,
+html.sc-user-logged-in .desktop-auth-btn:not(.logged-in) .auth-btn-label,
+html.sc-user-logged-in #btnDesktopHeaderAuth:not(.logged-in) .auth-btn-label {
+  display: none !important;
+}
+
+/* -------------------------------------------------------------
+ * 6. Mobile Header Actions (Mobile Only <= 768px)
+ * ------------------------------------------------------------- */
+.site-header .mobile-header-actions {
+  display: none !important;
+  align-items: center !important;
+  gap: 10px !important;
+  z-index: 10 !important;
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    width: 100% !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    box-sizing: border-box !important;
+  }
+
+  .site-header .container,
+  .site-header .header-inner,
+  .site-header .container.header-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    margin: 0 !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+  }
+
+  .site-header .brand-link {
+    width: auto !important;
+    max-width: 170px !important;
+    height: 40px !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  .site-header .brand-logo-img {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .site-header .brand-name {
+    font-size: 17px !important;
+    font-weight: 800 !important;
+  }
+
+  .site-header .brand-tagline {
+    display: none !important;
+  }
+
+  .site-header .mobile-header-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    z-index: 100 !important;
+  }
+
+  .site-header .nav-container {
+    position: absolute !important;
+    left: -9999px !important;
+    top: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .site-header .nav-links {
+    display: none !important;
+  }
+
+  .site-header .header-desktop-actions {
+    display: none !important;
+  }
+}
+
+.mobile-auth-btn,
+#btnMobileHeaderAuth {
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 16px !important;
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  border: none !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2) !important;
+  cursor: pointer !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  text-decoration: none !important;
+  transition: all 0.18s ease !important;
+  box-sizing: border-box !important;
+}
+
+.mobile-auth-btn:hover,
+#btnMobileHeaderAuth:hover {
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+
+.mobile-auth-btn.logged-in,
+#btnMobileHeaderAuth.logged-in {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+
+.nav-toggle-btn,
+#btnNavToggle {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 10px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  transition: all 0.18s ease !important;
+  box-sizing: border-box !important;
+}
+
+.nav-toggle-btn:hover,
+#btnNavToggle:hover {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* -------------------------------------------------------------
+ * 7. Mobile Navigation Drawer & Backdrop (Authoritative Source)
+ * ------------------------------------------------------------- */
+.mobile-nav-backdrop {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  background: rgba(15, 23, 42, 0.5) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  z-index: 100400 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.25s ease !important;
+  display: none !important;
+}
+
+.mobile-nav-backdrop.active,
+body.mobile-nav-open .mobile-nav-backdrop,
+html.mobile-nav-open .mobile-nav-backdrop {
+  display: block !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+@media (max-width: 768px) {
+  .site-header .nav-container {
+    position: absolute !important;
+    left: -9999px !important;
+    top: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .site-header .nav-links {
+    display: none !important;
+  }
+
+  .mobile-nav-menu-panel,
+  #mobileNavMenuPanel {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    margin: 0 !important;
+    width: 320px !important;
+    max-width: 86vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    background: #ffffff !important;
+    box-shadow: -4px 0 28px rgba(15, 23, 42, 0.22) !important;
+    z-index: 100500 !important;
+    transform: translateX(100%) !important;
+    transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.26s !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .mobile-nav-menu-panel.open,
+  .mobile-nav-menu-panel.is-open,
+  #mobileNavMenuPanel.open,
+  #mobileNavMenuPanel.is-open,
+  .site-header .nav-container.open .mobile-nav-menu-panel,
+  .site-header .nav-container.open #mobileNavMenuPanel,
+  body.mobile-nav-open .mobile-nav-menu-panel,
+  body.mobile-nav-open #mobileNavMenuPanel,
+  html.mobile-nav-open .mobile-nav-menu-panel,
+  html.mobile-nav-open #mobileNavMenuPanel {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  /* Active state in mobile menu */
+  .mobile-menu-item {
+    min-height: 48px !important;
+    padding: 12px 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .mobile-menu-title {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+  }
+
+  .mobile-menu-desc {
+    font-size: 13px !important;
+  }
+
+  .mobile-menu-item.active-page {
+    background: #eff6ff !important;
+    border-left: 3px solid #2563eb !important;
+  }
+
+  .mobile-menu-item.active-page .mobile-menu-title {
+    color: #2563eb !important;
+    font-weight: 700 !important;
+  }
+}
+
+
+/* -------------------------------------------------------------
+ * 6. PDF Tools Dropdown Menu (Professional SaaS Flyout)
+ * ------------------------------------------------------------- */
+.site-header .nav-dropdown-item {
+  position: relative !important;
+}
+
+/* Invisible hover bridge to prevent premature closing */
+.site-header .nav-dropdown-item::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 100% !important;
+  left: -20px !important;
+  right: -20px !important;
+  height: 18px !important;
+  background: transparent !important;
+  display: block !important;
+  z-index: 1050 !important;
+}
+
+/* Mega Menu Container */
+.site-header .nav-mega-menu {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(8px) !important;
+  width: 580px !important;
+  max-width: calc(100vw - 32px) !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(226, 232, 240, 0.95) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.12),
+              0 20px 48px -10px rgba(15, 23, 42, 0.08),
+              0 0 0 1px rgba(0, 0, 0, 0.03) !important;
+  padding: 16px 18px 14px !important;
+  box-sizing: border-box !important;
+  z-index: 1100 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Open states */
+.site-header .nav-dropdown-item:hover .nav-mega-menu,
+.site-header .nav-dropdown-item.open .nav-mega-menu,
+.site-header .nav-dropdown-item.is-open .nav-mega-menu {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateX(-50%) translateY(0) !important;
+}
+
+/* Dropdown chevron animation */
+.site-header .nav-dropdown-item:hover .dropdown-chevron,
+.site-header .nav-dropdown-item.open .dropdown-chevron,
+.site-header .nav-dropdown-item.is-open .dropdown-chevron {
+  transform: rotate(180deg) !important;
+  opacity: 1 !important;
+}
+
+/* Hide mobile drawer search and header inside desktop dropdown */
+.site-header .mobile-mega-header,
+.site-header .mobile-mega-search-wrap {
+  display: none !important;
+}
+
+/* Content Wrap */
+.site-header .mega-menu-content-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Group & Category Titles */
+.site-header .mega-group {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.site-header .mega-group-title {
+  display: block !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  color: #64748b !important;
+  margin: 0 4px 6px !important;
+  text-align: left !important;
+  user-select: none !important;
+}
+
+/* 2-Column Tool Grid */
+.site-header .mega-group-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Individual Tool Card Link */
+.site-header .mega-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  padding: 8px 10px !important;
+  min-height: 52px !important;
+  height: auto !important;
+  width: 100% !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  border: 1px solid #f1f5f9 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+}
+
+.site-header .mega-item:hover {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Icon Box */
+.site-header .mega-icon-box {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  border-radius: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.site-header .mega-icon-box svg {
+  display: block !important;
+}
+
+/* Text Content Area */
+.site-header .mega-info {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+  text-align: left !important;
+  line-height: 1.25 !important;
+}
+
+.site-header .mega-item-name-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+
+.site-header .mega-item-name {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.site-header .mega-item:hover .mega-item-name {
+  color: #2563eb !important;
+}
+
+/* Badges */
+.site-header .mega-badge-tag {
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  padding: 1px 6px !important;
+  border-radius: 9999px !important;
+  line-height: 1.3 !important;
+  display: inline-block !important;
+}
+
+.site-header .mega-badge-tag.tag-new {
+  background: #ecfdf5 !important;
+  color: #059669 !important;
+  border: 1px solid #a7f3d0 !important;
+}
+
+/* Tool Description */
+.site-header .mega-item-desc {
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  color: #64748b !important;
+  margin-top: 2px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+/* Footer / View All Link */
+.site-header .mega-footer-bar {
+  margin-top: 10px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid #f1f5f9 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+
+.site-header .mega-view-all-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: #2563eb !important;
+  padding: 6px 16px !important;
+  border-radius: 9999px !important;
+  text-decoration: none !important;
+  background: #eff6ff !important;
+  border: 1px solid #dbeafe !important;
+  transition: all 0.15s ease !important;
+}
+
+.site-header .mega-view-all-link:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #2563eb !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Mobile: Hide desktop mega menu entirely */
+@media (max-width: 768px) {
+  .site-header .nav-mega-menu {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   TRACKING CENTER NAVIGATION LINK (Publicly Visible)
+   ========================================================================== */
+.site-header .mega-item[data-tool-id="tracking"],
+.site-header a[href="tracking.html"],
+a[href="tracking.html"].mega-item,
+#mobMenuItemTracking,
+.mobile-menu-item[href="tracking.html"] {
+  display: flex !important;
+}

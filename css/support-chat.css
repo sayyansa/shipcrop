@@ -1,0 +1,676 @@
+/**
+ * ShipCrop Support Chat — Styles
+ * Sleek, modern floating chat widget, guest login prompt, and responsive panel
+ */
+
+/* ==========================================================================
+   1. FLOATING CHAT BUTTON (Fixed Bottom-Right)
+   ========================================================================== */
+.sc-floating-chat-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.45), 0 4px 12px -2px rgba(15, 23, 42, 0.12);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background-color 0.2s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.sc-floating-chat-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 28px -4px rgba(37, 99, 235, 0.55), 0 6px 16px -2px rgba(15, 23, 42, 0.16);
+}
+
+.sc-floating-chat-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.sc-floating-chat-btn svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2.2;
+  transition: transform 0.2s ease;
+}
+
+.sc-floating-chat-btn .icon-chat-open {
+  display: block;
+}
+
+.sc-floating-chat-btn .icon-chat-close {
+  display: none;
+}
+
+.sc-floating-chat-btn.is-active .icon-chat-open {
+  display: none;
+}
+
+.sc-floating-chat-btn.is-active .icon-chat-close {
+  display: block;
+}
+
+/* Unread Badge */
+.sc-chat-unread-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.5);
+  animation: scBadgePulse 2s infinite ease-in-out;
+}
+
+@keyframes scBadgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* ==========================================================================
+   2. GUEST LOGIN POPUP (Small Modal Dialog)
+   ========================================================================== */
+.sc-chat-guest-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.sc-chat-guest-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sc-chat-guest-card {
+  background: #ffffff;
+  border-radius: 20px;
+  max-width: 360px;
+  width: 100%;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(226, 232, 240, 0.8);
+  transform: translateY(12px) scale(0.96);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.sc-chat-guest-modal.is-open .sc-chat-guest-card {
+  transform: translateY(0) scale(1);
+}
+
+.sc-chat-guest-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #f1f5f9;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sc-chat-guest-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.sc-chat-guest-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #eff6ff;
+  color: #2563eb;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sc-chat-guest-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.sc-chat-guest-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 8px;
+}
+
+.sc-chat-guest-desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #64748b;
+  margin: 0 0 20px;
+}
+
+.sc-chat-guest-login-btn {
+  width: 100%;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  transition: background 0.15s ease, transform 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sc-chat-guest-login-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.sc-chat-guest-cancel-btn {
+  margin-top: 10px;
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.sc-chat-guest-cancel-btn:hover {
+  color: #64748b;
+}
+
+/* ==========================================================================
+   3. USER CHAT WINDOW (Desktop Floating Panel & Mobile Sheet)
+   ========================================================================== */
+.sc-chat-window {
+  position: fixed;
+  bottom: 92px;
+  right: 24px;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  height: 540px;
+  max-height: calc(100vh - 120px);
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 48px -8px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(226, 232, 240, 0.9);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 10000;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.97);
+  transform-origin: bottom right;
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.24s ease;
+}
+
+.sc-chat-window.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* Chat Header */
+.sc-chat-header {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+}
+
+.sc-chat-header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sc-chat-header-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.sc-chat-header-avatar svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sc-chat-header-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.sc-chat-header-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.sc-chat-header-status {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.sc-chat-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+}
+
+.sc-chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sc-chat-close-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.sc-chat-close-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Chat Messages Container */
+.sc-chat-body {
+  flex: 1;
+  padding: 16px 14px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+
+.sc-chat-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sc-chat-body::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+/* Empty State / Welcome message */
+.sc-chat-welcome-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 16px;
+  text-align: center;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.sc-chat-welcome-icon {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.sc-chat-welcome-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.sc-chat-welcome-text {
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+/* Chat Messages */
+.sc-chat-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 82%;
+  word-break: break-word;
+  animation: scMsgFadeIn 0.2s ease-out;
+}
+
+@keyframes scMsgFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sc-chat-msg.is-user {
+  align-self: flex-end;
+}
+
+.sc-chat-msg.is-admin {
+  align-self: flex-start;
+}
+
+.sc-chat-msg-sender {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 3px;
+  padding: 0 4px;
+}
+
+.sc-chat-msg.is-user .sc-chat-msg-sender {
+  text-align: right;
+  color: #2563eb;
+}
+
+.sc-chat-bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  white-space: pre-wrap;
+}
+
+.sc-chat-msg.is-user .sc-chat-bubble {
+  background: #2563eb;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.sc-chat-msg.is-admin .sc-chat-bubble {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.sc-chat-msg-time {
+  font-size: 10.5px;
+  color: #94a3b8;
+  margin-top: 3px;
+  padding: 0 4px;
+}
+
+.sc-chat-msg.is-user .sc-chat-msg-time {
+  text-align: right;
+}
+
+/* Chat Input Bar */
+.sc-chat-footer {
+  padding: 12px 14px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sc-chat-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.sc-chat-textarea {
+  flex: 1;
+  min-height: 42px;
+  max-height: 100px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 13.5px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  line-height: 1.4;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sc-chat-textarea:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+}
+
+.sc-chat-textarea::placeholder {
+  color: #94a3b8;
+}
+
+.sc-chat-send-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+.sc-chat-send-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: scale(1.05);
+}
+
+.sc-chat-send-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.sc-chat-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sc-chat-send-btn svg {
+  width: 18px;
+  height: 18px;
+  transform: translateX(1px);
+}
+
+.sc-chat-char-count {
+  font-size: 10.5px;
+  color: #94a3b8;
+  text-align: right;
+  padding-right: 4px;
+}
+
+.sc-chat-char-count.warning {
+  color: #ef4444;
+  font-weight: 700;
+}
+
+.sc-chat-error-toast {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   4. CONTACT.HTML CARD & HELP SECTION INTEGRATION
+   ========================================================================== */
+.contact-hub-card-chat::before {
+  background: #2563eb !important;
+}
+
+.icon-circle-chat {
+  background: #eff6ff !important;
+  color: #2563eb !important;
+}
+
+.btn-contact-hub-chat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 13px 24px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  transition: background 0.15s ease, transform 0.15s ease;
+  width: 100%;
+}
+
+.btn-contact-hub-chat:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   5. MOBILE RESPONSIVENESS (Never overlap mobile bottom bar)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .sc-floating-chat-btn {
+    /* Sit safely above bottom action footer and mobile bottom navigation bar */
+    bottom: calc(var(--mobile-bottom-nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 72px) !important;
+    right: 14px !important;
+    width: 48px !important;
+    height: 48px !important;
+    z-index: 9999 !important;
+  }
+
+  .sc-floating-chat-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Chat window becomes full screen sheet on mobile */
+  .sc-chat-window {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+    bottom: 0;
+    right: 0;
+    box-shadow: none;
+    z-index: 100000;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    transform: translateY(100%);
+    transform-origin: center bottom;
+  }
+
+  .sc-chat-window.is-open {
+    transform: translateY(0);
+  }
+
+  .sc-chat-header {
+    padding: 14px 16px;
+  }
+
+  .sc-chat-close-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .sc-chat-guest-close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .sc-chat-guest-card {
+    width: calc(100% - 32px);
+    max-width: 380px;
+    margin: 16px;
+  }
+
+  .sc-chat-input {
+    font-size: 16px !important; /* Prevents iOS auto-zoom on input focus */
+  }
+
+  .sc-chat-body {
+    padding: 14px 12px;
+  }
+
+  .sc-chat-footer {
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+}
