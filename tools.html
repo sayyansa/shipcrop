@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KG9V69SM');</script>
+<!-- End Google Tag Manager -->
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5961271293276052" crossorigin="anonymous"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Tools for E-Commerce Sellers — Merge, Split, Crop &amp; Convert | ShipCrop</title>
+  <meta name="description" content="Free in-browser PDF tools for e-commerce sellers. Merge, split, crop shipping label PDFs, remove pages, convert PDF to Image and Image to PDF with zero file uploads.">
+  <link rel="canonical" href="https://shipcrop.com/tools">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ShipCrop">
+  <meta property="og:url" content="https://shipcrop.com/tools">
+  <meta property="og:title" content="PDF Tools for E-Commerce Sellers — Merge, Split, Crop &amp; Convert | ShipCrop">
+  <meta property="og:description" content="Free in-browser PDF utilities for e-commerce sellers: Merge PDF, Split PDF, Crop PDF, Remove Pages, PDF to Image, and Image to PDF with zero file uploads.">
+  <meta property="og:image" content="https://shipcrop.com/assets/shipcrop-logo.jpg">
+  <meta property="og:image:alt" content="ShipCrop — PDF Tools for E-Commerce Sellers">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://shipcrop.com/tools">
+  <meta name="twitter:title" content="PDF Tools for E-Commerce Sellers — Merge, Split, Crop &amp; Convert | ShipCrop">
+  <meta name="twitter:description" content="Free in-browser PDF utilities for e-commerce sellers: Merge, Split, Crop, Convert.">
+  <meta name="twitter:image" content="https://shipcrop.com/assets/shipcrop-logo.jpg">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ShipCrop PDF Tools Suite",
+    "url": "https://shipcrop.com/tools",
+    "description": "Comprehensive, private in-browser PDF suite for e-commerce sellers: Merge, Split, Crop, Remove Pages, PDF to Image, Image to PDF, and OrderFlow.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "featureList": [
+      "OrderFlow PDF Organizer",
+      "Merge PDF Files",
+      "Split PDF Pages",
+      "Crop PDF Labels",
+      "Remove PDF Pages",
+      "Convert PDF to Images",
+      "Convert Images to PDF"
+    ]
+  }
+  </script>
+  
+  <link rel="icon" type="image/png" href="assets/shipcrop-logo.jpg">
+  <link rel="apple-touch-icon" href="assets/shipcrop-logo.jpg">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=20261127_v3.0.0">
+  <link rel="stylesheet" href="css/premium-hero.css?v=20261127_v3.0.0">
+  <link rel="stylesheet" href="css/tools.css?v=20261127_v3.0.0">
+  
+  <!-- Vendor Libraries -->
+  <script src="vendor/pdf-lib.min.js?v=20261127_v3.0.0"></script>
+  <script src="vendor/pdf.min.js?v=20261127_v3.0.0"></script>
+  <script src="vendor/jszip.min.js?v=20261127_v3.0.0"></script>
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
+    }
+  </script>
+  <link rel="stylesheet" href="css/mobile-auth.css?v=20261127_v3.0.0">
+  <!-- Pre-paint Theme Init (Locked Clean Light Theme) -->
+  <script>
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.setAttribute('data-color-mode', 'light');
+    try { localStorage.setItem('shipcrop_theme', 'light'); } catch(e) {}
+  </script>
+    <link rel="stylesheet" href="css/theme.css?v=20261127_v3.0.0">
+  <link rel="stylesheet" href="css/site-header.css?v=20261127_v3.0.0">
+  <!-- Zero-Flicker Session Pre-Hydration -->
+  <script>
+    (function(){
+      try {
+        var raw = localStorage.getItem('shipcrop_auth_user') || localStorage.getItem('shipcrop_user_cache');
+        if (raw) {
+          var u = JSON.parse(raw);
+          if (u && (u.name || u.email)) {
+            document.documentElement.classList.add('sc-user-logged-in');
+            window.__SC_PRELOADED_USER = u;
+          }
+        }
+      } catch(e){}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/support-chat.css?v=20261127_v3.0.0">
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9V69SM"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <!-- Dynamic Announcement Banner -->
+  <div id="announcementBanner" class="announcement-banner hidden"></div>
+
+    <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="ShipCrop Home">
+        <img src="assets/shipcrop-brand-icon.svg" alt="ShipCrop Logo" width="38" height="38" class="brand-logo-img">
+        <div class="brand-text-block">
+          <span class="brand-name">ShipCrop</span>
+          <span class="brand-tagline">SHIPPING LABEL CROPPER</span>
+        </div>
+      </a>
+
+      <!-- Mobile Navigation Actions (Mobile Only <= 768px): Login + 3-Line Hamburger Menu -->
+      <div class="mobile-header-actions">
+        <button type="button" class="mobile-auth-btn" id="btnMobileHeaderAuth" aria-label="Customer Login">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span>Login</span>
+        </button>
+        <button type="button" class="nav-toggle-btn" id="btnNavToggle" aria-label="Toggle Navigation Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Main Desktop Navigation Bar (Always Visible on Desktop) -->
+      <nav class="nav-container" id="mainNavContainer" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <!-- All PDF Tools Dropdown -->
+          <li class="nav-dropdown-item">
+            <a href="tools.html" class="nav-tools-link active nav-pill-active" id="navToolsDropdown" aria-haspopup="true" aria-expanded="false">
+              PDF Tools
+              <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </a>
+            <div class="nav-mega-menu" id="navMegaMenu" aria-labelledby="navToolsDropdown">
+              <!-- Mobile App Panel Header -->
+              <div class="mobile-mega-header">
+                <div class="mobile-mega-header-left">
+                  <span class="mobile-mega-app-badge">ShipCrop Suite</span>
+                  <span class="mobile-mega-title">PDF Tools</span>
+                </div>
+                <button type="button" class="mobile-mega-close-btn" id="btnMobileMegaClose" aria-label="Close PDF Tools Menu">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Mobile Real-time Search Box -->
+              <div class="mobile-mega-search-wrap">
+                <svg class="mobile-mega-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" class="mobile-mega-search-input" id="mobileToolSearchInput" placeholder="Search tools (crop, split, merge, order...)" autocomplete="off" autocapitalize="none" spellcheck="false">
+                <button type="button" class="mobile-mega-search-clear" id="mobileToolSearchClear" style="display: none;" aria-label="Clear Search">&times;</button>
+              </div>
+
+              <!-- Scrollable Tools List / Desktop Grid -->
+              <div class="mega-menu-content-wrap">
+                <!-- Group 1: Shipping & E-Commerce -->
+                <div class="mega-group" data-group="shipping">
+                  <div class="mega-group-title">Shipping &amp; E-Commerce</div>
+                  <div class="mega-group-grid">
+                    <a href="tracking.html" class="mega-item" data-tool-id="tracking" data-keywords="tracking center shiprocket shipmozo awb order id courier status delivery">
+                      <div class="mega-icon-box" style="background: #EFF6FF; color: #2563EB;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                      </div>
+                      <div class="mega-info">
+                        <div class="mega-item-name-wrap">
+                          <span class="mega-item-name">Tracking Center</span>
+                          <span class="mega-badge-tag tag-new">New</span>
+                        </div>
+                        <span class="mega-item-desc">Track Shiprocket &amp; Shipmozo orders</span>
+                      </div>
+                    </a>
+
+                    <a href="orderflow.html" class="mega-item" data-tool-id="orderflow" data-keywords="orderflow courier shipping orders invoices organize delhivery dtdc ekart xpressbees ats flipkart amazon meesho group">
+                      <div class="mega-icon-box" style="background: #EFF6FF; color: #2563EB;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.55" y2="4.24"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                      </div>
+                      <div class="mega-info">
+                        <div class="mega-item-name-wrap">
+                          <span class="mega-item-name">OrderFlow</span>
+                          <span class="mega-badge-tag tag-new">Auto</span>
+                        </div>
+                        <span class="mega-item-desc">Group orders &amp; invoices by courier</span>
+                      </div>
+                    </a>
+
+                    <a href="tools.html?tool=crop" class="mega-item" data-tool-id="crop" data-keywords="crop custom shipping thermal 4x6 4*6 crop pdf margins meesho courier flipkart amazon">
+                      <div class="mega-icon-box" style="background: #EFF6FF; color: #2563EB;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"></path><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"></path></svg>
+                      </div>
+                      <div class="mega-info">
+                        <span class="mega-item-name">Crop PDF</span>
+                        <span class="mega-item-desc">Thermal 4x6, Meesho &amp; custom crop</span>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Group 2: Organize & Edit -->
+                <div class="mega-group" data-group="organize">
+                  <div class="mega-group-title">Organize &amp; Edit</div>
+                  <div class="mega-group-grid">
+                    <a href="tools.html?tool=merge" class="mega-item" data-tool-id="merge" data-keywords="merge combine join unite append pdf documents multiple">
+                      <div class="mega-icon-box" style="background: #F0FDF4; color: #16A34A;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                      </div>
+                      <div class="mega-info">
+                        <span class="mega-item-name">Merge PDF</span>
+                        <span class="mega-item-desc">Combine multiple files into one</span>
+                      </div>
+                    </a>
+
+                    <a href="tools.html?tool=split" class="mega-item" data-tool-id="split" data-keywords="split extract separate cut divide break pdf pages ranges">
+                      <div class="mega-icon-box" style="background: #FFFBEB; color: #D97706;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+                      </div>
+                      <div class="mega-info">
+                        <span class="mega-item-name">Split PDF</span>
+                        <span class="mega-item-desc">Separate pages or extract ranges</span>
+                      </div>
+                    </a>
+
+                    <a href="tools.html?tool=remove" class="mega-item" data-tool-id="remove" data-keywords="remove delete erase cut unwanted pages from pdf document">
+                      <div class="mega-icon-box" style="background: #FEF2F2; color: #DC2626;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                      </div>
+                      <div class="mega-info">
+                        <span class="mega-item-name">Remove Pages</span>
+                        <span class="mega-item-desc">Delete selected pages from PDF</span>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Group 3: Convert & Export -->
+                <div class="mega-group" data-group="convert">
+                  <div class="mega-group-title">Convert &amp; Export</div>
+                  <div class="mega-group-grid">
+                    <a href="tools.html?tool=pdf2img" class="mega-item" data-tool-id="pdf2img" data-keywords="pdf to image jpg png export convert high res pictures">
+                      <div class="mega-icon-box" style="background: #F5F3FF; color: #7C3AED;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                      </div>
+                      <div class="mega-info">
+                        <span class="mega-item-name">PDF to Image</span>
+                        <span class="mega-item-desc">Export pages as PNG or JPG</span>
+                      </div>
+                    </a>
+
+                    <a href="tools.html?tool=img2pdf" class="mega-item" data-tool-id="img2pdf" data-keywords="image to pdf photos pictures convert jpg png to single document">
+                      <div class="mega-icon-box" style="background: #EEF2FF; color: #4F46E5;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><circle cx="10" cy="13" r="2"></circle><path d="m20 17-1.09-1.09a2 2 0 0 0-2.82 0L10 22"></path></svg>
+                      </div>
+                      <div class="mega-info">
+                        <span class="mega-item-name">Image to PDF</span>
+                        <span class="mega-item-desc">Convert images into single PDF</span>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Footer with Direct View-All Link -->
+              <div class="mega-footer-bar">
+                <a href="tools.html" class="mega-view-all-link">
+                  <span>View All PDF Tools</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li><a href="index.html#ecommerceSection" class="nav-ecommerce-highlight">Shipping Labels</a></li>
+          <li><a href="tracking.html">Tracking Center</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Mobile App-Style Navigation Panel (Only Visible <= 768px) -->
+        <div class="mobile-nav-menu-panel" id="mobileNavMenuPanel">
+          <div class="mobile-menu-header-bar">
+            <span class="mobile-menu-badge">ShipCrop Navigation</span>
+            <button type="button" class="mobile-menu-close-icon" id="btnMobileNavClose" aria-label="Close Navigation Menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+
+          <div class="mobile-menu-list">
+            <a href="index.html" class="mobile-menu-item" id="mobMenuItemHome">
+              <div class="mobile-menu-icon" style="background: #EFF6FF; color: #2563EB;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+              </div>
+              <div class="mobile-menu-text">
+                <span class="mobile-menu-title">Home</span>
+                <span class="mobile-menu-desc">Main cropper &amp; shipping workspace</span>
+              </div>
+              <svg class="mobile-menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+
+            <a href="tracking.html" class="mobile-menu-item" id="mobMenuItemTracking">
+              <div class="mobile-menu-icon" style="background: #EFF6FF; color: #2563EB;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+              </div>
+              <div class="mobile-menu-text">
+                <span class="mobile-menu-title">Tracking Center</span>
+                <span class="mobile-menu-desc">Shiprocket &amp; multi-courier tracking</span>
+              </div>
+              <svg class="mobile-menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+
+            <a href="orderflow.html" class="mobile-menu-item" id="mobMenuItemOrderFlow">
+              <div class="mobile-menu-icon" style="background: #F0FDF4; color: #16A34A;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16.5 9.4 7.55 4.24"></polyline><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              </div>
+              <div class="mobile-menu-text">
+                <span class="mobile-menu-title">OrderFlow</span>
+                <span class="mobile-menu-desc">Group orders &amp; invoices by courier</span>
+              </div>
+              <svg class="mobile-menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+
+                        <a href="tools.html" class="mobile-menu-item" id="mobMenuItemTools">
+              <div class="mobile-menu-icon" style="background: #EFF6FF; color: #2563EB;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              </div>
+              <div class="mobile-menu-text">
+                <span class="mobile-menu-title">PDF Tools</span>
+                <span class="mobile-menu-desc">Merge, Split, Remove, Convert</span>
+              </div>
+              <svg class="mobile-menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+
+            <a href="index.html#ecommerceSection" class="mobile-menu-item" id="mobMenuItemShippingLabels">
+              <div class="mobile-menu-icon" style="background: #FFFBEB; color: #D97706;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              </div>
+              <div class="mobile-menu-text">
+                <span class="mobile-menu-title">Shipping Labels</span>
+                <span class="mobile-menu-desc">Amazon, Flipkart, Meesho &amp; more</span>
+              </div>
+              <svg class="mobile-menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+
+            <a href="contact.html" class="mobile-menu-item" id="mobMenuItemContact">
+              <div class="mobile-menu-icon" style="background: #F1F5F9; color: #475569;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              </div>
+              <div class="mobile-menu-text">
+                <span class="mobile-menu-title">Contact</span>
+                <span class="mobile-menu-desc">Support &amp; layout requests</span>
+              </div>
+              <svg class="mobile-menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Desktop Auth Button (Strict Blue Pill) -->
+      <div class="header-desktop-actions">
+        <button type="button" class="desktop-auth-btn" id="btnDesktopHeaderAuth" aria-label="Customer Login">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="auth-btn-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="auth-btn-label">Login</span>
+        </button>
+      </div>
+          <!-- Instant Zero-Flicker Mobile & Desktop Auth Pre-Hydration -->
+      <script>
+        (function () {
+          try {
+            var u = window.__SC_PRELOADED_USER;
+            if (!u) {
+              var raw = localStorage.getItem('shipcrop_auth_user') || localStorage.getItem('shipcrop_user_cache');
+              if (raw) u = JSON.parse(raw);
+            }
+            if (u && (u.name || u.email)) {
+              var fName = (u.name || 'User').split(' ')[0];
+              var mob = document.getElementById('btnMobileHeaderAuth');
+              if (mob) {
+                mob.classList.add('logged-in');
+                mob.innerHTML = '<div class="auth-btn-avatar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div><span class="auth-btn-name">' + fName + '</span>';
+                mob.title = 'Signed in as ' + (u.email || '');
+              }
+              var desk = document.getElementById('btnDesktopHeaderAuth');
+              if (desk) {
+                desk.classList.add('logged-in');
+                desk.innerHTML = '<div class="auth-btn-avatar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div><span class="auth-btn-name">' + fName + '</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left:2px; opacity:0.7;"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+                desk.title = 'Signed in as ' + (u.email || '');
+              }
+            }
+          } catch (e) {}
+        })();
+      </script>
+    </div>
+  </header>
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+
+  <!-- Hero Section -->
+  <section class="tools-hero">
+    <div class="container">
+      <div class="tools-hero-badge">
+        <span>All-in-One Shipping Label &amp; PDF Suite</span>
+      </div>
+      <h1 class="tools-hero-title">PDF Tools</h1>
+      <p class="tools-hero-subtitle">
+        Crop, organize, merge, split, and convert shipping documents effortlessly directly in your browser.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Container -->
+  <main class="container">
+    
+    <!-- Active Tool Breadcrumb Navigation (shown when a specific tool is open) -->
+    <div class="tool-breadcrumb-bar" id="toolBreadcrumbBar" style="display: none;">
+      <div class="tool-breadcrumb-left">
+        <button type="button" class="btn-back-tools" id="btnBackToOverview">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>All PDF Tools</span>
+        </button>
+        <span class="tool-breadcrumb-sep">/</span>
+        <span class="tool-breadcrumb-current" id="toolBreadcrumbCurrent">Tool Workspace</span>
+      </div>
+      <div class="tool-breadcrumb-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span>100% Private In-Browser</span>
+      </div>
+    </div>
+
+    <!-- Tools Overview Cards Hub (Default View on tools.html) -->
+    <section class="tools-overview-hub" id="panelOverview">
+      <div class="tools-hub-grid">
+
+        <!-- Card 1: Crop PDF -->
+        <div class="tool-hub-card" data-tool="crop">
+          <div class="tool-hub-card-header">
+            <div class="tool-hub-icon-wrapper" style="background: #EFF6FF; color: #2563EB;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path></svg>
+            </div>
+            <span class="tool-hub-badge" style="background: #EFF6FF; color: #2563EB;">Thermal 4×6</span>
+          </div>
+          <h2 class="tool-hub-title">Crop PDF</h2>
+          <p class="tool-hub-desc">Crop shipping labels to 4×6 inch thermal printer format with custom margins. Works for Meesho, Flipkart, Amazon &amp; all couriers.</p>
+          <div class="tool-hub-footer">
+            <span class="tool-hub-action">Open Cropper <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            <span class="tool-hub-pill">High Precision</span>
+          </div>
+        </div>
+
+        <!-- Card 2: OrderFlow Organizer -->
+        <div class="tool-hub-card" data-tool="orderflow">
+          <div class="tool-hub-card-header">
+            <div class="tool-hub-icon-wrapper" style="background: #EEF2FF; color: #4F46E5;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.55" y2="4.24"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            </div>
+            <span class="tool-hub-badge" style="background: #EEF2FF; color: #4F46E5;">Auto Sort</span>
+          </div>
+          <h2 class="tool-hub-title">OrderFlow</h2>
+          <p class="tool-hub-desc">Automatically detect, sort, and organize bulk multi-page invoices &amp; shipping batches by courier (Delhivery, DTDC, Ekart, ATS).</p>
+          <div class="tool-hub-footer">
+            <span class="tool-hub-action">Launch OrderFlow <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            <span class="tool-hub-pill">5 Couriers</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Shipment Tracking Center -->
+        <a href="tracking.html" class="tool-hub-card tool-hub-card-link" data-tool="tracking" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
+          <div class="tool-hub-card-header">
+            <div class="tool-hub-icon-wrapper" style="background: #EFF6FF; color: #2563EB;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+            </div>
+            <span class="tool-hub-badge" style="background: #EFF6FF; color: #2563EB;">Live Status</span>
+          </div>
+          <h2 class="tool-hub-title">Tracking Center</h2>
+          <p class="tool-hub-desc">Upload shipping label PDFs to automatically extract AWBs, track live deliveries (Delhivery, Shadowfax, Ekart via Shipmozo), view original PDFs &amp; scan checkpoints.</p>
+          <div class="tool-hub-footer" style="margin-top: auto;">
+            <span class="tool-hub-action">Open Tracking Center <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            <span class="tool-hub-pill" style="background: #DCFCE7; color: #166534; font-weight: 700;">Live</span>
+          </div>
+        </a>
+
+        <!-- Card 3: Merge PDF -->
+        <div class="tool-hub-card" data-tool="merge">
+          <div class="tool-hub-card-header">
+            <div class="tool-hub-icon-wrapper" style="background: #ECFDF5; color: #059669;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="12" x2="12" y2="18"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            </div>
+            <span class="tool-hub-badge" style="background: #ECFDF5; color: #059669;">Multi-File</span>
+          </div>
+          <h2 class="tool-hub-title">Merge PDF</h2>
+          <p class="tool-hub-desc">Combine multiple shipping label batches, invoices, or document PDFs into a single organized file with easy drag-and-drop reordering.</p>
+          <div class="tool-hub-footer">
+            <span class="tool-hub-action">Merge Files <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            <span class="tool-hub-pill">Instant</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Split PDF -->
+        <div class="tool-hub-card" data-tool="split">
+          <div class="tool-hub-card-header">
+            <div class="tool-hub-icon-wrapper" style="background: #FFFBEB; color: #D97706;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+            </div>
+            <span class="tool-hub-badge" style="background: #FFFBEB; color: #D97706;">Extract</span>
+          </div>
+          <h2 class="tool-hub-title">Split PDF</h2>
+          <p class="tool-hub-desc">Extract specific label pages, burst large multi-order files into single labels, or split documents by custom page intervals.</p>
+          <div class="tool-hub-footer">
+            <span class="tool-hub-action">Split Pages <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            <span class="tool-hub-pill">Page Extract</span>
+          </div>
+        </div>
+
+        <!-- Card 5: Remove Pages -->
+        <div class="tool-hub-card" data-tool="remove">
+          <div class="tool-hub-card-header">
+            <div class="tool-hub-icon-wrapper" style="background: #FFF1F2; color: #E11D48;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </div>
+            <span class="tool-hub-badge" style="background: #FFF1F2; color: #E11D48;">Delete</span>
+          </div>
+          <h2 class="tool-hub-title">Remove Pages</h2>
+          <p class="tool-hub-desc">Quickly remove unwanted duplicate invoices, tax manifests, summary pages, or blank sheets with visual thumbnail selection.</p>
+          <div class="tool-hub-footer">
+            <span class="tool-hub-action">Remove Pages <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            <span class="tool-hub-pill">Visual Selection</span>
+          </div>
+        </div>
+
+        <!-- Card 6: PDF to Image -->
+        <div class="tool-hub-card" data-tool="pdf2img">
+          <div class="tool-hub-card-header">
+            <div class="tool-hub-icon-wrapper" style="background: #FAF5FF; color: #7C3AED;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </div>
+            <span class="tool-hub-badge" style="background: #FAF5FF; color: #7C3AED;">JPG &amp; PNG</span>
+          </div>
+          <h2 class="tool-hub-title">PDF to Image</h2>
+          <p class="tool-hub-desc">Convert PDF shipping labels and invoice pages into high-resolution JPG or PNG images with crisp text and barcodes.</p>
+          <div class="tool-hub-footer">
+            <span class="tool-hub-action">Convert to Image <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            <span class="tool-hub-pill">Lossless</span>
+          </div>
+        </div>
+
+        <!-- Card 7: Image to PDF -->
+        <div class="tool-hub-card" data-tool="img2pdf">
+          <div class="tool-hub-card-header">
+            <div class="tool-hub-icon-wrapper" style="background: #F0FDFA; color: #0D9488;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><circle cx="10" cy="13" r="1.5"></circle><polyline points="18 18 14 14 8 18"></polyline></svg>
+            </div>
+            <span class="tool-hub-badge" style="background: #F0FDFA; color: #0D9488;">Photos</span>
+          </div>
+          <h2 class="tool-hub-title">Image to PDF</h2>
+          <p class="tool-hub-desc">Convert camera photos, scanned invoice receipts, or barcode screenshots into a single print-ready PDF document.</p>
+          <div class="tool-hub-footer">
+            <span class="tool-hub-action">Create PDF <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            <span class="tool-hub-pill">Multi-Photo</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TOOL 1: ORDERFLOW PDF LAUNCHER
+         ====================================================================== -->
+    <section class="tool-workspace-card tool-panel" id="panelOrderflow" style="display: none;">
+      <div class="tool-header-block">
+        <div class="tool-title-group">
+          <div class="tool-icon-large" style="background: #EFF6FF; color: #2563EB;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.55" y2="4.24"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></div>
+          <div class="tool-title-text">
+            <h2>OrderFlow - Courier &amp; Order Organizer</h2>
+            <p>Organize shipping label and invoice orders by courier without modifying original files.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="of-launcher-box">
+        <div class="of-launcher-courier-badges">
+          <span class="of-courier-pill">Delhivery</span>
+          <span class="of-courier-pill">DTDC</span>
+          <span class="of-courier-pill">Ekart</span>
+          <span class="of-courier-pill">XpressBees</span>
+          <span class="of-courier-pill">Amazon ATS</span>
+        </div>
+        <h3 class="of-launcher-title">Automatic Courier Separation</h3>
+        <p class="of-launcher-desc">
+          Upload multi-page invoices and shipping orders to automatically group them into organized PDFs per courier.
+        </p>
+        <a href="orderflow.html" class="btn-action-primary of-launcher-cta">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          Open OrderFlow Workspace
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TOOL 2: MERGE PDF (REDESIGNED APPLE-INSPIRED EXPERIENCE)
+         ====================================================================== -->
+    <section class="tool-workspace-card tool-panel merge-redesign-panel" id="panelMerge" style="display: none;">
+      <!-- Header -->
+      <div class="tool-header-block merge-header-clean">
+        <div class="tool-title-group">
+          <div class="tool-icon-large merge-brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="12" x2="12" y2="18"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+          </div>
+          <div class="tool-title-text">
+            <h2>Merge PDF Files</h2>
+            <p>Combine multiple PDF files into one document in your exact preferred order.</p>
+          </div>
+        </div>
+
+        <!-- Workflow Step Flow -->
+        <div class="merge-step-flow" aria-label="Merge Workflow Steps">
+          <span class="step-pill active" id="mergeStepPill1"><span class="step-pill-num">1</span> Add PDFs</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="mergeStepPill2"><span class="step-pill-num">2</span> Arrange Order</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="mergeStepPill3"><span class="step-pill-num">3</span> Merge &amp; Download</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Upload Dropzone -->
+      <div class="tools-dropzone merge-dropzone-apple" id="mergeDropzone">
+        <div class="merge-dropzone-icon-circle">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+        </div>
+        <div class="dropzone-title">Upload PDF Files to Merge</div>
+        <div class="dropzone-subtitle">Drag and drop multiple PDF files here, or click to browse</div>
+        <button type="button" class="btn-select-file merge-btn-upload" onclick="document.getElementById('mergeFileInput').click()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Select PDF Files
+        </button>
+        <input type="file" id="mergeFileInput" accept="application/pdf,.pdf" multiple style="display: none;">
+        <div class="merge-dropzone-badges">
+          <span class="merge-badge-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> 100% Client-Side Processing</span>
+          <span class="merge-badge-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg> Zero Server Uploads</span>
+        </div>
+      </div>
+
+      <!-- Step 2: File List & Arrangement Section (Active when files loaded) -->
+      <div id="mergeFileListSection" style="display: none;">
+        <!-- File summary card -->
+        <div class="merge-file-info-card">
+          <div class="merge-file-left">
+            <div class="merge-file-pdf-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="12" x2="12" y2="18"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            </div>
+            <div class="merge-file-meta">
+              <div class="merge-filename">Selected Files (<span id="mergeFileCount">0</span>)</div>
+              <div class="merge-file-subtext">
+                <span class="merge-file-badge"><span id="mergeTotalPages">0</span> Total Pages</span>
+                <span class="merge-file-dot">&bull;</span>
+                <span id="mergeTotalSize">0 KB</span>
+              </div>
+            </div>
+          </div>
+          <div class="merge-file-actions">
+            <button type="button" class="btn-ctrl-add" id="mergeAddMoreBtn" title="Add more PDF files without removing current selection">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add PDF
+            </button>
+            <button type="button" class="btn-ctrl-replace" id="mergeReplaceBtn" title="Replace current PDF selection with a new file">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Replace
+            </button>
+            <button type="button" class="btn-ctrl-clear" id="mergeClearAllBtn" title="Clear all files and reset workspace">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              Clear All
+            </button>
+            <input type="file" id="mergeReplaceInput" accept="application/pdf,.pdf" multiple style="display: none;">
+          </div>
+        </div>
+
+        <!-- Instructional tip banner -->
+        <div class="merge-hint-banner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span>Use the arrow buttons to arrange your PDFs. Documents will be merged in top-to-bottom sequence.</span>
+        </div>
+
+        <!-- Reorderable List of Files -->
+        <div class="merge-items-sortable-list" id="mergeItemsContainer"></div>
+      </div>
+
+      <!-- Sticky Action Bar -->
+      <div class="merge-sticky-action-bar" id="mergeActionBar" style="display: none;">
+        <div class="merge-action-bar-left">
+          <button type="button" class="merge-action-secondary-btn" id="mergeClearSectionBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            Clear All
+          </button>
+          <button type="button" class="merge-action-secondary-btn" onclick="document.getElementById('mergeFileInput').click()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add More Files
+          </button>
+          <div class="merge-summary-pill-group">
+            <span class="merge-summary-label">Merge Output:</span>
+            <span class="merge-summary-value" id="mergeBottomSummaryTag">1 Combined PDF</span>
+          </div>
+        </div>
+        <div class="merge-action-bar-right">
+          <button type="button" class="merge-action-primary-btn" id="mergeDownloadBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span id="mergeDownloadBtnText">Merge &amp; Download PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TOOL 3: REMOVE PDF PAGES (REDESIGNED APPLE-INSPIRED EXPERIENCE)
+         ====================================================================== -->
+    <section class="tool-workspace-card tool-panel remove-redesign-panel" id="panelRemove" style="display: none;">
+      <!-- Header -->
+      <div class="tool-header-block remove-header-clean">
+        <div class="tool-title-group">
+          <div class="tool-icon-large remove-brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+          </div>
+          <div class="tool-title-text">
+            <h2>Remove PDF Pages</h2>
+            <p>Select pages to delete or keep, then download your clean updated PDF.</p>
+          </div>
+        </div>
+
+        <!-- Workflow Step Flow -->
+        <div class="remove-step-flow" aria-label="Remove Pages Workflow Steps">
+          <span class="step-pill active" id="removeStepPill1"><span class="step-pill-num">1</span> Upload PDF</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="removeStepPill2"><span class="step-pill-num">2</span> Select Pages</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="removeStepPill3"><span class="step-pill-num">3</span> Remove &amp; Download</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Upload Dropzone -->
+      <div class="tools-dropzone remove-dropzone-apple" id="removeDropzone">
+        <div class="remove-dropzone-icon-circle">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+        </div>
+        <div class="dropzone-title">Upload PDF to Remove Pages</div>
+        <div class="dropzone-subtitle">Drag and drop your PDF here, or click to browse files</div>
+        <button type="button" class="btn-select-file remove-btn-upload" onclick="document.getElementById('removeFileInput').click()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Select PDF File
+        </button>
+        <input type="file" id="removeFileInput" accept="application/pdf,.pdf" style="display: none;">
+        <div class="remove-dropzone-badges">
+          <span class="remove-badge-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> 100% Client-Side Processing</span>
+          <span class="remove-badge-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg> Zero Server Uploads</span>
+        </div>
+      </div>
+
+      <!-- Step 2: Interactive Workspace Section -->
+      <div id="removeWorkspaceSection" style="display: none;">
+        <!-- Uploaded File Header Card -->
+        <div class="remove-file-info-card" id="removeFileInfoCard">
+          <div class="remove-file-left">
+            <div class="remove-file-pdf-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            </div>
+            <div class="remove-file-meta">
+              <div class="remove-filename" id="removeFilenameDisplay">document.pdf</div>
+              <div class="remove-file-subtext">
+                <span class="remove-file-badge" id="removePageBadge"><span id="removeTotalCount">0</span> Pages</span>
+                <span class="remove-file-dot">&bull;</span>
+                <span id="removeFileSizeDisplay">0 KB</span>
+              </div>
+            </div>
+          </div>
+          <div class="remove-file-actions">
+            <button type="button" class="btn-ctrl-add" id="removeAddMoreBtn" title="Add more PDF files without removing current selection">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add PDF
+            </button>
+            <button type="button" class="btn-ctrl-replace" id="removeChangeFileBtn" title="Replace current PDF selection with a new file">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Replace
+            </button>
+            <button type="button" class="btn-ctrl-clear" id="removeClearSectionTopBtn" title="Clear all files and reset workspace">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              Clear All
+            </button>
+            <input type="file" id="removeAddMoreInput" accept="application/pdf,.pdf" multiple style="display: none;">
+            <input type="file" id="removeReplaceInput" accept="application/pdf,.pdf" style="display: none;">
+          </div>
+        </div>
+
+        <!-- Mode & Selection Bar (Collapsible on Mobile) -->
+        <div class="remove-simple-controls-bar">
+          <div class="remove-controls-hint">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span>Tap any page below to mark it for removal</span>
+          </div>
+          <div class="remove-controls-btns">
+            <button type="button" class="btn-action-secondary-sm" id="removeSelectAllBtn">Select All</button>
+            <button type="button" class="btn-action-secondary-sm" id="removeClearBtn">Clear</button>
+          </div>
+          <!-- Hidden inputs preserved for JS state -->
+          <div style="display: none;" aria-hidden="true">
+            <button type="button" id="removeBtnModeDelete" data-mode="delete" class="active-danger"></button>
+            <button type="button" id="removeBtnModeKeep" data-mode="keep"></button>
+            <button type="button" id="removeInvertBtn"></button>
+            <input type="text" id="removeRangeInput">
+            <button type="button" id="removeApplyRangeBtn"></button>
+          </div>
+        </div>
+
+        <!-- Status headline -->
+        <div class="remove-hint-banner" id="removeStatusHeadline">
+          <span id="removeSelectedCount" style="color: var(--danger); font-weight: 700;">0</span> of <span id="removeTotalCount">0</span> pages selected for removal (<span id="removeRemainCount">0</span> pages will remain)
+        </div>
+
+        <div id="removeNoticeBanner" class="tool-alert-banner warning" style="display: none; margin-bottom: 16px;"></div>
+
+        <!-- Interactive Thumbnails Grid -->
+        <div class="apple-thumbnails-grid" id="removeThumbnailsGrid"></div>
+
+        <!-- Sticky Action Bar -->
+        <div class="remove-sticky-action-bar" id="removeActionBar">
+          <div class="remove-action-bar-left">
+            <button type="button" class="remove-action-secondary-btn" id="removeClearSectionBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              Clear Section
+            </button>
+          </div>
+          <div class="remove-action-bar-right">
+            <button type="button" class="remove-action-primary-btn" id="removeDownloadBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span id="removeDownloadBtnText">Remove Pages &amp; Download PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ======================================================================
+         TOOL 4: CROP PDF (PROFESSIONAL RESPONSIVE WORKSPACE)
+         ====================================================================== -->
+    <section class="tool-workspace-card tool-panel crop-redesign-panel" id="panelCrop" style="display: none;">
+      <!-- Header -->
+      <div class="tool-header-block crop-header-clean">
+        <div class="tool-title-group">
+          <div class="tool-icon-large crop-brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2v14a2 2 0 0 0 2 2h14"></path>
+              <path d="M18 22V8a2 2 0 0 0-2-2H2"></path>
+            </svg>
+          </div>
+          <div class="tool-title-text">
+            <h2>Crop PDF</h2>
+            <p>Interactive precision PDF cropper with presets, aspect lock, fine-tuning, and multi-file processing.</p>
+          </div>
+        </div>
+
+        <!-- Workflow Step Flow -->
+        <div class="crop-step-flow" aria-label="Crop Workflow Steps">
+          <span class="step-pill active" id="cropStepPill1"><span class="step-pill-num">1</span> Upload PDF</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="cropStepPill2"><span class="step-pill-num">2</span> Adjust Crop</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="cropStepPill3"><span class="step-pill-num">3</span> Preview</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="cropStepPill4"><span class="step-pill-num">4</span> Download</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Upload Dropzone -->
+      <div class="tools-dropzone crop-dropzone-apple" id="cropDropzone">
+        <div class="crop-dropzone-icon-circle">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+        </div>
+        <div class="dropzone-title">Upload PDFs to Crop</div>
+        <div class="dropzone-subtitle">Drag and drop single or multiple PDF files here, or click to browse</div>
+        <button type="button" class="btn-select-file crop-btn-upload" onclick="document.getElementById('cropFileInput').click()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Select PDF Files
+        </button>
+        <input type="file" id="cropFileInput" accept="application/pdf,.pdf" multiple style="display: none;">
+        <div class="crop-dropzone-badges">
+          <span class="crop-badge-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> 100% Client-Side Processing</span>
+          <span class="crop-badge-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg> Multi-File Support</span>
+        </div>
+      </div>
+
+      <!-- Workspace Section (Active after upload) -->
+      <div id="cropWorkspaceSection" style="display: none;">
+        <!-- Uploaded File Header Card & Multi-File Switcher -->
+        <div class="crop-file-info-card" id="cropFileInfoCard">
+          <div class="crop-file-left">
+            <div class="crop-file-pdf-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </div>
+            <div class="crop-file-meta">
+              <div class="crop-filename" id="cropFilenameDisplay">document.pdf</div>
+              <div class="crop-file-subtext">
+                <span class="crop-file-badge" id="cropPageBadge">1 Page</span>
+                <span class="crop-file-dot">&bull;</span>
+                <span id="cropFileSizeDisplay">0 KB</span>
+                <span class="crop-multi-file-badge" id="cropMultiFileCountBadge" style="display: none;">1 of 1 Files</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-File Switcher Selector (when multiple files uploaded) -->
+          <div class="crop-multi-file-selector" id="cropMultiFileContainer" style="display: none;">
+            <label for="cropFileSelectDropdown" style="font-size: 11.5px; font-weight: 700; color: #475569;">Active PDF:</label>
+            <select id="cropFileSelectDropdown" class="crop-file-dropdown"></select>
+          </div>
+
+          <div class="crop-file-actions">
+            <button type="button" class="btn-ctrl-crop-main" id="cropHeaderActionBtn" title="Crop & Download PDF">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Crop &amp; Download PDF</span>
+            </button>
+            <button type="button" class="btn-ctrl-add" id="cropAddMoreFilesBtn" title="Add more PDF files without removing current selection">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add PDF
+            </button>
+            <button type="button" class="btn-ctrl-replace" id="cropChangeFileBtn" title="Replace current PDF selection with a new file">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Replace
+            </button>
+            <button type="button" class="btn-ctrl-clear" id="cropClearSectionBtn" title="Clear all files and reset workspace">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              Clear All
+            </button>
+            <input type="file" id="cropReplaceInput" accept="application/pdf,.pdf" multiple style="display: none;">
+          </div>
+        </div>
+
+        <!-- 2-COLUMN PROFESSIONAL RESPONSIVE CROP WORKSPACE -->
+        <div class="crop-workspace-grid">
+          
+          <!-- LEFT COLUMN: LARGE PDF PREVIEW STAGE -->
+          <div class="crop-workspace-main">
+            <!-- Stage Top Navigation Bar -->
+            <div class="crop-stage-top-bar" id="cropNavBar">
+              <div class="crop-page-nav-controls" id="cropPageNavControls">
+                <button type="button" class="crop-nav-arrow-btn" id="cropPrevPageBtn" title="Previous Page">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <span>Prev</span>
+                </button>
+                <div class="crop-page-indicator">
+                  Page <strong id="cropCurrentPageNum">1</strong> of <span id="cropTotalPageNum">1</span>
+                </div>
+                <button type="button" class="crop-nav-arrow-btn" id="cropNextPageBtn" title="Next Page">
+                  <span>Next</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+                <div class="crop-jump-page-wrap">
+                  <label for="cropJumpPageInput" style="font-size: 11px; color: #64748b; margin-left: 4px;">Jump:</label>
+                  <input type="number" id="cropJumpPageInput" min="1" value="1" class="crop-jump-input" title="Go to specific page">
+                </div>
+              </div>
+
+              <div class="crop-stage-tools-group">
+                <button type="button" class="crop-tool-btn" id="cropRotatePageBtn" title="Rotate page 90° Clockwise">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                  <span>Rotate</span>
+                </button>
+                <div class="crop-dimension-live-pill" id="cropActionSummaryTag">100 × 150 mm</div>
+                <button type="button" class="btn-crop-stage-action" id="cropStageActionBtn" style="display: none;" aria-hidden="true"></button>
+              </div>
+            </div>
+
+            <!-- Large PDF Viewer Canvas with Interactive Draggable Crop Box -->
+            <div class="crop-viewer-stage-container">
+              <div class="crop-viewer-stage" id="cropViewerContainer">
+                <div class="crop-canvas-wrapper" id="cropCanvasWrapper">
+                  <canvas id="cropBaseCanvas"></canvas>
+                  <!-- Draggable Crop Box Overlay with 8 Handles -->
+                  <div id="cropSelectionBox" class="crop-selection-box">
+                    <div class="crop-grid-lines"></div>
+                    <div class="crop-info-tag" id="cropInfoTag">100 × 150 mm</div>
+                    <div class="crop-handle handle-nw" data-handle="nw" title="Resize Top-Left"></div>
+                    <div class="crop-handle handle-n"  data-handle="n"  title="Resize Top"></div>
+                    <div class="crop-handle handle-ne" data-handle="ne" title="Resize Top-Right"></div>
+                    <div class="crop-handle handle-e"  data-handle="e"  title="Resize Right"></div>
+                    <div class="crop-handle handle-se" data-handle="se" title="Resize Bottom-Right"></div>
+                    <div class="crop-handle handle-s"  data-handle="s"  title="Resize Bottom"></div>
+                    <div class="crop-handle handle-sw" data-handle="sw" title="Resize Bottom-Left"></div>
+                    <div class="crop-handle handle-w"  data-handle="w"  title="Resize Left"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Clickable Page Thumbnails Strip -->
+            <div class="crop-thumbnails-section" id="cropThumbnailsSection">
+              <div class="crop-thumbnails-header">
+                <div class="crop-thumbnails-title">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                  Pages (<span id="cropThumbCount">1</span>)
+                </div>
+                <span class="crop-thumbnails-hint">Click thumbnail to switch preview page</span>
+              </div>
+              <div class="crop-thumbnails-scroll-container" id="cropThumbnailsScroll">
+                <div class="pages-thumbnails-grid crop-thumbs-strip" id="cropThumbnailsGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: SETTINGS SIDEBAR (CLEAN SECTIONS) -->
+          <!-- RIGHT COLUMN: STREAMLINED SETTINGS SIDEBAR -->
+          <div class="crop-workspace-sidebar">
+            
+            <!-- 1. PRIMARY ACTION: CROP & DOWNLOAD + PREVIEW & RESET -->
+            <div class="crop-sidebar-card crop-action-card-top">
+              <button type="button" class="crop-btn-primary" id="cropDownloadBtn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span id="cropDownloadBtnText">Crop &amp; Download PDF</span>
+              </button>
+
+              <div class="crop-sub-actions-row">
+                <button type="button" class="crop-btn-secondary" id="cropPreviewBottomBtn" title="Preview cropped output">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <span>Preview</span>
+                </button>
+                <button type="button" class="crop-btn-secondary" id="cropResetBottomBtn" title="Reset crop box to full page">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
+                  <span>Reset</span>
+                </button>
+              </div>
+
+              <!-- Status & Progress -->
+              <div class="crop-status-container" id="cropStatusContainer" style="display: none;">
+                <div class="crop-status-text" id="cropStatusText">Processing...</div>
+                <div class="crop-progress-bar-bg">
+                  <div class="crop-progress-bar-fill" id="cropProgressBar" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. CROP DETECTION & ROTATE -->
+            <div class="crop-sidebar-card">
+              <div class="crop-sidebar-title">
+                <div class="crop-title-with-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                  <span>Crop Mode &amp; Orientation</span>
+                </div>
+              </div>
+              <div class="crop-tool-btn-grid">
+                <button type="button" class="crop-tool-pill-btn primary-tint" id="btnCropQuickAuto" title="Automatically detect document or label borders">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  <span>Auto Detect</span>
+                </button>
+                <button type="button" class="crop-tool-pill-btn" id="cropRotateSidebarBtn" title="Rotate page 90° Clockwise">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                  <span>Rotate 90°</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. ASPECT RATIO (FREE, 4×6, A4) -->
+            <div class="crop-sidebar-card">
+              <div class="crop-sidebar-title">
+                <div class="crop-title-with-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  <span>Aspect Ratio</span>
+                </div>
+                <span class="crop-ratio-active-tag" id="cropCurrentRatioBadge">Free</span>
+              </div>
+              <div class="crop-segmented-ratio-group" id="cropRatioGroup">
+                <button type="button" class="crop-ratio-seg-btn active" data-ratio="free" id="btnCropRatioFree">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                  <span>Free Crop</span>
+                </button>
+                <button type="button" class="crop-ratio-seg-btn" data-ratio="4x6" id="btnCropRatio4x6">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect></svg>
+                  <span>4×6 Thermal</span>
+                </button>
+                <button type="button" class="crop-ratio-seg-btn" data-ratio="healthmug" id="btnCropRatioHealthmug">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="1.5"></rect></svg>
+                  <span>115×163 HM</span>
+                </button>
+                <button type="button" class="crop-ratio-seg-btn" data-ratio="a4" id="btnCropRatioA4">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="1.5"></rect></svg>
+                  <span>A4 Sheet</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. PAGE SELECTION (ALL, CURRENT, CUSTOM) -->
+            <div class="crop-sidebar-card">
+              <div class="crop-sidebar-title">
+                <div class="crop-title-with-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                  <span>Page Selection</span>
+                </div>
+              </div>
+              <div class="crop-scope-options-group">
+                <label class="crop-scope-pill-label">
+                  <input type="radio" name="cropPageScope" value="all" id="cropScopeOptionAll" checked>
+                  <span class="crop-scope-pill-text">All Pages</span>
+                </label>
+                <label class="crop-scope-pill-label">
+                  <input type="radio" name="cropPageScope" value="current" id="cropScopeOptionCurrent">
+                  <span class="crop-scope-pill-text">Current Page</span>
+                </label>
+                <label class="crop-scope-pill-label">
+                  <input type="radio" name="cropPageScope" value="custom" id="cropScopeOptionCustom">
+                  <span class="crop-scope-pill-text">Custom Range</span>
+                </label>
+              </div>
+              <div class="crop-custom-range-wrap" id="cropCustomRangeWrap" style="display: none;">
+                <input type="text" id="cropCustomRangeInput" placeholder="e.g. 1-3, 5, 8" class="crop-range-input">
+                <span class="crop-range-badge" id="cropRangeCountBadge">0 pages</span>
+              </div>
+              <div class="crop-scope-hint-text" id="cropPageSelectionSummary">All pages will be cropped to these exact dimensions</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Sticky Mobile Action Bar -->
+        <div class="crop-sticky-action-bar" id="cropActionBar">
+          <div class="crop-action-bar-left">
+            <button type="button" class="crop-action-secondary-btn" id="cropMobilePreviewBtn" title="Preview Cropped PDF">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>Preview</span>
+            </button>
+            <button type="button" class="crop-action-secondary-btn" id="cropMobileResetBtn" title="Reset Crop Selection">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
+              <span>Reset</span>
+            </button>
+          </div>
+          <div class="crop-action-bar-right">
+            <button type="button" class="crop-action-primary-btn" id="cropMobileDownloadBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span id="cropMobileDownloadBtnText">Crop &amp; Download PDF</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Preview Crop Modal Dialog -->
+      <div class="crop-modal-backdrop" id="cropPreviewModal" style="display: none;">
+        <div class="crop-modal-window">
+          <div class="crop-modal-header">
+            <div class="crop-modal-title-group">
+              <div class="crop-modal-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </div>
+              <div>
+                <div class="crop-modal-title">Cropped Output Preview</div>
+                <div class="crop-modal-sub" id="cropModalDimensionsTag">100 × 150 mm &bull; Lossless Quality</div>
+              </div>
+            </div>
+            <button type="button" class="crop-modal-close-btn" id="cropModalCloseBtn" aria-label="Close Preview">&times;</button>
+          </div>
+          <div class="crop-modal-body">
+            <div class="crop-modal-canvas-frame">
+              <canvas id="cropPreviewCanvas"></canvas>
+            </div>
+          </div>
+          <div class="crop-modal-footer">
+            <div class="crop-modal-nav" id="cropModalNav">
+              <button type="button" class="crop-modal-page-btn" id="cropModalPrevBtn">◀ Prev Page</button>
+              <span id="cropModalPageIndicator">Page 1 of 1</span>
+              <button type="button" class="crop-modal-page-btn" id="cropModalNextBtn">Next Page ▶</button>
+            </div>
+            <div class="crop-modal-actions">
+              <button type="button" class="crop-modal-btn-secondary" id="cropModalBackBtn">Back to Editing</button>
+              <button type="button" class="crop-modal-btn-primary" id="cropModalDownloadBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Crop &amp; Download PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ======================================================================
+         TOOL 5: SPLIT PDF (REDESIGNED APPLE-INSPIRED EXPERIENCE)
+         ====================================================================== -->
+    <section class="tool-workspace-card tool-panel split-redesign-panel" id="panelSplit" style="display: none;">
+      <!-- Header -->
+      <div class="tool-header-block split-header-clean">
+        <div class="tool-title-group">
+          <div class="tool-icon-large split-brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+              <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+              <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <div class="tool-title-text">
+            <h2>Split PDF</h2>
+            <p>Separate specific pages or split ranges into clean, independent PDF documents.</p>
+          </div>
+        </div>
+
+        <!-- Visual Step Flow Pills -->
+        <div class="split-step-flow" aria-label="Split Workflow Steps">
+          <span class="step-pill active" id="splitStepPill1"><span class="step-pill-num">1</span> Upload PDF</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="splitStepPill2"><span class="step-pill-num">2</span> Choose Method</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="splitStepPill3"><span class="step-pill-num">3</span> Split &amp; Download</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Clean Apple-Style Dropzone -->
+      <div class="tools-dropzone split-dropzone-apple" id="splitDropzone">
+        <div class="split-dropzone-icon-wrap">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+        </div>
+        <div class="dropzone-title">Drop your PDF file here</div>
+        <div class="dropzone-subtitle">or select a file from your device to begin splitting</div>
+        <button type="button" class="btn-select-file split-upload-btn" onclick="document.getElementById('splitFileInput').click()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Select PDF File
+        </button>
+        <input type="file" id="splitFileInput" accept="application/pdf,.pdf" style="display: none;">
+        <div class="split-badges-row">
+          <span class="split-safe-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> 100% In-Browser Privacy</span>
+          <span class="split-safe-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Zero Server Uploads</span>
+          <span class="split-safe-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> Instant Lossless Split</span>
+        </div>
+      </div>
+
+      <!-- Main Workspace Section (Revealed when file is loaded) -->
+      <div id="splitWorkspaceSection" style="display: none;">
+        <!-- Uploaded File Info Header Card -->
+        <div class="split-file-card" id="splitFileInfoCard">
+          <div class="split-file-meta-group">
+            <div class="split-pdf-badge-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+            </div>
+            <div class="split-file-details">
+              <div class="split-file-name" id="splitFileNameDisplay">document.pdf</div>
+              <div class="split-file-sub-tags">
+                <span class="split-meta-pill" id="splitPageCountBadge"><strong id="splitDocTotalPages">0</strong> Pages</span>
+                <span class="split-meta-pill" id="splitFileSizeBadge">0 KB</span>
+                <span class="split-meta-pill status-ready">Ready to Split</span>
+              </div>
+            </div>
+          </div>
+          <div class="split-file-actions">
+            <button type="button" class="btn-ctrl-add" id="splitAddPdfBtn" title="Add more PDF files without removing current selection">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add PDF
+            </button>
+            <button type="button" class="btn-ctrl-replace" id="splitChangeFileBtn" title="Replace current PDF selection with a new file">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Replace
+            </button>
+            <button type="button" class="btn-ctrl-clear" id="splitClearSectionBtn" title="Clear all files and reset workspace">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              Clear All
+            </button>
+            <input type="file" id="splitAddMoreInput" accept="application/pdf,.pdf" multiple style="display: none;">
+            <input type="file" id="splitReplaceInput" accept="application/pdf,.pdf" style="display: none;">
+          </div>
+        </div>
+
+        <!-- Step 2: Choose Splitting Method (Clean 2-Option Selector) -->
+        <div class="split-methods-container">
+          <div class="split-section-label">
+            <span>Step 2</span> Choose Splitting Mode
+          </div>
+          <div class="split-methods-grid split-2-options">
+            <!-- Option 1: Split by Page Range -->
+            <label class="split-method-card active" for="splitModeRange" id="splitMethodCardRange">
+              <div class="split-card-header">
+                <input type="radio" name="splitMode" value="range" checked id="splitModeRange" class="split-radio">
+                <div class="split-method-icon-circle blue">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line></svg>
+                </div>
+                <div class="split-method-title">Extract Page Range</div>
+              </div>
+              <p class="split-method-desc">Extract selected pages (e.g. 1-3, 5) into one new PDF document.</p>
+            </label>
+
+            <!-- Option 2: Split Every Page into a Separate PDF -->
+            <label class="split-method-card" for="splitModeAll" id="splitMethodCardAll">
+              <div class="split-card-header">
+                <input type="radio" name="splitMode" value="all" id="splitModeAll" class="split-radio">
+                <div class="split-method-icon-circle green">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                </div>
+                <div class="split-method-title">Split Every Page</div>
+              </div>
+              <p class="split-method-desc">Turn every page into its own individual 1-page PDF file (ZIP download).</p>
+            </label>
+
+            <!-- Hidden custom range radio preserved for JS compatibility -->
+            <div style="display: none;" aria-hidden="true">
+              <input type="radio" name="splitMode" value="custom" id="splitModeCustom">
+              <label id="splitMethodCardCustom"></label>
+              <div id="splitCustomRangesWrapper"><div id="splitCustomRangesList"></div><button type="button" id="splitAddCustomRangeBtn"></button><span id="splitCustomValidationText"></span></div>
+              <button type="button" id="splitPresetAll"></button>
+              <button type="button" id="splitPresetOdd"></button>
+              <button type="button" id="splitPresetEven"></button>
+              <button type="button" id="splitPresetFirstHalf"></button>
+              <button type="button" id="splitPresetReset"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 1 Controls: Single Range Extractor -->
+        <div class="split-config-panel" id="splitRangeInputWrapper">
+          <div class="split-input-row-header">
+            <label for="splitRangeInput" class="split-field-label">Enter Pages to Extract:</label>
+            <span class="split-field-hint">e.g. <code>1-3, 5, 8</code></span>
+          </div>
+          <div class="split-input-group">
+            <input type="text" id="splitRangeInput" placeholder="e.g. 1-3, 5, 8" class="split-text-input">
+          </div>
+          <div class="split-validation-box" id="splitRangeValidationBox">
+            <span class="val-icon">ℹ</span>
+            <span class="val-text" id="splitRangeValidationText">Calculating extraction...</span>
+          </div>
+        </div>
+
+        <!-- Mode 2 Controls: Extract All Pages Notice -->
+        <div class="split-config-panel" id="splitAllNoticeWrapper" style="display: none;">
+          <div class="split-all-banner">
+            <div class="split-all-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="split-all-text">
+              <strong>All-in-One Page Extraction</strong>
+              <p>Every page will be extracted as an individual 1-page PDF file bundled into a single ZIP.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Interactive Thumbnails Preview Section -->
+        <div class="split-thumbnails-section">
+          <div class="split-thumbnails-header">
+            <div>
+              <h3 class="split-thumbnails-title">Page Preview &amp; Selection</h3>
+              <p class="split-thumbnails-subtitle">Pages highlighted in blue will be extracted. Click any page to toggle its selection.</p>
+            </div>
+            <div class="split-thumbnails-summary" id="splitThumbnailsSummaryBadge">
+              <span class="badge-count" id="splitSelectedPagesCountBadge">0 of 0 pages selected</span>
+            </div>
+          </div>
+          <div class="pages-thumbnails-grid split-thumbnails-grid-apple" id="splitThumbnailsGrid"></div>
+        </div>
+
+        <!-- Step 4: Summary Card Before Splitting -->
+        <div class="split-summary-card" id="splitSummaryCard">
+          <div class="summary-col">
+            <span class="summary-label">Selected Pages</span>
+            <strong class="summary-val" id="sumSelectedPagesText">0 pages</strong>
+          </div>
+          <div class="summary-col">
+            <span class="summary-label">Resulting Output</span>
+            <strong class="summary-val highlight" id="sumOutputFilesText">1 PDF File</strong>
+          </div>
+          <div class="summary-col">
+            <span class="summary-label">Delivery Format</span>
+            <strong class="summary-val" id="sumDeliveryFormatText">Direct PDF Download</strong>
+          </div>
+          <div class="summary-col">
+            <span class="summary-label">Original File</span>
+            <strong class="summary-val safe">Unchanged &amp; Intact</strong>
+          </div>
+        </div>
+
+        <!-- Progress Bar (shown during splitting) -->
+        <div class="split-progress-container" id="splitProgressContainer" style="display: none;">
+          <div class="split-progress-header">
+            <span class="split-progress-label" id="splitProgressLabel">Splitting PDF...</span>
+            <span class="split-progress-pct" id="splitProgressPct">0%</span>
+          </div>
+          <div class="split-progress-track">
+            <div class="split-progress-fill" id="splitProgressFill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Step 5: Primary Action Toolbar -->
+        <div class="split-action-bar" id="splitActionBar">
+          <div class="split-bar-left">
+            <button type="button" class="btn-action-secondary" id="splitResetBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+              Reset Selection
+            </button>
+          </div>
+          <div class="split-bar-right">
+            <button type="button" class="btn-split-primary" id="splitDownloadBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+              <span id="splitBtnMainText">Split PDF &amp; Download</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Post-Split Result & Download Center -->
+        <div class="split-result-section" id="splitResultSection" style="display: none;">
+          <div class="split-result-card">
+            <div class="split-result-badge-wrap">
+              <div class="result-check-circle">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+            </div>
+            <h3 class="result-heading">Your PDF is Split &amp; Ready!</h3>
+            <p class="result-subtext" id="splitResultSubtext">All requested pages were split with 100% vector accuracy.</p>
+            
+            <div class="result-buttons-wrap">
+              <button type="button" class="btn-download-primary" id="splitResultPrimaryDownloadBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span id="splitResultPrimaryBtnText">Download PDF</span>
+              </button>
+              <button type="button" class="btn-start-over" id="splitStartOverBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Split Another PDF
+              </button>
+            </div>
+
+            <!-- List of individual files if multiple files generated -->
+            <div class="split-files-list-box" id="splitGeneratedFilesListBox" style="display: none;">
+              <div class="split-files-list-title">Generated Individual Files:</div>
+              <div class="split-files-list-items" id="splitGeneratedFilesListItems"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TOOL 6: PDF TO IMAGE (REDESIGNED APPLE-INSPIRED EXPERIENCE)
+         ====================================================================== -->
+    <section class="tool-workspace-card tool-panel pdf2img-redesign-panel" id="panelPdf2Img" style="display: none;">
+      <!-- Header -->
+      <div class="tool-header-block pdf2img-header-clean">
+        <div class="tool-title-group">
+          <div class="tool-icon-large pdf2img-brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </div>
+          <div class="tool-title-text">
+            <h2>Convert PDF to Images</h2>
+            <p>Export PDF pages as crisp, high-resolution PNG or JPG image files.</p>
+          </div>
+        </div>
+
+        <!-- Workflow Step Flow -->
+        <div class="pdf2img-step-flow" aria-label="PDF to Image Workflow Steps">
+          <span class="step-pill active" id="pdf2ImgStepPill1"><span class="step-pill-num">1</span> Upload PDF</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="pdf2ImgStepPill2"><span class="step-pill-num">2</span> Format &amp; Quality</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="pdf2ImgStepPill3"><span class="step-pill-num">3</span> Preview &amp; Export</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Upload Dropzone -->
+      <div class="tools-dropzone pdf2img-dropzone-apple" id="pdf2ImgDropzone">
+        <div class="pdf2img-dropzone-icon-circle">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </div>
+        <div class="dropzone-title">Upload PDF to Convert to Images</div>
+        <div class="dropzone-subtitle">Drag and drop your PDF here, or click to browse files</div>
+        <div class="dropzone-buttons-group">
+          <button type="button" class="btn-select-file pdf2img-btn-upload" onclick="document.getElementById('pdf2ImgFileInput').click()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            Select PDF File
+          </button>
+        </div>
+        <input type="file" id="pdf2ImgFileInput" accept="application/pdf,.pdf" style="display: none;">
+        <div class="pdf2img-dropzone-badges">
+          <span class="pdf2img-badge-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> 100% Client-Side Processing</span>
+          <span class="pdf2img-badge-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg> Zero Server Uploads</span>
+        </div>
+      </div>
+
+      <!-- Step 2: Interactive Workspace Section -->
+      <div id="pdf2ImgWorkspaceSection" style="display: none;">
+        <!-- Uploaded File Header Card -->
+        <div class="pdf2img-file-info-card" id="pdf2ImgFileInfoCard">
+          <div class="pdf2img-file-left">
+            <div class="pdf2img-file-pdf-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </div>
+            <div class="pdf2img-file-meta">
+              <div class="pdf2img-filename" id="pdf2ImgFilenameDisplay">document.pdf</div>
+              <div class="pdf2img-file-subtext">
+                <span class="pdf2img-file-badge"><span id="pdf2ImgTotalPages">0</span> Pages</span>
+                <span class="pdf2img-file-dot">&bull;</span>
+                <span id="pdf2ImgFileSizeDisplay">0 KB</span>
+              </div>
+            </div>
+          </div>
+          <div class="pdf2img-file-actions">
+            <button type="button" class="btn-ctrl-add" id="pdf2ImgAddMoreBtn" title="Add more PDF files without removing current selection">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add PDF
+            </button>
+            <button type="button" class="btn-ctrl-replace" id="pdf2ImgChangeFileBtn" title="Replace current PDF selection with a new file">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Replace
+            </button>
+            <button type="button" class="btn-ctrl-clear" id="pdf2ImgClearSectionBtn" title="Clear all files and reset workspace">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              Clear All
+            </button>
+            <input type="file" id="pdf2ImgAddMoreInput" accept="application/pdf,.pdf" multiple style="display: none;">
+            <input type="file" id="pdf2ImgReplaceInput" accept="application/pdf,.pdf" style="display: none;">
+          </div>
+        </div>
+
+        <!-- Export Options Card (Collapsible on Mobile) -->
+        <div class="apple-card-panel mobile-collapsible-card" id="pdf2ImgSettingsCollapsible">
+          <div class="apple-panel-title-row mobile-collapsible-header" id="btnTogglePdf2ImgSettings">
+            <div class="apple-panel-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              <span>Image Export Settings</span>
+            </div>
+            <div class="mobile-collapsible-indicator">
+              <span class="collapsible-tag" id="pdf2ImgFormatTag">PNG • 200 DPI</span>
+              <svg class="collapsible-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </div>
+          <div class="mobile-collapsible-body">
+            <div class="apple-options-grid">
+              <div class="apple-select-box">
+                <label for="pdf2ImgFormat">Output Format:</label>
+                <select id="pdf2ImgFormat" class="apple-select-input">
+                  <option value="png" selected>PNG (Lossless Quality)</option>
+                  <option value="jpeg">JPG (Standard Quality)</option>
+                </select>
+              </div>
+              <div class="apple-select-box">
+                <label for="pdf2ImgScale">Image Resolution:</label>
+                <select id="pdf2ImgScale" class="apple-select-input">
+                  <option value="1.5">Standard (150 DPI)</option>
+                  <option value="2.0" selected>High Res (200 DPI)</option>
+                  <option value="3.0">Ultra HD (300 DPI)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thumbnails Grid -->
+        <div class="apple-thumbnails-grid" id="pdf2ImgThumbnailsGrid"></div>
+
+        <!-- Sticky Action Bar -->
+        <div class="pdf2img-sticky-action-bar">
+          <div class="pdf2img-action-bar-left">
+            <button type="button" class="pdf2img-action-secondary-btn" onclick="document.getElementById('pdf2ImgClearSectionBtn').click()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              Clear
+            </button>
+            <div class="pdf2img-summary-pill-group">
+              <span class="pdf2img-summary-label">ZIP Export:</span>
+              <span class="pdf2img-summary-value">All Images Bundled</span>
+            </div>
+          </div>
+          <div class="pdf2img-action-bar-right">
+            <button type="button" class="pdf2img-action-primary-btn" id="pdf2ImgDownloadZipBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download All Images (ZIP)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TOOL 7: IMAGE TO PDF (REDESIGNED APPLE-INSPIRED EXPERIENCE)
+         ====================================================================== -->
+    <section class="tool-workspace-card tool-panel img2pdf-redesign-panel" id="panelImg2Pdf" style="display: none;">
+      <!-- Header -->
+      <div class="tool-header-block img2pdf-header-clean">
+        <div class="tool-title-group">
+          <div class="tool-icon-large img2pdf-brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <circle cx="10" cy="13" r="1.5"></circle>
+              <polyline points="18 18 14 14 8 18"></polyline>
+            </svg>
+          </div>
+          <div class="tool-title-text">
+            <h2>Convert Images to PDF</h2>
+            <p>Combine JPG, PNG, and WebP images into a single organized PDF document.</p>
+          </div>
+        </div>
+
+        <!-- Workflow Step Flow -->
+        <div class="img2pdf-step-flow" aria-label="Image to PDF Workflow Steps">
+          <span class="step-pill active" id="img2PdfStepPill1"><span class="step-pill-num">1</span> Add Images</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="img2PdfStepPill2"><span class="step-pill-num">2</span> Sizing &amp; Order</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="img2PdfStepPill3"><span class="step-pill-num">3</span> Convert &amp; Download</span>
+        </div>
+      </div>
+
+      <!-- Mode Switcher: Upload Images vs Scan Documents (Direct Camera Scanner) -->
+      <div class="img2pdf-mode-switcher" id="img2PdfModeSwitcher" style="display: none !important;">
+        <button type="button" class="img2pdf-mode-btn active" id="btnModeUploadImages" data-mode="upload">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <span>Upload Images</span>
+        </button>
+        <button type="button" class="img2pdf-mode-btn" id="btnModeScanDocs" data-mode="scan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          <span>Scan Documents</span>
+          <span class="scanner-badge-pill">Camera</span>
+        </button>
+      </div>
+
+      <!-- MODE 1: UPLOAD IMAGES VIEW (Desktop & Mobile) -->
+      <div id="img2PdfUploadView">
+        <div class="tools-dropzone img2pdf-dropzone-apple" id="img2PdfDropzone">
+          <div class="img2pdf-dropzone-icon-circle">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <circle cx="10" cy="13" r="1.5"></circle>
+              <polyline points="18 18 14 14 8 18"></polyline>
+            </svg>
+          </div>
+          <div class="dropzone-title">Upload Images to Convert to PDF</div>
+          <div class="dropzone-subtitle">Drag and drop images here, or click to browse (JPG, PNG, WebP)</div>
+          <div class="dropzone-buttons-group">
+            <button type="button" class="btn-select-file img2pdf-btn-upload" onclick="document.getElementById('img2PdfFileInput').click()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Select Images
+            </button>
+            <button type="button" class="btn-take-photo mobile-only-action" id="btnImg2PdfCamera" onclick="document.getElementById('img2PdfCameraInput').click()" title="Take Photo with Camera">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              Take Photo
+            </button>
+          </div>
+          <input type="file" id="img2PdfFileInput" accept="image/*,.png,.jpg,.jpeg,.webp" multiple style="display: none;">
+          <input type="file" id="img2PdfCameraInput" accept="image/*" capture="environment" style="display: none;">
+          <div class="img2pdf-dropzone-badges">
+            <span class="img2pdf-badge-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> 100% Client-Side Processing</span>
+            <span class="img2pdf-badge-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg> Zero Server Uploads</span>
+          </div>
+        </div>
+
+        <div id="img2PdfWorkspaceSection" style="display: none;">
+          <!-- Summary card -->
+          <div class="img2pdf-file-info-card">
+            <div class="img2pdf-file-left">
+              <div class="img2pdf-file-pdf-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              </div>
+              <div class="img2pdf-file-meta">
+                <div class="img2pdf-filename">Selected Images (<span id="img2PdfTotalImages">0</span>)</div>
+                <div class="img2pdf-file-subtext">
+                  <span class="img2pdf-file-badge" id="img2PdfSizingBadge">A4 Portrait</span>
+                  <span class="img2pdf-file-dot">&bull;</span>
+                  <span>Ready to combine</span>
+                </div>
+              </div>
+            </div>
+            <div class="img2pdf-file-actions">
+              <button type="button" class="btn-ctrl-add" id="img2PdfAddMoreBtn" title="Add more images without removing current selection">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Add Images
+              </button>
+              <button type="button" class="btn-ctrl-replace" id="img2PdfReplaceBtn" title="Replace current images with a new selection">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                Replace
+              </button>
+              <button type="button" class="btn-ctrl-clear" id="img2PdfClearSectionBtn" title="Clear all images and reset workspace">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                Clear All
+              </button>
+              <input type="file" id="img2PdfReplaceInput" accept="image/*,.png,.jpg,.jpeg,.webp" multiple style="display: none;">
+            </div>
+          </div>
+
+          <!-- Page Sizing Options Card (Collapsible on Mobile) -->
+          <div class="apple-card-panel mobile-collapsible-card" id="img2PdfSettingsCollapsible">
+            <div class="apple-panel-title-row mobile-collapsible-header" id="btnToggleImg2PdfSettings">
+              <div class="apple-panel-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                <span>Page Layout &amp; Sizing</span>
+              </div>
+              <div class="mobile-collapsible-indicator">
+                <span class="collapsible-tag" id="img2PdfFitTag">Fit to Image</span>
+                <svg class="collapsible-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+            </div>
+            <div class="mobile-collapsible-body">
+              <div class="apple-options-grid">
+                <div class="apple-select-box">
+                  <label for="img2PdfPageFit">Select Page Dimension:</label>
+                  <select id="img2PdfPageFit" class="apple-select-input">
+                    <option value="exact" selected>Fit Exactly to Image (Zero Margins)</option>
+                    <option value="a4_portrait">Standard A4 Portrait</option>
+                    <option value="a4_landscape">Standard A4 Landscape</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hint banner -->
+          <div class="img2pdf-hint-banner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span>Arrange images in your desired page order. Pages will be generated in top-to-bottom sequence.</span>
+          </div>
+
+          <!-- Reorderable List of Images -->
+          <div class="img2pdf-items-sortable-list" id="img2PdfItemsContainer"></div>
+
+          <!-- Sticky Action Bar -->
+          <div class="img2pdf-sticky-action-bar">
+            <div class="img2pdf-action-bar-left">
+              <button type="button" class="img2pdf-action-secondary-btn" onclick="document.getElementById('img2PdfClearSectionBtn').click()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                Clear All
+              </button>
+              <button type="button" class="img2pdf-action-secondary-btn" onclick="document.getElementById('img2PdfFileInput').click()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Add More Images
+              </button>
+              <button type="button" class="img2pdf-action-secondary-btn mobile-only-action" onclick="document.getElementById('img2PdfCameraInput').click()" title="Take another photo with camera">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                Take Photo
+              </button>
+            </div>
+            <div class="img2pdf-action-bar-right">
+              <button type="button" class="img2pdf-action-primary-btn" id="img2PdfDownloadBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Convert &amp; Download PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE 2: SCAN DOCUMENTS VIEW (Mobile Camera Scanner) -->
+      <div id="img2PdfScanView" style="display: none;">
+        
+        <!-- View A: Camera Viewfinder & Real-Time Detection -->
+        <div id="scanCameraContainer" class="scanner-camera-card">
+          <div class="scanner-top-hud">
+            <div class="scanner-status-pill" id="scanStatusBadge">
+              <span class="status-pulse-dot"></span>
+              <span id="scanStatusText">Align document in frame</span>
+            </div>
+            <div class="scanner-hud-actions">
+              <button type="button" class="scanner-hud-btn" id="scanAutoCaptureBtn" title="Auto-Capture: On/Off" style="width: auto; padding: 0 10px; border-radius: 17px; font-size: 11px; font-weight: 700; gap: 4px;">
+                <span class="status-pulse-dot" id="scanAutoCaptureDot" style="width: 6px; height: 6px;"></span>
+                <span id="scanAutoCaptureLabel">Auto</span>
+              </button>
+              <button type="button" class="scanner-hud-btn" id="scanFlipBtn" title="Flip Camera">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0-4.418-3.582-8-8-8s-8 3.582-8 8c0 1.5.4 2.9 1.1 4.1l-2.1 2.1h6v-6l-2.1 2.1C6.3 11.4 6 10.7 6 10c0-3.3 2.7-6 6-6s6 2.7 6 6c0 1.5-.6 2.9-1.6 3.9l1.4 1.4C20.2 13.9 20 12 20 10z"></path></svg>
+              </button>
+              <button type="button" class="scanner-hud-btn" id="scanTorchBtn" title="Toggle Flash/Torch" style="display: none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="scanner-viewport">
+            <video id="scanVideo" autoplay playsinline muted></video>
+            <canvas id="scanDetectionCanvas"></canvas>
+            
+            <div class="scanner-guide-overlay">
+              <div class="guide-corner tl"></div>
+              <div class="guide-corner tr"></div>
+              <div class="guide-corner br"></div>
+              <div class="guide-corner bl"></div>
+            </div>
+
+            <!-- Permission Denied Overlay -->
+            <div class="scanner-permission-denied" id="scanPermissionDenied" style="display: none;">
+              <div class="scanner-permission-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+              </div>
+              <h4>Camera Permission Required</h4>
+              <p>Allow camera permissions in browser settings to scan documents directly, or tap Upload to select photos from your device.</p>
+              <div class="scanner-permission-actions">
+                <button type="button" class="btn-perm-retry" id="btnScanRetryCamera">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                  Try Again
+                </button>
+                <button type="button" class="btn-perm-upload" id="btnScanPermUpload" onclick="document.getElementById('scanCameraFallbackInput').click()">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                  Upload Photo
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="scanner-bottom-hud">
+            <div class="scanner-bottom-col">
+              <button type="button" class="scanner-pill-action" id="scanDonePagesBtn" style="display: none;">
+                <span id="scanCountPill">0</span> Pages &rarr;
+              </button>
+            </div>
+            <div class="scanner-bottom-col center">
+              <button type="button" class="scanner-shutter-btn" id="scanShutterBtn" title="Capture Document">
+                <div class="shutter-inner-circle"></div>
+              </button>
+            </div>
+            <div class="scanner-bottom-col right">
+              <button type="button" class="scanner-fallback-file-btn" onclick="document.getElementById('scanCameraFallbackInput').click()" title="Select photo from library / camera app">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                <span>Upload</span>
+              </button>
+              <input type="file" id="scanCameraFallbackInput" accept="image/*" capture="environment" style="display: none;">
+            </div>
+          </div>
+        </div>
+
+        <!-- View B: Crop & Perspective Correction Screen -->
+        <div id="scanCropContainer" class="scanner-crop-card" style="display: none;">
+          <div class="scanner-section-header">
+            <div class="scanner-header-text">
+              <h3>Crop & Perspective</h3>
+              <p>Auto-detects document edges, crops out background & corrects perspective.</p>
+            </div>
+            <div class="scanner-header-actions">
+              <button type="button" class="btn-action-full-section active" id="scanFullSectionBtn" title="Select 100% full section without cropping">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+                Full Section
+              </button>
+              <button type="button" class="btn-secondary-xs" id="scanAutoDetectBtn" title="Detect document edges">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                Auto Detect
+              </button>
+              <button type="button" id="scanFullImageBtn" style="display: none;">Full Frame</button>
+            </div>
+          </div>
+
+          <div class="crop-interactive-viewport" id="cropCanvasWrapper">
+            <canvas id="scanCropCanvas"></canvas>
+          </div>
+
+          <!-- Realistic Document Scanning Mode Selector (4 Modes) -->
+          <div class="scan-color-mode-bar">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span style="font-size: 11.5px; font-weight: 700; color: #334155;">Document Filter:</span>
+              <div class="scan-mode-toggle-group" id="scanModeToggleGroup">
+                <button type="button" class="scan-mode-toggle-btn active" data-scan-mode="bw" id="btnScanModeBw" title="Clean black text on white background">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"></path></svg>
+                  Black &amp; White
+                </button>
+                <button type="button" class="scan-mode-toggle-btn" data-scan-mode="grayscale" id="btnScanModeGrayscale" title="Clean grayscale document without color cast">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="2" x2="12" y2="22"></line></svg>
+                  Grayscale
+                </button>
+                <button type="button" class="scan-mode-toggle-btn" data-scan-mode="enhanced" id="btnScanModeEnhanced" title="Enhanced colors with shadow reduction & contrast boost">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  Enhanced Color
+                </button>
+                <button type="button" class="scan-mode-toggle-btn" data-scan-mode="original" id="btnScanModeOriginal" title="Original natural photo colors without alterations">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                  Original Color
+                </button>
+              </div>
+            </div>
+            <span class="mode-desc-text" id="scanModeDescText">Crisp high-contrast text &amp; barcodes on clean white paper</span>
+          </div>
+
+          <div class="tool-actions-bar" style="margin-top: 12px;">
+            <button type="button" class="btn-action-secondary" id="scanCropRetakeBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              Retake
+            </button>
+            <button type="button" class="btn-action-primary" id="scanCropConfirmBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Confirm & Save Page
+            </button>
+          </div>
+        </div>
+
+        <!-- View C: Multi-Page Manager & PDF Download Screen -->
+        <div id="scanPagesManager" class="scanner-pages-manager" style="display: none;">
+          <div style="background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 13.5px; font-weight: 800; color: #0f172a;">Scanned Pages:</span>
+              <span class="scanned-count-badge" id="scannedPagesCountBadge">0 Pages</span>
+            </div>
+            <div>
+              <button type="button" class="btn-action-secondary-sm" id="btnScanAddNewPage">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Scan Next Page
+              </button>
+            </div>
+          </div>
+
+          <!-- Page Size Setting for Scanned PDF -->
+          <div class="scan-page-size-selector-row">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <label for="scanPageSizeSelect" style="font-size: 12px; font-weight: 700; color: #334155; margin: 0; white-space: nowrap;">Page Size:</label>
+              <select id="scanPageSizeSelect" class="scan-page-size-dropdown">
+                <option value="auto" selected>Auto (Detected Document Size)</option>
+                <option value="a4">Standard A4 (210 × 297 mm)</option>
+                <option value="a5">Standard A5 (148 × 210 mm)</option>
+                <option value="letter">US Letter (8.5 × 11 in)</option>
+                <option value="legal">US Legal (8.5 × 14 in)</option>
+              </select>
+            </div>
+            <span class="scan-page-size-hint" id="scanPageSizeHint">Original detected proportions preserved without stretching</span>
+          </div>
+
+          <div class="scanned-pages-grid" id="scannedPagesGrid"></div>
+
+          <div class="tool-actions-bar" style="margin-top: 16px;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-action-secondary btn-clear-section" id="scanClearAllPagesBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                Clear All
+              </button>
+              <button type="button" class="btn-action-secondary" id="btnScanAddNewPageBottom">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Add / Scan Page
+              </button>
+            </div>
+            <button type="button" class="btn-action-primary" id="scanDownloadPdfBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download Scanned PDF
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo-link">
+            <img src="assets/shipcrop-brand-icon.svg" alt="ShipCrop Logo" width="36" height="36" class="footer-logo-img">
+            <span class="footer-brand-title">ShipCrop</span>
+          </a>
+          <p class="footer-desc">
+            Fast, private shipping label cropper for online sellers. Crop and organize Amazon, Flipkart, Meesho, and Healthmug labels effortlessly.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div>
+            <h4 class="footer-col-title">Navigation</h4>
+            <ul class="footer-nav">
+              <li><a href="index.html">Cropper Tool</a></li>
+              <li><a href="orderflow.html">OrderFlow Organizer</a></li>
+              <li><a href="tools.html">PDF Tools</a></li>
+              <li><a href="about.html">About ShipCrop</a></li>
+              <li><a href="index.html#howItWorks">How It Works</a></li>
+              <li><a href="index.html#ecommerceSection">Supported Platforms</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Support &amp; Legal</h4>
+            <ul class="footer-nav">
+              <li><a href="index.html#faq">FAQ &amp; Help</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms of Service</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 ShipCrop.com. All rights reserved.</div>
+        <div class="footer-contact-actions" style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+          <a href="mailto:support@shipcrop.com" class="footer-contact-link" title="Email ShipCrop Support" style="display: inline-flex; align-items: center; gap: 7px; color: #475569; text-decoration: none; font-size: 13.5px; font-weight: 600;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>support@shipcrop.com</span>
+          </a>
+          <a href="https://www.instagram.com/shipcrop/" target="_blank" rel="noopener noreferrer" class="footer-contact-link" title="Follow @shipcrop on Instagram" aria-label="Follow ShipCrop on Instagram" style="display: inline-flex; align-items: center; gap: 7px; color: #475569; text-decoration: none; font-size: 13.5px; font-weight: 600;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <span>@shipcrop</span>
+          </a>
+        </div>
+        
+        <div>Shipping label cropper for e-commerce sellers.</div>
+      </div>
+
+      <div class="footer-credit">
+        Designed &amp; Developed by <a href="https://sayyan.in" target="_blank" rel="noopener noreferrer">SAYYAN</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main Tools Logic Script -->
+  <script src="js/tool-lock.js?v=20261127_v3.0.0"></script>
+  <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
+  <script src="js/tools.js?v=20261127_v3.0.0"></script>
+  <script>
+    function applyToolsPageSettings(settings) {
+      if (!settings) return;
+      if (settings.toolLock && window.ToolLock) {
+        window.ToolLock.updateConfig(settings.toolLock);
+      }
+      if (settings.activeTools) {
+        const tabs = document.querySelectorAll('.tool-tab-btn');
+        tabs.forEach(tab => {
+          const tool = tab.getAttribute('data-tool');
+          if (tool && settings.activeTools[tool] === false) {
+            tab.style.display = 'none';
+          } else {
+            tab.style.display = '';
+          }
+        });
+      }
+    }
+    try {
+      const cached = localStorage.getItem('shipcrop_site_settings');
+      if (cached) applyToolsPageSettings(JSON.parse(cached));
+    } catch (e) {}
+
+    function getApiBaseUrl() {
+      if (typeof window !== 'undefined') {
+        if (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '3000')) {
+          return 'http://localhost:3000';
+        }
+      }
+      return '';
+    }
+
+    fetch((getApiBaseUrl() || '') + '/api/site-info?v=' + Date.now(), { cache: 'no-cache' })
+      .then(res => res.json())
+      .then(info => { if (info && info.success) applyToolsPageSettings(info); })
+      .catch(() => {});
+
+    try {
+      if (typeof BroadcastChannel !== 'undefined') {
+        const channel = new BroadcastChannel('shipcrop_sync_channel');
+        channel.onmessage = (e) => {
+          if (e && e.data && e.data.type === 'SETTINGS_UPDATED') {
+            applyToolsPageSettings(e.data.settings);
+          }
+        };
+      }
+    } catch (e) {}
+  </script>
+
+    <!-- Dedicated Mobile App Bottom Navigation (Screens <= 768px) -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
+    <a href="index.html" class="mobile-nav-item" id="mobNavHome" aria-label="Home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Home</span>
+    </a>
+    <a href="tools.html" type="button" class="mobile-nav-item" id="mobNavFiles" aria-label="Files">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+        <polyline points="10 9 9 9 8 9"></polyline>
+      </svg>
+      <span>Files</span>
+    </a>
+    <a href="tracking.html" class="mobile-nav-item" id="mobNavTracking" aria-label="Tracking">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1" y="3" width="15" height="13"></rect>
+        <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
+        <circle cx="5.5" cy="18.5" r="2.5"></circle>
+        <circle cx="18.5" cy="18.5" r="2.5"></circle>
+      </svg>
+      <span>Tracking</span>
+    </a>
+    <button type="button" class="mobile-nav-item" id="mobNavProfile" aria-label="Profile">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <script src="js/theme-manager.js?v=20261127_v3.0.0"></script>
+  <script src="js/mobile-auth.js?v=20261127_v3.0.0"></script>
+  <script src="js/site-header.js?v=20261127_v3.0.0"></script>
+  <script src="js/mobile-nav.js?v=20261127_v3.0.0"></script>
+  <script src="js/support-chat.js?v=20261127_v3.0.0"></script>
+</body>
+</html>

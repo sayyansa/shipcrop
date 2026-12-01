@@ -1,0 +1,62 @@
+{
+  "siteTitle": "ShipCrop",
+  "siteTagline": "Shipping Label Cropper",
+  "heroHeading": "Shipping Labels Made Simple",
+  "heroSubtitle": "Crop, organize and print shipping labels effortlessly for Amazon, Flipkart, Meesho, Healthmug and more.",
+  "announcement": {
+    "enabled": false,
+    "message": "Welcome to ShipCrop 2026",
+    "type": "info"
+  },
+  "toolLock": {
+    "enabled": false,
+    "password": "2026",
+    "unlockedTools": [
+      "orderflow"
+    ]
+  },
+  "defaultMarketplace": "flipkart",
+  "activeMarketplaces": {
+    "amazon": true,
+    "flipkart": true,
+    "healthmug": true,
+    "meesho": true
+  },
+  "activeTools": {
+    "orderflow": true,
+    "merge": true,
+    "split": true,
+    "crop": true,
+    "pdf2img": true,
+    "img2pdf": true
+  },
+  "customerDashboard": {
+    "mobileDashboard": true,
+    "loginSignup": true,
+    "pdfHistory": true,
+    "desktopDashboard": true,
+    "googleClientId": "1072486792010-2pvpjkkmgd56io8kd49d0rnl2jjpaee2.apps.googleusercontent.com"
+  },
+  "trackingCenter": {
+    "accessMode": "public",
+    "allowedEmails": [
+      "imsayyan@gmail.com",
+      "samaansa@gmail.com",
+      "sayyansa@yahoo.com"
+    ]
+  },
+  "emailSettings": {
+    "smtpHost": "smtp.hostinger.com",
+    "smtpPort": 465,
+    "smtpUser": "support@shipcrop.com",
+    "smtpPass": "",
+    "smtpSecure": "ssl",
+    "supportEmail": "support@shipcrop.com",
+    "supportName": "ShipCrop Support"
+  },
+  "version": 35,
+  "publishedAt": "2026-11-21T12:50:48.542Z",
+  "success": true,
+  "preview": false,
+  "mode": "published"
+}

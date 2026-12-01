@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KG9V69SM');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5961271293276052" crossorigin="anonymous"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Platform Shipment Label Organizer | Meesho, Amazon, Flipkart, Healthmug | ShipCrop</title>
+  <meta name="description" content="Upload multiple mixed shipping PDFs. Automatically detect Meesho, Amazon, Flipkart, and Healthmug shipment labels, separate platform-wise, and download individual PDFs or one ZIP file.">
+  <link rel="canonical" href="https://shipcrop.com/platform-organizer">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ShipCrop">
+  <meta property="og:url" content="https://shipcrop.com/platform-organizer">
+  <meta property="og:title" content="Multi-Platform Shipment Label Organizer | ShipCrop">
+  <meta property="og:description" content="Automatically detect and organize Meesho, Amazon, Flipkart, and Healthmug shipping labels from mixed multi-PDF uploads.">
+  <meta property="og:image" content="https://shipcrop.com/assets/shipcrop-logo.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/shipcrop-logo.jpg">
+
+  <!-- Standard Brand Fonts & Stylesheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/orderflow.css?v=20261127_v3.0.0">
+  <link rel="stylesheet" href="css/platform-organizer.css?v=20261127_v3.0.0">
+  <link rel="stylesheet" href="css/mobile-auth.css?v=20261127_v3.0.0">
+  <link rel="stylesheet" href="css/style.css?v=20261127_v3.0.0">
+  <link rel="stylesheet" href="css/theme.css?v=20261127_v3.0.0">
+  <link rel="stylesheet" href="css/premium-hero.css?v=20261127_v3.0.0">
+  <link rel="stylesheet" href="css/site-header.css?v=20261127_v3.0.0">
+
+  <script>
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.setAttribute('data-color-mode', 'light');
+    try { localStorage.setItem('shipcrop_theme', 'light'); } catch(e) {}
+  </script>
+  <link rel="stylesheet" href="css/support-chat.css?v=20261127_v3.0.0">
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9V69SM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <!-- Top Header Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="ShipCrop Home">
+        <img src="assets/shipcrop-brand-icon.svg" alt="ShipCrop Logo" width="38" height="38" class="brand-logo-img">
+        <div class="brand-text-block">
+          <span class="brand-name">ShipCrop</span>
+          <span class="brand-tagline">SHIPPING LABEL CROPPER</span>
+        </div>
+      </a>
+
+      <!-- Mobile Navigation Actions: Login + 3-Line Hamburger Menu -->
+      <div class="mobile-header-actions">
+        <button type="button" class="mobile-auth-btn" id="btnMobileHeaderAuth" aria-label="Customer Login">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span>Login</span>
+        </button>
+        <button type="button" class="nav-toggle-btn" id="btnNavToggle" aria-label="Toggle Navigation Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Main Desktop Navigation Bar -->
+      <nav class="nav-container" id="mainNavContainer" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li class="nav-dropdown-item">
+            <a href="tools.html" class="nav-tools-link" id="navToolsDropdown" aria-haspopup="true" aria-expanded="false">
+              PDF Tools
+              <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </a>
+            <div class="nav-mega-menu" id="navMegaMenu" aria-labelledby="navToolsDropdown">
+              <!-- Scrollable Tools List -->
+              <div class="mega-menu-content-wrap">
+                <div class="mega-group" data-group="shipping">
+                  <div class="mega-group-title">Shipping &amp; E-Commerce</div>
+                  <div class="mega-group-grid">
+                    <a href="platform-organizer.html" class="mega-item active">
+                      <div class="mega-icon-box" style="background: #EFF6FF; color: #2563EB;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                      </div>
+                      <div class="mega-info">
+                        <div class="mega-item-name-wrap">
+                          <span class="mega-item-name">Platform Organizer</span>
+                          <span class="mega-badge-tag tag-new">Phase 1</span>
+                        </div>
+                        <span class="mega-item-desc">Meesho, Amazon, Flipkart, Healthmug</span>
+                      </div>
+                    </a>
+                    <a href="orderflow.html" class="mega-item">
+                      <div class="mega-icon-box" style="background: #EFF6FF; color: #2563EB;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16.5 9.4 7.55 4.24"></polyline><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                      </div>
+                      <div class="mega-info">
+                        <span class="mega-item-name">OrderFlow</span>
+                        <span class="mega-item-desc">Group orders &amp; invoices by courier</span>
+                      </div>
+                    </a>
+                    <a href="tracking.html" class="mega-item">
+                      <div class="mega-icon-box" style="background: #EFF6FF; color: #2563EB;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                      </div>
+                      <div class="mega-info">
+                        <span class="mega-item-name">Tracking Center</span>
+                        <span class="mega-item-desc">Shiprocket &amp; multi-courier tracking</span>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li><a href="index.html#ecommerceSection" class="nav-ecommerce-highlight">Shipping Labels</a></li>
+          <li><a href="tracking.html">Tracking Center</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Desktop Auth Button -->
+      <div class="header-desktop-actions">
+        <button type="button" class="desktop-auth-btn" id="btnDesktopHeaderAuth" aria-label="Customer Login">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="auth-btn-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="auth-btn-label">Login</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+
+  <!-- Main Container -->
+  <main class="of-container" style="max-width: 1200px; margin: 0 auto; padding: 2rem 1.25rem 4rem;">
+
+    <!-- Dedicated Hero Section -->
+    <section class="of-hero" style="text-align: center; margin-bottom: 2rem;">
+      <div style="display: inline-flex; align-items: center; gap: 8px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1D4ED8; font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 20px; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.04em;">
+        <span>Phase 1 Supported</span> &bull; <span>Meesho &bull; Amazon &bull; Flipkart &bull; Healthmug</span>
+      </div>
+      <h1 style="font-size: 2.25rem; font-weight: 800; color: #0F172A; letter-spacing: -0.02em; margin-bottom: 0.75rem;">
+        Multi-Platform Shipment Label Organizer
+      </h1>
+      <p style="font-size: 1.05rem; color: #64748B; max-width: 720px; margin: 0 auto; line-height: 1.6;">
+        Upload multiple mixed shipment PDFs in one session. Automatically detect Meesho, Amazon, Flipkart, and Healthmug labels, isolate pure invoices, and generate separate platform PDFs with one-click ZIP download.
+      </p>
+    </section>
+
+    <!-- Upload Dropzone Area -->
+    <section class="of-dropzone" id="poDropzone" style="background: #FFFFFF; border: 2px dashed #93C5FD; border-radius: 16px; padding: 3rem 1.5rem; text-align: center; transition: all 0.2s ease; box-shadow: 0 4px 16px rgba(37,99,235,0.04);">
+      <div class="of-dropzone-icon" style="font-size: 32px; color: #2563EB; margin-bottom: 0.75rem;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+      </div>
+      <h2 class="of-dropzone-title" style="font-size: 1.35rem; font-weight: 700; color: #0F172A; margin-bottom: 0.5rem;">
+        Drag &amp; Drop Mixed Shipping PDFs Here
+      </h2>
+      <p class="of-dropzone-desc" style="color: #64748B; font-size: 0.95rem; max-width: 580px; margin: 0 auto 1.5rem;">
+        Upload single or multiple PDF order files containing Meesho, Amazon, Flipkart, or Healthmug labels.
+      </p>
+
+      <!-- Supported Badges -->
+      <div style="display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 1.75rem;">
+        <span style="background: #FDF2F8; color: #EC4899; border: 1px solid #FBCFE8; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;">Meesho</span>
+        <span style="background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;">Amazon</span>
+        <span style="background: #EFF6FF; color: #2563EB; border: 1px solid #BFDBFE; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;">Flipkart</span>
+        <span style="background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;">Healthmug</span>
+      </div>
+      
+      <div class="of-upload-actions">
+        <button class="of-btn-primary" type="button" id="poBtnSelect" style="padding: 0.75rem 2rem; font-size: 1rem; font-weight: 700; border-radius: 10px; background: #2563EB; color: #FFF; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(37,99,235,0.25);">
+          Select PDF Files
+        </button>
+      </div>
+
+      <input type="file" id="poFileInput" accept="application/pdf,.pdf" multiple style="display: none;">
+      <input type="file" id="poAddMoreInput" accept="application/pdf,.pdf" multiple style="display: none;">
+    </section>
+
+    <!-- Live Progress Dashboard -->
+    <div id="poProgressSection" style="display: none; margin-top: 1.5rem;">
+      <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,0.04);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="of-pulse-dot" style="display: inline-block; width: 8px; height: 8px; background: #2563EB; border-radius: 50%;"></span>
+            <span id="poProgressMessage" style="font-size: 0.95rem; font-weight: 700; color: #0F172A;">Scanning &amp; Sorting Labels...</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span id="poProgressTimer" style="font-size: 0.85rem; font-weight: 600; color: #64748B;">⏱️ 0.0s</span>
+            <span id="poProgressPercent" style="background: #EFF6FF; color: #2563EB; padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 700;">0%</span>
+          </div>
+        </div>
+
+        <div style="height: 8px; background: #F1F5F9; border-radius: 4px; overflow: hidden; margin-bottom: 0.75rem;">
+          <div id="poProgressBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #2563EB, #3B82F6); transition: width 0.2s ease;"></div>
+        </div>
+
+        <div style="font-size: 0.8rem; color: #64748B;" id="poProgressDetail">Analyzing shipment routing and barcodes...</div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="poEmptyState" style="text-align: center; padding: 3rem 1.5rem; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; margin-top: 1.5rem;">
+      <h3 style="font-size: 1.15rem; font-weight: 700; color: #0F172A; margin-bottom: 0.5rem;">Ready to Organize Shipping Labels</h3>
+      <p style="font-size: 0.9rem; color: #64748B; max-width: 520px; margin: 0 auto;">
+        Upload mixed PDF files above. The organizer will automatically detect each platform, extract barcodes and addresses without modifications, and separate them into individual platform PDFs.
+      </p>
+    </div>
+
+    <!-- Main Results & Summary Section (Dynamically Populated) -->
+    <div id="poResultsSection" style="display: none; margin-top: 1.5rem;">
+      <div class="sc-platform-organizer">
+        <!-- Header Banner -->
+        <div class="sc-po-header">
+          <div class="sc-po-title-block">
+            <span class="sc-po-badge">Phase 1 Supported</span>
+            <div>
+              <h3 class="sc-po-title">Organized Shipment Labels</h3>
+              <p class="sc-po-subtitle">Separated platform-wise &bull; Ready for download</p>
+            </div>
+          </div>
+          <div class="sc-po-actions-row">
+            <button type="button" class="sc-po-btn-zip" id="poBtnDownloadZip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Download All (ZIP)</span>
+            </button>
+            <button type="button" class="sc-po-btn-view-master" id="poBtnViewMaster">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>View Master PDF</span>
+            </button>
+            <button type="button" class="sc-po-btn-master" id="poBtnDownloadMaster">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+              <span>Download Master</span>
+            </button>
+            <button type="button" class="sc-po-btn-master" id="poBtnAddMore">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>Add PDF</span>
+            </button>
+            <button type="button" class="sc-po-btn-clear" id="poBtnClear">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Processing Summary Metrics Bar -->
+        <div class="sc-po-metrics-bar">
+          <div class="sc-po-metric-card">
+            <span class="sc-po-metric-label">Total Uploaded PDFs</span>
+            <span class="sc-po-metric-val" id="poMetricTotalPdfs">0</span>
+          </div>
+          <div class="sc-po-metric-card">
+            <span class="sc-po-metric-label">Total Labels Detected</span>
+            <span class="sc-po-metric-val highlight" id="poMetricTotalLabels">0</span>
+          </div>
+          <div class="sc-po-metric-card">
+            <span class="sc-po-metric-label">Platforms Detected</span>
+            <span class="sc-po-metric-val" id="poMetricPlatformsFound">0 / 4</span>
+          </div>
+          <div class="sc-po-metric-card">
+            <span class="sc-po-metric-label">Unidentified / Invoices</span>
+            <span class="sc-po-metric-val" id="poMetricUnidentified">0</span>
+          </div>
+        </div>
+
+        <!-- 4 Platform Grid -->
+        <div class="sc-po-platform-grid">
+          <!-- Meesho Card -->
+          <div class="sc-po-plat-card" id="poCardMeesho">
+            <div class="sc-po-plat-top">
+              <div class="sc-po-plat-icon-box meesho">M</div>
+              <span class="sc-po-plat-status-pill none">None</span>
+            </div>
+            <div class="sc-po-plat-name">Meesho</div>
+            <div class="sc-po-plat-desc">Meesho &amp; Fashnear Delivery Labels</div>
+            <div class="sc-po-plat-count-row">
+              <span class="sc-po-plat-count" id="poCountMeesho">0</span>
+              <span class="sc-po-plat-count-unit">labels</span>
+            </div>
+            <div class="sc-po-card-actions">
+              <button type="button" class="sc-po-btn-view-plat" id="poBtnViewMeesho" disabled>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span>View PDF</span>
+              </button>
+              <button type="button" class="sc-po-btn-download-plat" id="poBtnDlMeesho" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Amazon Card -->
+          <div class="sc-po-plat-card" id="poCardAmazon">
+            <div class="sc-po-plat-top">
+              <div class="sc-po-plat-icon-box amazon">A</div>
+              <span class="sc-po-plat-status-pill none">None</span>
+            </div>
+            <div class="sc-po-plat-name">Amazon</div>
+            <div class="sc-po-plat-desc">Easy Ship, ATS &amp; Self-Ship (100 × 150 mm)</div>
+            <div class="sc-po-plat-count-row">
+              <span class="sc-po-plat-count" id="poCountAmazon">0</span>
+              <span class="sc-po-plat-count-unit">labels</span>
+            </div>
+            <div class="sc-po-card-actions">
+              <button type="button" class="sc-po-btn-view-plat" id="poBtnViewAmazon" disabled>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span>View PDF</span>
+              </button>
+              <button type="button" class="sc-po-btn-download-plat" id="poBtnDlAmazon" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Flipkart Card -->
+          <div class="sc-po-plat-card" id="poCardFlipkart">
+            <div class="sc-po-plat-top">
+              <div class="sc-po-plat-icon-box flipkart">FK</div>
+              <span class="sc-po-plat-status-pill none">None</span>
+            </div>
+            <div class="sc-po-plat-name">Flipkart</div>
+            <div class="sc-po-plat-desc">Flipkart &amp; Ekart Logistics Labels</div>
+            <div class="sc-po-plat-count-row">
+              <span class="sc-po-plat-count" id="poCountFlipkart">0</span>
+              <span class="sc-po-plat-count-unit">labels</span>
+            </div>
+            <div class="sc-po-card-actions">
+              <button type="button" class="sc-po-btn-view-plat" id="poBtnViewFlipkart" disabled>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span>View PDF</span>
+              </button>
+              <button type="button" class="sc-po-btn-download-plat" id="poBtnDlFlipkart" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Healthmug Card -->
+          <div class="sc-po-plat-card" id="poCardHealthmug">
+            <div class="sc-po-plat-top">
+              <div class="sc-po-plat-icon-box healthmug">HM</div>
+              <span class="sc-po-plat-status-pill none">None</span>
+            </div>
+            <div class="sc-po-plat-name">Healthmug</div>
+            <div class="sc-po-plat-desc">Healthmug 115 × 163 mm Slips &amp; Slotted SKUs</div>
+            <div class="sc-po-plat-count-row">
+              <span class="sc-po-plat-count" id="poCountHealthmug">0</span>
+              <span class="sc-po-plat-count-unit">labels</span>
+            </div>
+            <div class="sc-po-card-actions">
+              <button type="button" class="sc-po-btn-view-plat" id="poBtnViewHealthmug" disabled>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span>View PDF</span>
+              </button>
+              <button type="button" class="sc-po-btn-download-plat" id="poBtnDlHealthmug" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unidentified / Invoices Review Section -->
+        <div class="sc-po-unidentified-section" id="poUnidentifiedSection">
+          <div class="sc-po-unidentified-header">
+            <div class="sc-po-unidentified-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              <span>Unidentified or Unsupported Documents</span>
+              <span class="sc-po-unidentified-tag" id="poUnidentifiedCountBadge">0 pages</span>
+            </div>
+            <span style="font-size: 0.8rem; color: #64748b;">Preserved separately for manual verification</span>
+          </div>
+          <p class="sc-po-unidentified-desc">
+            These documents were not classified as Meesho, Amazon, Flipkart, or Healthmug shipment labels (e.g. standalone tax invoices, order summaries, or non-shipping documents). They are never silently discarded.
+          </p>
+
+          <div id="poUnidentifiedZeroNotice" style="margin-top: 0.75rem; padding: 0.75rem 1rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; font-size: 0.825rem; color: #166534;">
+            ✓ All pages in this batch were successfully detected and organized into the 4 supported platforms. Zero unidentified pages.
+          </div>
+
+          <div class="sc-po-unidentified-table-wrap" style="display: none;">
+            <table class="sc-po-unidentified-table">
+              <thead>
+                <tr>
+                  <th style="width: 38px;">#</th>
+                  <th>Source PDF</th>
+                  <th style="text-align: center; width: 75px;">Page</th>
+                  <th>Document Classification &amp; Reason</th>
+                  <th style="text-align: center; width: 110px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="poUnidentifiedTableBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo-link">
+            <img src="assets/shipcrop-brand-icon.svg" alt="ShipCrop Logo" width="36" height="36" class="footer-logo-img">
+            <span class="footer-brand-title">ShipCrop</span>
+          </a>
+          <p class="footer-desc">
+            Fast, private shipping label organizer and cropper for online sellers. Organize Amazon, Flipkart, Meesho, and Healthmug labels effortlessly.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div>
+            <h4 class="footer-col-title">Navigation</h4>
+            <ul class="footer-nav">
+              <li><a href="platform-organizer.html">Platform Organizer</a></li>
+              <li><a href="index.html">Cropper Tool</a></li>
+              <li><a href="orderflow.html">OrderFlow Organizer</a></li>
+              <li><a href="tools.html">PDF Tools</a></li>
+              <li><a href="about.html">About ShipCrop</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Support &amp; Legal</h4>
+            <ul class="footer-nav">
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms of Service</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 ShipCrop.com. All rights reserved.</div>
+        <div>Multi-Platform Shipping Label Organizer for e-commerce sellers.</div>
+      </div>
+
+      <div class="footer-credit">
+        Designed &amp; Developed by <a href="https://sayyan.in" target="_blank" rel="noopener noreferrer">SAYYAN</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vendor Libraries -->
+  <script src="vendor/pdf.min.js?v=20261127_v3.0.0"></script>
+  <script src="vendor/pdf-lib.min.js?v=20261127_v3.0.0"></script>
+  <script src="vendor/jszip.min.js?v=20261127_v3.0.0"></script>
+
+  <!-- Platform Organizer Engine & Controller -->
+  <script src="js/app.js?v=20261127_v3.0.0"></script>
+  <script src="js/platform-organizer.js?v=20261127_v3.0.0"></script>
+  <script src="js/platform-organizer-app.js?v=20261127_v3.0.0"></script>
+
+  <!-- Site Framework Scripts -->
+  <script src="js/theme-manager.js?v=20261127_v3.0.0"></script>
+  <script src="js/mobile-auth.js?v=20261127_v3.0.0"></script>
+  <script src="js/site-header.js?v=20261127_v3.0.0"></script>
+  <script src="js/mobile-nav.js?v=20261127_v3.0.0"></script>
+  <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
+  <script src="js/support-chat.js?v=20261127_v3.0.0"></script>
+</body>
+</html>

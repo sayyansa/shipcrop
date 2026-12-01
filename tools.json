@@ -1,0 +1,102 @@
+[
+  {
+    "id": "tracking",
+    "name": "Tracking Center",
+    "badge": "TR",
+    "badgeBg": "#EFF6FF",
+    "badgeColor": "#2563EB",
+    "description": "Track Shiprocket & Shipmozo shipments with AWB extraction",
+    "route": "tracking.html",
+    "status": "active"
+  },
+  {
+    "id": "orderflow",
+    "name": "OrderFlow",
+    "badge": "OF",
+    "badgeBg": "#EFF6FF",
+    "badgeColor": "#2563EB",
+    "description": "Group orders by courier and process bulk thermal labels",
+    "route": "orderflow.html",
+    "status": "active"
+  },
+  {
+    "id": "merge",
+    "name": "Merge PDF",
+    "badge": "MG",
+    "badgeBg": "#ECFDF5",
+    "badgeColor": "#059669",
+    "description": "Combine multiple PDF files into a single unified document",
+    "route": "tools.html?tool=merge",
+    "status": "active"
+  },
+  {
+    "id": "remove",
+    "name": "Remove Pages",
+    "badge": "RM",
+    "badgeBg": "#FEE2E2",
+    "badgeColor": "#DC2626",
+    "description": "Delete selected pages from any PDF document",
+    "route": "tools.html?tool=remove",
+    "status": "active"
+  },
+  {
+    "id": "crop",
+    "name": "Crop PDF",
+    "badge": "CR",
+    "badgeBg": "#EFF6FF",
+    "badgeColor": "#2563EB",
+    "description": "Standard thermal 4×6 and custom shipping label crop",
+    "route": "index.html",
+    "status": "active"
+  },
+  {
+    "id": "split",
+    "name": "Split PDF",
+    "badge": "SP",
+    "badgeBg": "#FEF3C7",
+    "badgeColor": "#D97706",
+    "description": "Separate PDF into individual pages or custom page ranges",
+    "route": "tools.html?tool=split",
+    "status": "active"
+  },
+  {
+    "id": "pdf-to-img",
+    "name": "PDF to Image",
+    "badge": "IMG",
+    "badgeBg": "#F5F3FF",
+    "badgeColor": "#7C3AED",
+    "description": "Export PDF pages as high-resolution PNG or JPG images",
+    "route": "tools.html?tool=pdf-to-img",
+    "status": "active"
+  },
+  {
+    "id": "img-to-pdf",
+    "name": "Image to PDF",
+    "badge": "PDF",
+    "badgeBg": "#EFF6FF",
+    "badgeColor": "#2563EB",
+    "description": "Convert PNG, JPG, or WEBP images into a clean PDF document",
+    "route": "tools.html?tool=img-to-pdf",
+    "status": "active"
+  },
+  {
+    "id": "edit",
+    "name": "Edit PDF",
+    "badge": "ED",
+    "badgeBg": "#EFF6FF",
+    "badgeColor": "#2563EB",
+    "description": "Rotate, reorder, or remove pages with live visual preview",
+    "route": "tools.html?tool=edit",
+    "status": "active"
+  },
+  {
+    "id": "scan",
+    "name": "Scan PDF",
+    "badge": "SC",
+    "badgeBg": "#EFF6FF",
+    "badgeColor": "#2563EB",
+    "description": "Capture documents via camera and create multipage PDFs",
+    "route": "tools.html?tool=scan",
+    "status": "active"
+  }
+]

@@ -1,0 +1,109 @@
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "/orderflow.html"
+  to = "/orderflow"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tools.html"
+  to = "/tools"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/orderflow"
+  to = "/orderflow.html"
+  status = 200
+
+[[redirects]]
+  from = "/tools"
+  to = "/tools.html"
+  status = 200
+
+[[redirects]]
+  from = "/all-tools"
+  to = "/tools.html"
+  status = 200
+
+[[redirects]]
+  from = "/pdf-tools"
+  to = "/tools.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/api/platforms"
+  to = "/platforms.json"
+  status = 200
+
+[[redirects]]
+  from = "/api/tools"
+  to = "/tools.json"
+  status = 200
+
+[[redirects]]
+  from = "/flipkart-shipping-label-cropper"
+  to = "/flipkart-shipping-label-cropper.html"
+  status = 200
+
+[[redirects]]
+  from = "/meesho-shipping-label-cropper"
+  to = "/meesho-shipping-label-cropper.html"
+  status = 200
+
+[[redirects]]
+  from = "/amazon-shipping-label-cropper"
+  to = "/amazon-shipping-label-cropper.html"
+  status = 200
+
+[[redirects]]
+  from = "/merge-pdf"
+  to = "/tools.html"
+  status = 200
+
+[[redirects]]
+  from = "/split-pdf"
+  to = "/tools.html"
+  status = 200
+
+[[redirects]]
+  from = "/remove-pdf-pages"
+  to = "/tools.html"
+  status = 200
+
+[[redirects]]
+  from = "/pdf-to-image"
+  to = "/tools.html"
+  status = 200
+
+[[redirects]]
+  from = "/image-to-pdf"
+  to = "/tools.html"
+  status = 200

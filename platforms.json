@@ -1,0 +1,94 @@
+[
+  {
+    "id": "amazon",
+    "name": "Amazon",
+    "description": "Amazon Easy Ship, ATS & Self-Ship shipping labels (4 × 6 inch standard thermal)",
+    "outputSize": "100x150",
+    "customWidth": 100,
+    "customHeight": 150,
+    "unit": "mm",
+    "keywords": [
+      "amazon",
+      "ats",
+      "fba",
+      "shipment",
+      "amazon.in",
+      "awb #",
+      "pkg id",
+      "easy ship",
+      "amazon seller",
+      "amzn",
+      "ats logistics"
+    ],
+    "cropMode": "amazon-style",
+    "status": "active",
+    "enabled": true
+  },
+  {
+    "id": "flipkart",
+    "name": "Flipkart",
+    "description": "Flipkart Seller shipping label (Ekart / 3PL, excludes Tax Invoice below)",
+    "outputSize": "75x125",
+    "customWidth": 75,
+    "customHeight": 125,
+    "unit": "mm",
+    "keywords": [
+      "flipkart",
+      "e-kart logistics",
+      "ekart",
+      "fkg",
+      "mp_order",
+      "fk-order",
+      "flipkart internet",
+      "fmpp",
+      "fmpc",
+      "instakart"
+    ],
+    "cropMode": "flipkart-style",
+    "status": "active",
+    "enabled": true
+  },
+  {
+    "id": "meesho",
+    "name": "Meesho",
+    "description": "Meesho Supplier shipping slip (preserves Customer Slip + SKU Details, cuts Tax Invoice below)",
+    "outputSize": "auto",
+    "customWidth": null,
+    "customHeight": null,
+    "unit": "mm",
+    "keywords": [
+      "meesho",
+      "fashnear",
+      "destination code",
+      "return code",
+      "supplier copy",
+      "if undelivered, return to"
+    ],
+    "cropMode": "meesho-style",
+    "status": "active",
+    "enabled": true
+  },
+  {
+    "id": "healthmug",
+    "name": "Healthmug",
+    "description": "Healthmug pharmacy & wellness shipping label (excludes GST/Invoice below)",
+    "outputSize": "115x163",
+    "customWidth": 115,
+    "customHeight": 163,
+    "unit": "mm",
+    "keywords": [
+      "healthmug",
+      "health mug",
+      "hm-",
+      "hmtsd",
+      "hm",
+      "healthmug.com",
+      "ordered from: healthmug",
+      "ordered through healthmug",
+      "od26"
+    ],
+    "cropMode": "auto-invoice",
+    "status": "active",
+    "enabled": true
+  }
+]

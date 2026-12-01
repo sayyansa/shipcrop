@@ -1,0 +1,9 @@
+# robots.txt for ShipCrop.com
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /data/
+
+Sitemap: https://shipcrop.com/sitemap.xml
