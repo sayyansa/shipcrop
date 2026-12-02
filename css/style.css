@@ -1272,7 +1272,7 @@ section[id],
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: #2563eb;
   color: #ffffff;
   font-size: 15px;
   font-weight: 700;
@@ -1287,7 +1287,7 @@ section[id],
 }
 
 .btn-upload-cta:hover {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  background: #1d4ed8;
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45);
   transform: translateY(-2px);
 }
