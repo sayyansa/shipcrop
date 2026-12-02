@@ -7710,3 +7710,6 @@
     max-width: 100% !important;
   }
 }
+
+/* ===== Match homepage hero background 2026-12-02 ===== */
+.tools-hero { background: #f7faff; }
