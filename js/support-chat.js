@@ -127,11 +127,11 @@
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
               </svg>
             </div>
-            <h3 class="sc-chat-guest-title">Please login to chat with support</h3>
-            <p class="sc-chat-guest-desc">Direct support chat is available for logged-in ShipCrop users. Log in to continue your conversation.</p>
+            <h3 class="sc-chat-guest-title">Live chat is currently unavailable</h3>
+            <p class="sc-chat-guest-desc">For any help, please email us at support@shipcrop.com and our team will get back to you.</p>
             <button type="button" class="sc-chat-guest-login-btn" id="btnScGuestLogin">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
-              <span>Log In / Sign Up</span>
+              <span>Email Support</span>
             </button>
             <button type="button" class="sc-chat-guest-cancel-btn" id="btnScGuestCancel">Not now</button>
           </div>
@@ -241,11 +241,7 @@
       if (guestLogin) {
         guestLogin.addEventListener('click', () => {
           this.closeGuestModal();
-          if (window.shipCropMobileAuth && typeof window.shipCropMobileAuth.openAuthModal === 'function') {
-            window.shipCropMobileAuth.openAuthModal('login');
-          } else {
-            window.location.href = 'index.html?auth=login';
-          }
+          window.location.href = 'mailto:support@shipcrop.com';
         });
       }
 
