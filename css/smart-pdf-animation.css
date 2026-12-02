@@ -1210,3 +1210,8 @@
     transform: scale(0.76);
   }
 }
+
+/* ===== Professional cleanup 2026-12-02: calm, flat stage ===== */
+.smart-floating-badge { display: none !important; }
+.smart-bg-orb, .smart-grid-pattern { display: none !important; }
+.smart-window-stage { background: #fbfcfe !important; }

@@ -2322,3 +2322,8 @@
 
 
 /* ==========================================================================
+
+/* ===== Professional cleanup 2026-12-02: remove AI-style clutter ===== */
+.floating-cards-column { display: none !important; }
+.hero-bg-wave { display: none !important; }
+.hero-section { background: #f7faff !important; }
