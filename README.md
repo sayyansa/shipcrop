@@ -9,7 +9,7 @@
 
 - Crops marketplace shipping-label PDFs to exact thermal-label sizes (4x6 and platform presets)
 - Platforms: **Amazon, Flipkart, Meesho, Healthmug**
-- PDF tools: Crop, Merge, Split, Remove Pages, PDF to Image, Image to PDF, Edit PDF, Scan PDF
+- PDF tools: Crop, Merge, Split, Remove Pages, PDF to Image, Image to PDF
 - **OrderFlow** — order/label organizer
 - **Tracking Center** — shipment tracking from label PDFs
 - Customer accounts with email-OTP password reset, admin panel, and support chat
@@ -18,7 +18,7 @@ Everything runs in the browser / on the site's own PHP API — no label PDFs are
 
 ## Repository contents
 
-This repository holds the website's deploy tree (HTML, CSS, JS, PHP API) as of 2026-12-01, cleaned for version control:
+This repository holds the website's complete deploy tree (HTML, CSS, JS, PHP API), kept in sync with the live site since 2026-12-01:
 
 - Hardcoded master-password backdoor **removed** — admin access is gated by a server-side `MASTER_ADMIN_PASS` value in `api/config.php` (empty by default).
 - `devOtp` handling **removed** — OTPs are only ever delivered by email.
