@@ -404,9 +404,11 @@ class ShipCropSidePanel {
   }
 
   restoreState() {
-    // 1. Collapsed state
-    const savedCollapsed = localStorage.getItem('shipcrop_side_panel_collapsed');
-    if (savedCollapsed === 'true' && window.innerWidth > 1120) {
+    // 1. Collapsed state — the panel now starts OFF on desktop so the workspace
+    // always gets the full width (it was squeezing the cropper on laptop/MacBook
+    // screens). It opens only when the user clicks the floating
+    // "Settings & Activity" button. (User requirement, 2026-12-08.)
+    if (window.innerWidth > 1120) {
       this.setCollapsed(true);
     }
 

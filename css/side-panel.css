@@ -795,12 +795,12 @@
 .btn-side-panel-float {
   display: none;
   position: fixed;
-  bottom: 24px;
+  bottom: 94px;
   right: 24px;
   z-index: 95;
   background: #2563eb;
   color: #ffffff;
-  padding: 11px 18px;
+  padding: 9px 14px;
   border-radius: 9999px;
   box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.3);
