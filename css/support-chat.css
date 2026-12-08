@@ -602,8 +602,11 @@
    ========================================================================== */
 @media (max-width: 768px) {
   .sc-floating-chat-btn {
-    /* Sit safely above bottom action footer and mobile bottom navigation bar */
-    bottom: calc(var(--mobile-bottom-nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 72px) !important;
+    /* Sit just above the mobile bottom navigation bar, bottom-right
+       (moved down 2026-12-08 at owner's request - it floated too high
+       over the content). Nav height + the phone's own safe-area inset
+       keep it clear of the bar on Samsung / iPhone / Android / fold. */
+    bottom: calc(var(--mobile-bottom-nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 14px) !important;
     right: 14px !important;
     width: 48px !important;
     height: 48px !important;
