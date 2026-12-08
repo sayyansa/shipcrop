@@ -457,28 +457,6 @@ html.sc-user-logged-in #btnDesktopHeaderAuth:not(.logged-in) .auth-btn-label {
     z-index: 100 !important;
   }
 
-  /* Profile shortcut in the mobile header (added 2026-12-08 at owner's
-     request; the bottom-nav Profile stays too). Opens the same login /
-     account window via the global auth click handler. */
-  .site-header .mobile-profile-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 38px !important;
-    height: 38px !important;
-    padding: 0 !important;
-    border-radius: 12px !important;
-    border: 1px solid #e2e8f0 !important;
-    background: #ffffff !important;
-    color: #0f172a !important;
-    cursor: pointer !important;
-    flex-shrink: 0 !important;
-  }
-
-  .site-header .mobile-profile-btn:active {
-    background: #f1f5f9 !important;
-  }
-
   .site-header .nav-container {
     position: absolute !important;
     left: -9999px !important;
