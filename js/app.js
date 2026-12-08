@@ -5368,6 +5368,43 @@ class ShipCropApp {
     }
   }
 
+  // A page counts as having content only if something is actually PAINTED on it
+  // (text, an image, or a filled/stroked path). Some generated PDFs (e.g. Healthmug
+  // combined slips) contain pages whose content stream holds only graphics-state
+  // and clipping operators — those pages are truly blank and must be skipped
+  // instead of producing a blank output page with a stray SKU overlay.
+  static pageHasPaintedContent(ops) {
+    if (!ops || !ops.fnArray || ops.fnArray.length === 0) return false;
+    const OPS = (typeof window !== 'undefined' && window.pdfjsLib && window.pdfjsLib.OPS) || null;
+    if (!OPS) return true;
+    const paintCodes = new Set([
+      OPS.showText, OPS.showSpacedText,
+      OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintXObject,
+      OPS.paintImageMaskXObject, OPS.paintSolidColorImageMask, OPS.shadingFill,
+      OPS.fill, OPS.eoFill, OPS.fillStroke, OPS.eoFillStroke,
+      OPS.stroke, OPS.closeStroke, OPS.closeFillStroke, OPS.closeEoFillStroke
+    ].filter(c => typeof c === 'number'));
+    if (paintCodes.size === 0) return true;
+    const pathPaintCodes = new Set([
+      OPS.fill, OPS.eoFill, OPS.fillStroke, OPS.eoFillStroke,
+      OPS.stroke, OPS.closeStroke, OPS.closeFillStroke, OPS.closeEoFillStroke
+    ].filter(c => typeof c === 'number'));
+    for (let i = 0; i < ops.fnArray.length; i++) {
+      const fn = ops.fnArray[i];
+      if (paintCodes.has(fn)) return true;
+      // pdf.js folds path painting into a single constructPath op whose first
+      // arg lists the sub-operations; the path only paints if a fill/stroke
+      // sub-op is present (a clip/endPath-only path paints nothing).
+      if (fn === OPS.constructPath) {
+        const args = ops.argsArray ? ops.argsArray[i] : null;
+        const subOps = args && Array.isArray(args[0]) ? args[0] : null;
+        if (!subOps) return true;
+        if (subOps.some(code => pathPaintCodes.has(code))) return true;
+      }
+    }
+    return false;
+  }
+
   showError(msg, title = null) {
     if (this.errorMessage) {
       const errorTitle = title || (String(msg).toLowerCase().includes('courier') ? 'Courier Filter Notice' : 'Platform Validation Notice');
@@ -5936,7 +5973,9 @@ class ShipCropApp {
 
           if (p > 1 && details.isPureInvoicePage && details.items.length > 0) {
             const prevKey = `${fIdx}_${p - 1}`;
-            if (!amazonOrderIndex.byFilePage.has(prevKey)) {
+            const prevMeta = pageMetas[p - 2];
+            const prevHasContent = Boolean(prevMeta && ((prevMeta.items && prevMeta.items.length > 0) || (prevMeta.fullText || '').trim().length > 0));
+            if (prevHasContent && !amazonOrderIndex.byFilePage.has(prevKey)) {
               amazonOrderIndex.byFilePage.set(prevKey, details.items);
             }
           }
@@ -5958,7 +5997,9 @@ class ShipCropApp {
           );
           if (p > 1 && isPureHealthmugInvoice && hmItems.length > 0) {
             const prevKey = `${fIdx}_${p - 1}`;
-            if (!healthmugOrderIndex.byFilePage.has(prevKey)) {
+            const prevMeta = pageMetas[p - 2];
+            const prevHasContent = Boolean(prevMeta && ((prevMeta.items && prevMeta.items.length > 0) || (prevMeta.fullText || '').trim().length > 0));
+            if (prevHasContent && !healthmugOrderIndex.byFilePage.has(prevKey)) {
               healthmugOrderIndex.byFilePage.set(prevKey, hmItems);
             }
           }
@@ -6092,7 +6133,7 @@ class ShipCropApp {
           if (!hasVisualContent) {
             try {
               const ops = await pageMeta.pdfPage.getOperatorList();
-              hasVisualContent = ops && ops.fnArray && ops.fnArray.length > 0;
+              hasVisualContent = ShipCropApp.pageHasPaintedContent(ops);
             } catch {
               hasVisualContent = true;
             }
