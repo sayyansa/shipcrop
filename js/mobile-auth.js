@@ -16,32 +16,6 @@
   'use strict';
 
   /* ==========================================================================
-     LOGIN SYSTEM DISABLED - 2026-12-02, owner's decision.
-     Login/registration is switched OFF site-wide; every tool works without
-     an account. Nothing was deleted - remove this block to restore the
-     complete login system exactly as it was.
-     ========================================================================== */
-  try {
-    var authOffStyle = document.createElement('style');
-    authOffStyle.id = 'shipcrop-auth-disabled';
-    authOffStyle.textContent =
-      '#btnMobileHeaderAuth,#btnDesktopHeaderAuth,.mobile-auth-btn,.desktop-auth-btn,' +
-      '.tc-sidebar-user-pill,#mobNavProfile,#tcMobNavProfile,#mobMenuItemAccount{display:none!important}';
-    (document.head || document.documentElement).appendChild(authOffStyle);
-  } catch (e) {}
-  window.shipCropMobileAuth = {
-    currentUser: null,
-    isLoggedIn: function () { return false; },
-    openAuthModal: function () {},
-    closeAuthModal: function () {},
-    showAlert: function () {},
-    recordPdfHistory: function () {},
-    logout: function () {},
-    loadStoredSession: function () { return null; }
-  };
-  return;
-
-  /* ==========================================================================
      INDEXEDDB TEMPORARY BLOB STORE (15-Minute Local Retention)
      ========================================================================== */
   class CustomerBlobStore {
