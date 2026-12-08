@@ -669,10 +669,10 @@ class PlatformManager {
         compressed.includes('donotcollectcash') ||
         compressed.includes('otherchargesarechargesthatareapplicabletoyourorder') ||
         compressed.includes('chargesforlogisticsfee') ||
-        ((compressed.includes('destination') || compressed.includes('dest')) && (compressed.includes('return') || compressed.includes('ret'))) ||
-        (compressed.includes('productdetails') && (compressed.includes('sku') || compressed.includes('orderno') || compressed.includes('size') || compressed.includes('qty'))) ||
-        (compressed.includes('customeraddress') && (compressed.includes('destination') || compressed.includes('dest') || compressed.includes('returncode') || compressed.includes('returnto') || compressed.includes('ifundelivered') || compressed.includes('checkthepayable') || compressed.includes('productdetails'))) ||
-        (/\b\d{18,20}(?:_\d+)?\b/.test(lower) && (compressed.includes('pickup') || compressed.includes('destination') || compressed.includes('dest') || compressed.includes('return') || compressed.includes('ret') || compressed.includes('taxinvoice') || compressed.includes('customeraddress') || compressed.includes('productdetails') || compressed.includes('suppliercopy')))
+        ((compressed.includes('destinationcode') || compressed.includes('destcode')) && (compressed.includes('returncode') || compressed.includes('retcode'))) ||
+        (compressed.includes('productdetails') && (compressed.includes('sku') || compressed.includes('orderno') || compressed.includes('size') || compressed.includes('qty')) && (compressed.includes('suppliercopy') || compressed.includes('customerslip') || compressed.includes('suborder') || compressed.includes('checkthepayableamountontheapp') || compressed.includes('donotcollectcash'))) ||
+        (compressed.includes('customeraddress') && (compressed.includes('returncode') || compressed.includes('retcode') || compressed.includes('checkthepayable') || compressed.includes('suppliercopy') || compressed.includes('customerslip') || compressed.includes('suborder') || compressed.includes('ifundelivered'))) ||
+        (/\b\d{18,20}(?:_\d+)?\b/.test(lower) && (compressed.includes('pickup') || compressed.includes('destination') || compressed.includes('dest') || compressed.includes('return') || compressed.includes('ret') || compressed.includes('productdetails') || compressed.includes('suppliercopy')))
       );
 
       if (platId === 'meesho') {
@@ -1234,7 +1234,19 @@ class LabelDetector {
     const lowerText = fullText.toLowerCase();
     const compressedFallback = lowerText.replace(/[\s\-_]/g, '');
 
-    const isFallbackMeesho = (
+    const hasFallbackHealthmugMarkers = (
+      lowerText.includes('healthmug') ||
+      lowerText.includes('hmtsd') ||
+      /\bhmtsd\d+/i.test(lowerText) ||
+      /\bod26\d{10,18}\b/i.test(lowerText) ||
+      lowerText.includes('ordered through healthmug') ||
+      lowerText.includes('ordered from: healthmug') ||
+      compressedFallback.includes('healthmugtechnologies') ||
+      compressedFallback.includes('healthmugindia') ||
+      compressedFallback.includes('healthmugproducts')
+    );
+
+    const isFallbackMeesho = !hasFallbackHealthmugMarkers && (
       lowerText.includes('meesho') ||
       lowerText.includes('destination code') ||
       lowerText.includes('dest code') ||
@@ -1251,13 +1263,13 @@ class LabelDetector {
       lowerText.includes('fashnear') ||
       lowerText.includes('if undelivered, return to') ||
       lowerText.includes('if undelivered return to') ||
-      (lowerText.includes('customer address') && (lowerText.includes('product details') || lowerText.includes('pickup') || lowerText.includes('return') || lowerText.includes('destination') || lowerText.includes('tax invoice') || lowerText.includes('supplier copy') || lowerText.includes('customer slip'))) ||
+      (lowerText.includes('customer address') && (lowerText.includes('supplier copy') || lowerText.includes('customer slip') || lowerText.includes('sub order') || lowerText.includes('sub-order'))) ||
       compressedFallback.includes('checkthepayableamountontheapp') ||
       compressedFallback.includes('donotcollectcash') ||
       compressedFallback.includes('otherchargesarechargesthatareapplicabletoyourorder') ||
       compressedFallback.includes('chargesforlogisticsfee') ||
-      (lowerText.includes('product details') && (lowerText.includes('sku') || lowerText.includes('order no') || lowerText.includes('size') || lowerText.includes('qty'))) ||
-      (/\b\d{18,20}(?:_\d+)?\b/.test(lowerText) && (compressedFallback.includes('pickup') || compressedFallback.includes('destination') || compressedFallback.includes('dest') || compressedFallback.includes('return') || compressedFallback.includes('ret') || compressedFallback.includes('taxinvoice') || compressedFallback.includes('customeraddress') || compressedFallback.includes('productdetails') || compressedFallback.includes('suppliercopy')))
+      (lowerText.includes('product details') && (lowerText.includes('sku') || lowerText.includes('order no') || lowerText.includes('size') || lowerText.includes('qty')) && (lowerText.includes('supplier copy') || lowerText.includes('customer slip') || lowerText.includes('sub order') || lowerText.includes('sub-order') || compressedFallback.includes('checkthepayableamountontheapp') || compressedFallback.includes('donotcollectcash'))) ||
+      (/\b\d{18,20}(?:_\d+)?\b/.test(lowerText) && (compressedFallback.includes('pickup') || compressedFallback.includes('destination') || compressedFallback.includes('dest') || compressedFallback.includes('return') || compressedFallback.includes('ret') || compressedFallback.includes('productdetails') || compressedFallback.includes('suppliercopy')))
     );
 
     if (isFallbackMeesho) {
@@ -1272,17 +1284,7 @@ class LabelDetector {
       };
     }
 
-    const isFallbackHealthmug = !isFallbackMeesho && (
-      lowerText.includes('healthmug') ||
-      lowerText.includes('hmtsd') ||
-      /\bhmtsd\d+/i.test(lowerText) ||
-      /\bod26\d{10,18}\b/i.test(lowerText) ||
-      lowerText.includes('ordered through healthmug') ||
-      lowerText.includes('ordered from: healthmug') ||
-      compressedFallback.includes('healthmugtechnologies') ||
-      compressedFallback.includes('healthmugindia') ||
-      compressedFallback.includes('healthmugproducts')
-    );
+    const isFallbackHealthmug = !isFallbackMeesho && hasFallbackHealthmugMarkers;
 
     if (isFallbackHealthmug) {
       const plat = platformManager.get('healthmug') || { id: 'healthmug', name: 'Healthmug' };
@@ -2853,9 +2855,6 @@ class LabelDetector {
       fnStr.includes('sub_order') ||
       fnStr.includes('suborder') ||
       fnStr.includes('sub-order') ||
-      fnStr.includes('combined_slip') ||
-      fnStr.includes('combinedslip') ||
-      fnStr.includes('combined-slip') ||
       fnStr.includes('valmo') ||
       fnStr.includes('fashnear') ||
       /^m\d*[\._\-]/i.test(fnStr) ||
@@ -2867,6 +2866,9 @@ class LabelDetector {
       fnStr.includes('healthmug') ||
       fnStr.includes('health_mug') ||
       fnStr.includes('health-mug') ||
+      fnStr.includes('combined_slip') ||
+      fnStr.includes('combinedslip') ||
+      fnStr.includes('combined-slip') ||
       fnStr === 'hm.pdf' ||
       /^hm[\._\-0-9]/i.test(fnStr) ||
       /^hmtsd/i.test(fnStr) ||
