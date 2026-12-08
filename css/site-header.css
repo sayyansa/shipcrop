@@ -29,10 +29,28 @@ html {
 }
 
 /* -------------------------------------------------------------
+ * 0. Fixed Header Compensation (added 2026-12-08)
+ * position:sticky never engaged in Chrome because body is a
+ * flex column, so the header scrolled away and the nav (PDF
+ * Tools / Tracking / Contact) was unreachable without scrolling
+ * back to the top. The header is now position:fixed; reserve
+ * its 72px in the page flow and keep anchor targets clear.
+ * ------------------------------------------------------------- */
+body {
+  padding-top: 72px;
+}
+
+section[id],
+div[id],
+footer[id] {
+  scroll-margin-top: 84px;
+}
+
+/* -------------------------------------------------------------
  * 1. Site Header Container (Strict 72px Height, Glassmorphism)
  * ------------------------------------------------------------- */
 .site-header {
-  position: sticky !important;
+  position: fixed !important;
   top: 0 !important;
   left: 0 !important;
   right: 0 !important;
