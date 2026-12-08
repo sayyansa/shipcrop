@@ -5978,9 +5978,6 @@ class ShipCropApp {
           file.name.toLowerCase().includes('sub_order') ||
           file.name.toLowerCase().includes('suborder') ||
           file.name.toLowerCase().includes('sub-order') ||
-          file.name.toLowerCase().includes('combined_slip') ||
-          file.name.toLowerCase().includes('combinedslip') ||
-          file.name.toLowerCase().includes('combined-slip') ||
           file.name.toLowerCase().includes('valmo') ||
           file.name.toLowerCase().includes('fashnear') ||
           pageMetas.some(pm => {
@@ -6001,9 +5998,9 @@ class ShipCropApp {
               comp.includes('retcode') ||
               ((txt.includes('destination code') || txt.includes('dest code') || txt.includes('dest:')) &&
                (txt.includes('return code') || txt.includes('ret code') || txt.includes('ret:'))) ||
-              (comp.includes('customeraddress') && (comp.includes('destination') || comp.includes('dest') || comp.includes('return') || comp.includes('productdetails') || comp.includes('suppliercopy'))) ||
-              (comp.includes('productdetails') && (comp.includes('sku') || comp.includes('orderno') || comp.includes('size') || comp.includes('qty'))) ||
-              (/\b\d{18,20}(?:_\d+)?\b/.test(txt) && (comp.includes('pickup') || comp.includes('destination') || comp.includes('dest') || comp.includes('return') || comp.includes('ret') || comp.includes('taxinvoice') || comp.includes('customeraddress') || comp.includes('productdetails') || comp.includes('suppliercopy'))) ||
+              (comp.includes('customeraddress') && (comp.includes('returncode') || comp.includes('retcode') || comp.includes('suppliercopy') || comp.includes('customerslip') || comp.includes('suborder'))) ||
+              (comp.includes('productdetails') && (comp.includes('sku') || comp.includes('orderno') || comp.includes('size') || comp.includes('qty')) && (comp.includes('suppliercopy') || comp.includes('customerslip') || comp.includes('suborder') || comp.includes('checkthepayableamountontheapp') || comp.includes('donotcollectcash'))) ||
+              (/\b\d{18,20}(?:_\d+)?\b/.test(txt) && (comp.includes('pickup') || comp.includes('destination') || comp.includes('dest') || comp.includes('return') || comp.includes('ret') || comp.includes('productdetails') || comp.includes('suppliercopy'))) ||
               comp.includes('checkthepayableamountontheapp') ||
               comp.includes('donotcollectcash') ||
               comp.includes('otherchargesarechargesthatareapplicabletoyourorder') ||
@@ -6018,6 +6015,9 @@ class ShipCropApp {
           file.name.toLowerCase().includes('healthmug') ||
           file.name.toLowerCase().includes('health_mug') ||
           file.name.toLowerCase().includes('health-mug') ||
+          file.name.toLowerCase().includes('combined_slip') ||
+          file.name.toLowerCase().includes('combinedslip') ||
+          file.name.toLowerCase().includes('combined-slip') ||
           pageMetas.some(pm => {
             const txt = (pm.fullText || '').toLowerCase();
             const comp = txt.replace(/[\s\-_]/g, '');
