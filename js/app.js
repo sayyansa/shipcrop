@@ -6909,6 +6909,9 @@ class ShipCropApp {
 
     // Update clean cropped image
     this.updateCroppedPreviewImage();
+
+    // SKU Editor (manual, optional) — refresh for the current page
+    this.renderSkuEditor();
   }
 
     updateDimensionsReadout() {
@@ -7037,6 +7040,195 @@ class ShipCropApp {
     setTimeout(() => {
       this.btnApplyToAll.textContent = origText;
     }, 2000);
+  }
+
+  // ===== SKU Editor (Manual, Optional) — added 2026-12-09 on Ship's request =====
+  // Lets the seller manually fix the SKU name / quantity that ShipCrop
+  // auto-fills on Healthmug + Amazon ATS labels, per page, before download.
+  getPageSkuOverlay(page) {
+    if (!page) return null;
+    return (page.box && page.box.overlayText) || page.overlayText || null;
+  }
+
+  getPageSkuEntries(page) {
+    const ov = this.getPageSkuOverlay(page);
+    if (!ov) return null;
+    if (Array.isArray(ov.entries) && ov.entries.length > 0) {
+      return ov.entries.map(e => ({
+        sku: (e.shortSku || e.sku || '').toString(),
+        qty: (e.qty == null || e.qty === '') ? '1' : e.qty.toString()
+      }));
+    }
+    if (ov.sku) {
+      return [{ sku: ov.sku.toString(), qty: (ov.qty == null || ov.qty === '') ? '1' : ov.qty.toString() }];
+    }
+    return [];
+  }
+
+  ensureSkuEditor() {
+    let sec = document.getElementById('skuEditorSection');
+    if (sec) return sec;
+    const anchor = document.getElementById('croppedPreviewContainer');
+    if (!anchor || !anchor.parentNode) return null;
+    if (!document.getElementById('skuEditorStyles')) {
+      const st = document.createElement('style');
+      st.id = 'skuEditorStyles';
+      st.textContent = [
+        '.sku-ed-section{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:12px 14px;margin:10px 0;}',
+        '.sku-ed-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}',
+        '.sku-ed-title{font-weight:800;color:#0f172a;font-size:.95rem;}',
+        '.sku-ed-page{font-size:.78rem;color:#1d4ed8;font-weight:700;}',
+        '.sku-ed-hint{font-size:.78rem;color:#475569;margin-top:4px;}',
+        '.sku-ed-rows{margin-top:10px;display:flex;flex-direction:column;gap:8px;}',
+        '.sku-ed-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}',
+        '.sku-ed-row label{font-size:.75rem;font-weight:700;color:#334155;}',
+        '.sku-ed-name{flex:1;min-width:130px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:.85rem;background:#fff;}',
+        '.sku-ed-qty{width:76px;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:.85rem;background:#fff;}',
+        '.sku-ed-remove{background:#fff;border:1.5px solid #fca5a5;color:#dc2626;width:32px;height:32px;border-radius:8px;font-weight:800;cursor:pointer;line-height:1;}',
+        '.sku-ed-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center;}',
+        '.sku-ed-apply{background:#2563eb;color:#fff;border:none;padding:9px 22px;border-radius:8px;font-weight:700;font-size:.88rem;cursor:pointer;}',
+        '.sku-ed-apply:hover{background:#1d4ed8;}',
+        '.sku-ed-add{background:#fff;border:1.5px solid #2563eb;color:#2563eb;padding:8px 14px;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;}',
+        '.sku-ed-note{font-size:.83rem;color:#475569;margin-top:6px;line-height:1.5;}',
+        '.sku-ed-success{color:#15803d;font-weight:700;font-size:.86rem;}'
+      ].join('\n');
+      document.head.appendChild(st);
+    }
+    sec = document.createElement('div');
+    sec.id = 'skuEditorSection';
+    sec.className = 'sku-ed-section';
+    sec.style.display = 'none';
+    anchor.parentNode.insertBefore(sec, anchor);
+    return sec;
+  }
+
+  renderSkuEditor(feedback) {
+    const sec = this.ensureSkuEditor();
+    if (!sec) return;
+    const page = (this.pagesData && this.pagesData.length > 0) ? this.pagesData[this.currentPageIndex] : null;
+    if (!page) {
+      sec.style.display = 'none';
+      sec.innerHTML = '';
+      this._skuDraft = null;
+      this._skuDraftPage = -1;
+      return;
+    }
+    const esc = (s) => (s == null ? '' : s.toString()).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const pageLabel = 'Page ' + (page.pageNum || (this.currentPageIndex + 1)) + (page.platform && page.platform.name ? ' — ' + page.platform.name : '');
+    const headHtml =
+      '<div class="sku-ed-head"><span class="sku-ed-title">✏️ SKU Editor <span style="font-weight:600;color:#64748b;font-size:.8rem;">(Optional — Manual)</span></span>' +
+      '<span class="sku-ed-page">' + esc(pageLabel) + '</span></div>';
+
+    const entries = this.getPageSkuEntries(page);
+    if (!entries) {
+      sec.style.display = 'block';
+      sec.innerHTML = headHtml +
+        '<div class="sku-ed-note">Is page par ShipCrop khud SKU line nahi lagata — SKU is label par pehle se printed hai, isliye yahan se usey badla nahi ja sakta. Ye editor sirf un pages ke liye hai jahan SKU line ShipCrop auto-fill karta hai (Healthmug / Amazon ATS).</div>';
+      this._skuDraft = null;
+      this._skuDraftPage = this.currentPageIndex;
+      return;
+    }
+
+    if (this._skuDraftPage !== this.currentPageIndex || !Array.isArray(this._skuDraft)) {
+      this._skuDraft = entries.map(e => ({ sku: e.sku, qty: e.qty }));
+      this._skuDraftPage = this.currentPageIndex;
+    }
+    const draft = this._skuDraft;
+
+    let rowsHtml = '';
+    draft.forEach((e, i) => {
+      rowsHtml +=
+        '<div class="sku-ed-row" data-idx="' + i + '">' +
+        '<label>SKU</label>' +
+        '<input type="text" class="sku-ed-name" data-idx="' + i + '" value="' + esc(e.sku) + '" placeholder="SKU naam likho" autocomplete="off">' +
+        '<label>Qty</label>' +
+        '<input type="number" class="sku-ed-qty" data-idx="' + i + '" value="' + esc(e.qty) + '" min="1" step="1">' +
+        '<button type="button" class="sku-ed-remove" data-idx="' + i + '" title="Ye SKU hata do">×</button>' +
+        '</div>';
+    });
+
+    sec.style.display = 'block';
+    sec.innerHTML = headHtml +
+      '<div class="sku-ed-hint">Is page ke SKU naam ya quantity mein galti hai to yahan theek karke <strong>Apply</strong> dabao — Download wali PDF mein update ho jayega. Zyada se zyada 4 SKU ek page par.</div>' +
+      '<div class="sku-ed-rows">' + rowsHtml + '</div>' +
+      '<div class="sku-ed-actions">' +
+      '<button type="button" class="sku-ed-apply" id="skuEdApplyBtn">Apply</button>' +
+      (draft.length < 4 ? '<button type="button" class="sku-ed-add" id="skuEdAddBtn">+ Add SKU</button>' : '') +
+      (feedback === 'applied' ? '<span class="sku-ed-success">✓ Apply ho gaya — Download PDF mein naya SKU/Qty aayega.</span>' : '') +
+      (feedback === 'removed' ? '<span class="sku-ed-success">✓ Is page se SKU line hata di gayi hai.</span>' : '') +
+      '</div>';
+
+    sec.querySelectorAll('.sku-ed-name').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const i = parseInt(inp.getAttribute('data-idx'), 10);
+        if (this._skuDraft && this._skuDraft[i]) this._skuDraft[i].sku = inp.value;
+      });
+    });
+    sec.querySelectorAll('.sku-ed-qty').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const i = parseInt(inp.getAttribute('data-idx'), 10);
+        if (this._skuDraft && this._skuDraft[i]) this._skuDraft[i].qty = inp.value;
+      });
+    });
+    sec.querySelectorAll('.sku-ed-remove').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = parseInt(btn.getAttribute('data-idx'), 10);
+        if (this._skuDraft) {
+          this._skuDraft.splice(i, 1);
+          this.renderSkuEditor();
+        }
+      });
+    });
+    const addBtn = document.getElementById('skuEdAddBtn');
+    if (addBtn) {
+      addBtn.addEventListener('click', () => {
+        if (this._skuDraft && this._skuDraft.length < 4) {
+          this._skuDraft.push({ sku: '', qty: '1' });
+          this.renderSkuEditor();
+        }
+      });
+    }
+    const applyBtn = document.getElementById('skuEdApplyBtn');
+    if (applyBtn) {
+      applyBtn.addEventListener('click', () => this.applySkuEditor());
+    }
+  }
+
+  applySkuEditor() {
+    const page = (this.pagesData && this.pagesData.length > 0) ? this.pagesData[this.currentPageIndex] : null;
+    if (!page || !Array.isArray(this._skuDraft)) return;
+    const newEntries = this._skuDraft
+      .map(e => ({ sku: (e.sku || '').trim(), qty: (e.qty == null || ('' + e.qty).trim() === '') ? '1' : ('' + e.qty).trim() }))
+      .filter(e => e.sku.length > 0)
+      .map(e => ({ sku: e.sku, shortSku: e.sku, qty: e.qty }));
+
+    if (newEntries.length === 0) {
+      if (page.box) page.box.overlayText = null;
+      page.overlayText = null;
+      page.sku = '';
+      page.quantity = 1;
+    } else {
+      let ov = this.getPageSkuOverlay(page);
+      if (!ov) return;
+      ov.entries = newEntries;
+      ov.sku = newEntries[0].sku;
+      ov.qty = newEntries[0].qty;
+      if (page.box && page.box.overlayText) page.box.overlayText = ov;
+      if (page.overlayText) page.overlayText = ov;
+      page.sku = newEntries.map(e => e.sku).join(', ');
+      page.quantity = newEntries[0].qty;
+    }
+
+    const elSku = document.getElementById('metaSku');
+    if (elSku) elSku.textContent = page.sku || '-';
+    const elQty = document.getElementById('metaQty');
+    if (elQty) elQty.textContent = page.quantity || 1;
+
+    if (window.saveLayoutState) {
+      try { window.saveLayoutState(this.pagesData); } catch (e) {}
+    }
+    this._skuDraft = newEntries.map(e => ({ sku: e.sku, qty: e.qty }));
+    this.renderSkuEditor(newEntries.length === 0 ? 'removed' : 'applied');
   }
 
   async downloadCroppedPDF() {
