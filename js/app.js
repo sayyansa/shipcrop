@@ -7068,29 +7068,35 @@ class ShipCropApp {
   ensureSkuEditor() {
     let sec = document.getElementById('skuEditorSection');
     if (sec) return sec;
-    const anchor = document.getElementById('croppedPreviewContainer');
-    if (!anchor || !anchor.parentNode) return null;
+    const previewBox = document.getElementById('croppedPreviewContainer');
+    if (!previewBox) return null;
+    // Ship (2026-12-09): the editor must sit ABOVE the PDF preview as its
+    // own small strip — not inside/beside the preview stage, which squeezed
+    // the label. Insert before the whole stage area so it spans full width.
+    const anchor = previewBox.closest('.preview-stage-area') || previewBox;
+    if (!anchor.parentNode) return null;
     if (!document.getElementById('skuEditorStyles')) {
       const st = document.createElement('style');
       st.id = 'skuEditorStyles';
       st.textContent = [
-        '.sku-ed-section{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:12px 14px;margin:10px 0;}',
+        '.sku-ed-section{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:8px;padding:8px 10px;margin:8px 0;width:100%;box-sizing:border-box;}',
         '.sku-ed-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}',
-        '.sku-ed-title{font-weight:800;color:#0f172a;font-size:.95rem;}',
-        '.sku-ed-page{font-size:.78rem;color:#1d4ed8;font-weight:700;}',
-        '.sku-ed-hint{font-size:.78rem;color:#475569;margin-top:4px;}',
-        '.sku-ed-rows{margin-top:10px;display:flex;flex-direction:column;gap:8px;}',
-        '.sku-ed-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}',
-        '.sku-ed-row label{font-size:.75rem;font-weight:700;color:#334155;}',
-        '.sku-ed-name{flex:1;min-width:130px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:.85rem;background:#fff;}',
-        '.sku-ed-qty{width:76px;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:.85rem;background:#fff;}',
-        '.sku-ed-remove{background:#fff;border:1.5px solid #fca5a5;color:#dc2626;width:32px;height:32px;border-radius:8px;font-weight:800;cursor:pointer;line-height:1;}',
-        '.sku-ed-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center;}',
-        '.sku-ed-apply{background:#2563eb;color:#fff;border:none;padding:9px 22px;border-radius:8px;font-weight:700;font-size:.88rem;cursor:pointer;}',
+        '.sku-ed-title{font-weight:800;color:#0f172a;font-size:.85rem;}',
+        '.sku-ed-page{font-size:.72rem;color:#1d4ed8;font-weight:700;}',
+        '.sku-ed-hint{font-size:.72rem;color:#475569;margin-top:2px;}',
+        '.sku-ed-main{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;}',
+        '.sku-ed-row{display:flex;gap:6px;align-items:center;flex:1 1 auto;min-width:0;}',
+        '.sku-ed-row label{font-size:.72rem;font-weight:700;color:#334155;}',
+        '.sku-ed-name{flex:1;min-width:110px;padding:6px 8px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:.82rem;background:#fff;}',
+        '.sku-ed-qty{width:62px;padding:6px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:.82rem;background:#fff;}',
+        '.sku-ed-remove{background:#fff;border:1.5px solid #fca5a5;color:#dc2626;width:28px;height:28px;border-radius:7px;font-weight:800;cursor:pointer;line-height:1;flex:0 0 auto;}',
+        '.sku-ed-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}',
+        '.sku-ed-apply{background:#2563eb;color:#fff;border:none;padding:7px 18px;border-radius:7px;font-weight:700;font-size:.82rem;cursor:pointer;min-height:34px;}',
         '.sku-ed-apply:hover{background:#1d4ed8;}',
-        '.sku-ed-add{background:#fff;border:1.5px solid #2563eb;color:#2563eb;padding:8px 14px;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;}',
-        '.sku-ed-note{font-size:.83rem;color:#475569;margin-top:6px;line-height:1.5;}',
-        '.sku-ed-success{color:#15803d;font-weight:700;font-size:.86rem;}'
+        '.sku-ed-add{background:#fff;border:1.5px solid #2563eb;color:#2563eb;padding:6px 12px;border-radius:7px;font-weight:700;font-size:.78rem;cursor:pointer;min-height:34px;}',
+        '.sku-ed-note{font-size:.8rem;color:#475569;margin-top:6px;line-height:1.5;}',
+        '.sku-ed-success{color:#15803d;font-weight:700;font-size:.8rem;}',
+        '@media (max-width:768px){.sku-ed-section{padding:8px;}.sku-ed-row{flex:1 1 100%;}.sku-ed-name{flex:1 1 auto;min-width:0;}.sku-ed-actions{flex:1 1 100%;}.sku-ed-apply,.sku-ed-add{min-height:38px;flex:1;}.sku-ed-success{flex:1 1 100%;}}'
       ].join('\n');
       document.head.appendChild(st);
     }
@@ -7149,14 +7155,14 @@ class ShipCropApp {
 
     sec.style.display = 'block';
     sec.innerHTML = headHtml +
-      '<div class="sku-ed-hint">Is page ke SKU naam ya quantity mein galti hai to yahan theek karke <strong>Apply</strong> dabao — Download wali PDF mein update ho jayega. Zyada se zyada 4 SKU ek page par.</div>' +
-      '<div class="sku-ed-rows">' + rowsHtml + '</div>' +
+      '<div class="sku-ed-hint">Is page ke SKU naam ya quantity mein galti hai to yahan theek karke <strong>Apply</strong> dabao — preview mein bhi naya SKU dikhega aur Download wali PDF mein bhi update ho jayega. Zyada se zyada 4 SKU ek page par.</div>' +
+      '<div class="sku-ed-main">' + rowsHtml +
       '<div class="sku-ed-actions">' +
       '<button type="button" class="sku-ed-apply" id="skuEdApplyBtn">Apply</button>' +
       (draft.length < 4 ? '<button type="button" class="sku-ed-add" id="skuEdAddBtn">+ Add SKU</button>' : '') +
-      (feedback === 'applied' ? '<span class="sku-ed-success">✓ Apply ho gaya — Download PDF mein naya SKU/Qty aayega.</span>' : '') +
+      (feedback === 'applied' ? '<span class="sku-ed-success">✓ Apply ho gaya — preview aur Download PDF dono mein naya SKU/Qty dikhega.</span>' : '') +
       (feedback === 'removed' ? '<span class="sku-ed-success">✓ Is page se SKU line hata di gayi hai.</span>' : '') +
-      '</div>';
+      '</div></div>';
 
     sec.querySelectorAll('.sku-ed-name').forEach(inp => {
       inp.addEventListener('input', () => {
