@@ -4871,7 +4871,12 @@ class PDFEngine {
       return targetCanvas;
     }
 
-    if (platform && platform.id === 'healthmug' && platform.customWidth && platform.customHeight) {
+    // TASK 2 fix (Ship, 2026-12-09 raat): Small Cropped Label wale box par
+    // (pehchan: box.forceAutoFit === true — generator usi flag se natural size rakhta hai)
+    // preview ko 115 × 163 portrait mein kheenchna GALAT tha — download proper aata tha lekin
+    // screen par label lamba-khincha dikhta tha. Small format mein preview bilkul waisa hi
+    // dikhega jaisa download hota hai — asli box ke size mein, koi stretch nahi.
+    if (platform && platform.id === 'healthmug' && platform.customWidth && platform.customHeight && !(box && box.forceAutoFit === true)) {
       const targetCanvas = document.createElement('canvas');
       const targetRatio = platform.customWidth / platform.customHeight; // 115 / 163 = 0.7055
       targetCanvas.height = outCanvas.height;
@@ -7340,6 +7345,9 @@ class ShipCropApp {
       if (isAuto) {
         const platName = cur.platform?.name || 'Auto-Fit';
         this.previewCroppedSize.textContent = `Cropped: ${cropWmm} × ${cropHmm} mm (${platName})`;
+      } else if (cur.box?.forceAutoFit === true && cur.box?.targetSize) {
+        // Small Cropped Label: upar asli chhota size hi dikhe, 115 × 163 nahi
+        this.previewCroppedSize.textContent = `Cropped: ${cur.box.targetSize} (${cur.platform?.name || 'Healthmug'} Small)`;
       } else if (cur.platform?.customWidth && cur.platform?.customHeight) {
         const u = cur.platform.unit || 'mm';
         this.previewCroppedSize.textContent = `Cropped: ${cur.platform.customWidth} × ${cur.platform.customHeight} ${u} (${cur.platform.name || 'Custom'})`;
