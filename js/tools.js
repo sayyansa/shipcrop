@@ -1781,6 +1781,11 @@
         this.rotateCurrentPage();
       });
 
+      // Stage wala Rotate button — pehle is par listener hi nahi tha (dead button tha)
+      this.rotatePageBtn?.addEventListener('click', () => {
+        this.rotateCurrentPage();
+      });
+
       // 3. Fine-Tune Position & Unit Switcher
       Object.entries(this.unitButtons).forEach(([unitKey, btn]) => {
         btn?.addEventListener('click', () => {
