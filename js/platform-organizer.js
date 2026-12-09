@@ -1063,14 +1063,29 @@
       // original roop mein (bina crop) end mein judte hain.
       const multiInvoiceOn = (typeof localStorage !== 'undefined' && localStorage.getItem('shipcrop_invoice_multi') === 'true');
       const planForPages = (pages) => {
-        if (!multiInvoiceOn || !this.invoicePages || this.invoicePages.length === 0) return null;
-        const fileIdxSet = new Set((pages || []).map(p => p.fileIndex));
+        if (!multiInvoiceOn) return null;
         const m = new Map();
-        this.invoicePages.forEach(inv => {
-          if (!fileIdxSet.has(inv.fileIndex)) return;
-          if (!m.has(inv.buffer)) m.set(inv.buffer, []);
-          m.get(inv.buffer).push(inv.pageNumber - 1);
+        const addIdx = (buf, idx) => {
+          if (!buf || !Number.isInteger(idx) || idx < 0) return;
+          if (!m.has(buf)) m.set(buf, []);
+          if (!m.get(buf).includes(idx)) m.get(buf).push(idx);
+        };
+        // (a) Record hue pure invoice pages — sirf un files ke liye jinke labels is batch mein hain
+        if (this.invoicePages && this.invoicePages.length > 0) {
+          const fileIdxSet = new Set((pages || []).map(p => p.fileIndex));
+          this.invoicePages.forEach(inv => {
+            if (fileIdxSet.has(inv.fileIndex)) addIdx(inv.buffer, inv.pageNumber - 1);
+          });
+        }
+        // (b) Same-page invoice: label page par mask/overlay hai matlab invoice
+        // usi page par tha (Healthmug/Amazon A4) — uska FULL original page jodo
+        (pages || []).forEach(p => {
+          const bx = p.box || {};
+          if (p.mask || p.overlayText || bx.mask || bx.overlayText) {
+            addIdx(p.rawBuffer || p.buffer, ((p.filePageNum || p.pageNumber || p.pageNum) || 1) - 1);
+          }
         });
+        m.forEach((arr, k) => m.set(k, arr.slice().sort((a, b) => a - b)));
         return m.size > 0 ? m : null;
       };
 
