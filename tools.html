@@ -88,7 +88,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="css/style.css?v=20261209_thumbs2.0.0">
   <link rel="stylesheet" href="css/premium-hero.css?v=20261127_v3.0.0">
-  <link rel="stylesheet" href="css/tools.css?v=20261209_multi3">
+  <link rel="stylesheet" href="css/tools.css?v=20261209_multi5">
   
   <!-- Vendor Libraries -->
   <script src="vendor/pdf-lib.min.js?v=20261127_v3.0.0"></script>
@@ -945,7 +945,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="tool-title-text">
             <h2>Crop PDF</h2>
-            <p>Interactive precision PDF cropper with presets, aspect lock, fine-tuning, and multi-file processing.</p>
+            <p>Box ko drag karke area select karo, phir cropped PDF download karo.</p>
           </div>
         </div>
 
@@ -1014,10 +1014,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
 
           <div class="crop-file-actions">
-            <button type="button" class="btn-ctrl-crop-main" id="cropHeaderActionBtn" title="Crop & Download PDF">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              <span>Crop &amp; Download PDF</span>
-            </button>
             <button type="button" class="btn-ctrl-add" id="cropAddMoreFilesBtn" title="Add more PDF files without removing current selection">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
               Add PDF
@@ -1065,7 +1061,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <span>Rotate</span>
                 </button>
                 <div class="crop-dimension-live-pill" id="cropActionSummaryTag">100 × 150 mm</div>
-                <button type="button" class="btn-crop-stage-action" id="cropStageActionBtn" style="display: none;" aria-hidden="true"></button>
               </div>
             </div>
 
@@ -1142,17 +1137,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="crop-sidebar-title">
                 <div class="crop-title-with-icon">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                  <span>Crop Mode &amp; Orientation</span>
+                  <span>Crop Mode</span>
                 </div>
               </div>
               <div class="crop-tool-btn-grid">
                 <button type="button" class="crop-tool-pill-btn primary-tint" id="btnCropQuickAuto" title="Automatically detect document or label borders">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                   <span>Auto Detect</span>
-                </button>
-                <button type="button" class="crop-tool-pill-btn" id="cropRotateSidebarBtn" title="Rotate page 90° Clockwise">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                  <span>Rotate 90°</span>
                 </button>
               </div>
             </div>
@@ -2057,7 +2048,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Main Tools Logic Script -->
   <script src="js/tool-lock.js?v=20261127_v3.0.0"></script>
   <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
-  <script src="js/tools.js?v=20261209_multi4"></script>
+  <script src="js/tools.js?v=20261209_multi5"></script>
   <script>
     function applyToolsPageSettings(settings) {
       if (!settings) return;

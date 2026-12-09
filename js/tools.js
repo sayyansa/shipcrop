@@ -1769,9 +1769,10 @@
         });
       }
 
-      // Auto-Detect Button
+      // Auto-Detect Button (method ka sahi naam autoDetectContent hai —
+      // purana autoDetectCrop naam galat tha, isliye button dead tha)
       this.btnQuickAuto?.addEventListener('click', () => {
-        this.autoDetectCrop();
+        this.autoDetectContent();
       });
 
       // Rotate Sidebar Button

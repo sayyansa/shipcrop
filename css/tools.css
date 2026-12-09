@@ -7773,3 +7773,9 @@
 .compress-stat-value.compress-saved { color: #059669; }
 .compress-stat-arrow { font-size: 20px; color: #6B7280; }
 .compress-result-text { color: #374151; line-height: 1.55; margin: 10px 0 4px; }
+
+/* Crop stage saaf-suthra (Ship, 2026-12-09): "Page 1 of 2" mein saaf spaces,
+   aur box ke upar wala dimension tag hata diya — wahi jaankari upar pill mein hai,
+   tag label/barcode ke upar aa jata tha. */
+.crop-page-indicator { display: inline-flex; align-items: baseline; gap: 5px; }
+#cropInfoTag { display: none !important; }
