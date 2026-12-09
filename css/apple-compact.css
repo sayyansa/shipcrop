@@ -926,13 +926,36 @@ h2 {
     color: #54677f;
     margin-top: 7px;
   }
+  /* Hero: title ke side mein chhoti real photo (mockup jaisa layout) */
+  .hero-header-wrap {
+    display: grid !important;
+    grid-template-columns: 1fr 106px;
+    grid-template-areas:
+      "title img"
+      "tag img"
+      "cta cta";
+    column-gap: 12px;
+    align-items: center;
+  }
+  .hero-main-title {
+    grid-area: title;
+  }
+  .hero-app-tagline {
+    grid-area: tag;
+  }
   .hero-mobile-visual {
+    grid-area: img;
     display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 14px;
-    margin-top: 14px;
+    width: 106px;
+    height: 106px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0;
     border: 1px solid #d8e7fc;
+    box-shadow: var(--sc-shadow);
+  }
+  .hero-cta-buttons {
+    grid-area: cta;
   }
   .hero-feature-inline {
     display: none !important;
