@@ -7224,6 +7224,11 @@ class ShipCropApp {
     const elQty = document.getElementById('metaQty');
     if (elQty) elQty.textContent = page.quantity || 1;
 
+    // Redraw the on-screen cropped preview so the applied SKU/Qty shows
+    // on the label right away (Ship's request, 2026-12-09). The preview
+    // canvas renderer draws the same overlay entries as the PDF output.
+    try { this.updateCroppedPreviewImage(); } catch (e) {}
+
     if (window.saveLayoutState) {
       try { window.saveLayoutState(this.pagesData); } catch (e) {}
     }
