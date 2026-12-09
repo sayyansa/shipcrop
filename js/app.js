@@ -7079,7 +7079,7 @@ class ShipCropApp {
       const st = document.createElement('style');
       st.id = 'skuEditorStyles';
       st.textContent = [
-        '.sku-ed-section{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:8px;padding:8px 10px;margin:8px auto;width:100%;max-width:720px;box-sizing:border-box;}',
+        '.sku-ed-section{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:8px;padding:8px 10px;margin:8px auto;width:100%;max-width:720px;box-sizing:border-box;position:sticky;top:88px;z-index:60;box-shadow:0 4px 14px rgba(15,23,42,0.10);}',
         '.sku-ed-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}',
         '.sku-ed-title{font-weight:800;color:#0f172a;font-size:.85rem;}',
         '.sku-ed-page{font-size:.72rem;color:#1d4ed8;font-weight:700;}',
@@ -7094,6 +7094,8 @@ class ShipCropApp {
         '.sku-ed-apply{background:#2563eb;color:#fff;border:none;padding:7px 18px;border-radius:7px;font-weight:700;font-size:.82rem;cursor:pointer;min-height:34px;}',
         '.sku-ed-apply:hover{background:#1d4ed8;}',
         '.sku-ed-add{background:#fff;border:1.5px solid #2563eb;color:#2563eb;padding:6px 12px;border-radius:7px;font-weight:700;font-size:.78rem;cursor:pointer;min-height:34px;}',
+        '.sku-ed-download{background:#16a34a;color:#fff;border:none;padding:7px 16px;border-radius:7px;font-weight:700;font-size:.82rem;cursor:pointer;min-height:34px;}',
+        '.sku-ed-download:hover{background:#15803d;}',
         '.sku-ed-note{font-size:.8rem;color:#475569;margin-top:6px;line-height:1.5;}',
         '.sku-ed-success{color:#15803d;font-weight:700;font-size:.8rem;}',
         '@media (max-width:768px){.sku-ed-section{padding:8px;}.sku-ed-row{flex:1 1 100%;}.sku-ed-name{flex:1 1 auto;min-width:0;max-width:none;}.sku-ed-actions{flex:1 1 100%;}.sku-ed-apply,.sku-ed-add{min-height:38px;flex:1;}.sku-ed-success{flex:1 1 100%;}}'
@@ -7129,7 +7131,9 @@ class ShipCropApp {
     if (!entries) {
       sec.style.display = 'block';
       sec.innerHTML = headHtml +
-        '<div class="sku-ed-note">Is page par ShipCrop khud SKU line nahi lagata — SKU is label par pehle se printed hai, isliye yahan se usey badla nahi ja sakta. Ye editor sirf un pages ke liye hai jahan SKU line ShipCrop auto-fill karta hai (Healthmug / Amazon ATS).</div>';
+        '<div class="sku-ed-note">Is page par ShipCrop khud SKU line nahi lagata — SKU is label par pehle se printed hai, isliye yahan se usey badla nahi ja sakta. Ye editor sirf un pages ke liye hai jahan SKU line ShipCrop auto-fill karta hai (Healthmug / Amazon ATS).</div>' +
+        '<div class="sku-ed-actions" style="margin-top:8px;"><button type="button" class="sku-ed-download" id="skuEdDownloadBtn">⬇ Download PDF</button></div>';
+      this.bindSkuDownload(sec);
       this._skuDraft = null;
       this._skuDraftPage = this.currentPageIndex;
       return;
@@ -7160,6 +7164,7 @@ class ShipCropApp {
       '<div class="sku-ed-actions">' +
       '<button type="button" class="sku-ed-apply" id="skuEdApplyBtn">Apply</button>' +
       (draft.length < 4 ? '<button type="button" class="sku-ed-add" id="skuEdAddBtn">+ Add SKU</button>' : '') +
+      '<button type="button" class="sku-ed-download" id="skuEdDownloadBtn">⬇ Download PDF</button>' +
       (feedback === 'applied' ? '<span class="sku-ed-success">✓ Apply ho gaya — preview aur Download PDF dono mein naya SKU/Qty dikhega.</span>' : '') +
       (feedback === 'removed' ? '<span class="sku-ed-success">✓ Is page se SKU line hata di gayi hai.</span>' : '') +
       '</div></div>';
@@ -7197,6 +7202,24 @@ class ShipCropApp {
     const applyBtn = document.getElementById('skuEdApplyBtn');
     if (applyBtn) {
       applyBtn.addEventListener('click', () => this.applySkuEditor());
+    }
+    this.bindSkuDownload(sec);
+  }
+
+  // The editor strip is sticky (Ship, 2026-12-09: no scrolling down to
+  // download) — its Download button triggers the main Download flow.
+  bindSkuDownload(sec) {
+    const dlBtn = sec ? sec.querySelector('#skuEdDownloadBtn') : null;
+    if (dlBtn) {
+      dlBtn.addEventListener('click', () => this.triggerMainDownload());
+    }
+  }
+
+  triggerMainDownload() {
+    if (this.btnDownload) {
+      this.btnDownload.click();
+    } else if (typeof this.downloadCroppedPDF === 'function') {
+      this.downloadCroppedPDF();
     }
   }
 
