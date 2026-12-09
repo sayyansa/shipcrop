@@ -142,8 +142,9 @@ class ShipCropSidePanel {
     });
 
     // Invoice ON/OFF toggles (Ship, 2026-12-09) — per platform, localStorage
-    // mein save hote hain; app.js / platform-organizer.js download ke time
-    // 'shipcrop_invoice_<platform>' key padh kar asal processing badalte hain.
+    // mein save hote hain. ON ho to workspace mein alag "Download Invoice"
+    // button dikhta hai (invoice label PDF mein NAHI judta); app.js /
+    // platform-organizer.js 'shipcrop_invoice_<platform>' key padhte hain.
     [
       ['panelSwitchInvoiceAmazon', 'amazon'],
       ['panelSwitchInvoiceFlipkart', 'flipkart'],
@@ -156,6 +157,12 @@ class ShipCropSidePanel {
       try { el.checked = localStorage.getItem('shipcrop_invoice_' + key) === 'true'; } catch (e) {}
       el.addEventListener('change', () => {
         try { localStorage.setItem('shipcrop_invoice_' + key, el.checked ? 'true' : 'false'); } catch (e) {}
+        // Workspace khula ho to invoice button turant refresh karo
+        try {
+          if (window.shipCropApp && typeof window.shipCropApp.refreshInvoiceButton === 'function') {
+            window.shipCropApp.refreshInvoiceButton();
+          }
+        } catch (e) {}
       });
     });
 

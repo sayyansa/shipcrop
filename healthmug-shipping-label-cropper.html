@@ -66,7 +66,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261209_thumbs2.0.0">
+  <link rel="stylesheet" href="css/style.css?v=20261209_invoice1.0.0">
   <link rel="stylesheet" href="css/side-panel.css?v=20261208_paneloff">
   <link rel="stylesheet" href="css/landing-animations.css?v=20261127_v3.0.0">
   <link rel="stylesheet" href="css/mobile-auth.css?v=20261127_v3.0.0">
@@ -1100,6 +1100,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                 Print Labels
               </button>
+              <button id="btnDownloadInvoice" class="btn-invoice-action" style="display:none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                <span class="btn-invoice-label">Download Invoice</span>
+              </button>
               <button id="btnDownload" class="btn-primary-action">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                 Download Cropped PDF
@@ -1120,6 +1124,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             To protect customer data, we do not permanently store customer PDFs. This temporary file will be automatically removed from the session when the timer expires.
           </p>
           <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="btnDownloadInvoiceRetention" class="btn-invoice-action" style="display:none; padding: 12px 24px; font-size: 16px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px; vertical-align: middle;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              <span class="btn-invoice-label">Download Invoice</span>
+            </button>
             <button id="btnDownloadAgain" class="btn-primary-action" style="padding: 12px 24px; font-size: 16px;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px; vertical-align: middle;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
               Download PDF Again
@@ -1308,7 +1316,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <span class="panel-switch-slider"></span>
                   </label>
                 </div>
-                <p style="font-size: 11.5px; line-height: 1.5; color: #64748b; margin: 8px 0 0;">ON: the original invoice pages are added at the end of the downloaded PDF. OFF: shipping label only.</p>
+                <p style="font-size: 11.5px; line-height: 1.5; color: #64748b; margin: 8px 0 0;">ON: after processing, a separate &ldquo;Download Invoice&rdquo; button appears — invoices download as their own PDF (full invoice pages, or the invoice part below the label). OFF: shipping label only.</p>
               </div>
 
               <!-- Interface Language -->
@@ -2090,8 +2098,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Application Modules -->
   <script src="js/tool-lock.js?v=20261127_v3.0.0"></script>
   <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
-  <script src="js/app.js?v=20261209_skuv21"></script>
-  <script src="js/side-panel.js?v=20261209_invoice1"></script>
+  <script src="js/app.js?v=20261209_skuv22"></script>
+  <script src="js/side-panel.js?v=20261209_invoice2"></script>
   <script src="js/landing-animations.js?v=20261127_v3.0.0"></script>
   <script src="js/smart-pdf-animation.js?v=20261127_v3.0.0"></script>
 

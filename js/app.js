@@ -3336,7 +3336,7 @@ class PDFEngine {
    * @param {Function|null} onProgress - optional progress callback (current, total, message)
    * @returns {Promise<Uint8Array>} merged and cropped PDF bytes
    */
-  async cropAndMergeLossless(pagesList, onProgress = null, invoicePlan = null) {
+  async cropAndMergeLossless(pagesList, onProgress = null) {
     const { PDFDocument, degrees } = this.getPDFLib();
     const finalDoc = await PDFDocument.create();
 
@@ -3999,22 +3999,6 @@ class PDFEngine {
       }
     }
 
-    // Optional invoice pages (Ship, 2026-12-09): caller invoicePlan deta hai —
-    // Map<rawBuffer, number[]> (0-based source page indices). Ye pages BINA kisi
-    // crop/mask/overlay ke, original haal mein label pages ke BAAD judte hain.
-    let appendedInvoiceCount = 0;
-    if (invoicePlan && invoicePlan.size > 0) {
-      for (const [invBuf, invIndices] of invoicePlan.entries()) {
-        const invSrcDoc = docCache.get(invBuf);
-        if (!invSrcDoc || !invIndices || invIndices.length === 0) continue;
-        const validIdx = invIndices.filter(i => Number.isInteger(i) && i >= 0 && i < invSrcDoc.getPageCount());
-        if (validIdx.length === 0) continue;
-        const invCopies = await finalDoc.copyPages(invSrcDoc, validIdx);
-        invCopies.forEach(p => finalDoc.addPage(p));
-        appendedInvoiceCount += invCopies.length;
-      }
-    }
-
     const outBytes = await finalDoc.save();
 
     // Strict Programmatic Output Verification
@@ -4026,10 +4010,72 @@ class PDFEngine {
       throw new Error("Output verification failed: Generated file does not contain a valid PDF header.");
     }
     const verifyDoc = await PDFDocument.load(outBytes, { ignoreEncryption: true });
-    if (verifyDoc.getPageCount() !== pagesList.length + appendedInvoiceCount) {
-      throw new Error(`Output verification failed: Expected ${pagesList.length + appendedInvoiceCount} pages, but generated ${verifyDoc.getPageCount()} pages.`);
+    if (verifyDoc.getPageCount() !== pagesList.length) {
+      throw new Error(`Output verification failed: Expected ${pagesList.length} pages, but generated ${verifyDoc.getPageCount()} pages.`);
     }
 
+    return outBytes;
+  }
+
+  /**
+   * Alag Invoice PDF builder (Ship, 2026-12-09 — revised design): invoice
+   * label PDF mein NAHI judta; uski apni PDF banti hai.
+   * entries: [{ rawBuffer, pageIndex (0-based), regionTopFromBottom (pt) | null }]
+   * - regionTopFromBottom null  → poora original page as-is
+   * - regionTopFromBottom > 0   → page ka neeche wala hissa (bottom se itne
+   *   points tak) — Healthmug A4 par dotted line ke neeche wala GST invoice
+   * @returns {Promise<Uint8Array|null>} bytes, ya null agar koi page na bane
+   */
+  async buildInvoicePdfBytes(entries) {
+    if (!entries || entries.length === 0) return null;
+    const { PDFDocument } = this.getPDFLib();
+    const outDoc = await PDFDocument.create();
+    const docCache = new Map();
+    let added = 0;
+
+    for (const e of entries) {
+      if (!e || !e.rawBuffer) continue;
+      let srcDoc = docCache.get(e.rawBuffer);
+      if (!srcDoc) {
+        let bytesToLoad;
+        if (e.rawBuffer instanceof Uint8Array) {
+          try { bytesToLoad = new Uint8Array(e.rawBuffer.slice(0)); } catch (err) { bytesToLoad = e.rawBuffer; }
+        } else if (e.rawBuffer instanceof ArrayBuffer) {
+          try { bytesToLoad = new Uint8Array(e.rawBuffer.slice(0)); } catch (err) { bytesToLoad = new Uint8Array(e.rawBuffer); }
+        } else if (e.rawBuffer?.buffer instanceof ArrayBuffer) {
+          try { bytesToLoad = new Uint8Array(e.rawBuffer.buffer.slice(e.rawBuffer.byteOffset || 0, (e.rawBuffer.byteOffset || 0) + (e.rawBuffer.byteLength || 0))); } catch (err) { bytesToLoad = e.rawBuffer; }
+        } else {
+          bytesToLoad = e.rawBuffer;
+        }
+        srcDoc = await PDFDocument.load(bytesToLoad, { ignoreEncryption: true });
+        docCache.set(e.rawBuffer, srcDoc);
+      }
+      const idx = e.pageIndex;
+      if (!Number.isInteger(idx) || idx < 0 || idx >= srcDoc.getPageCount()) continue;
+      const [copied] = await outDoc.copyPages(srcDoc, [idx]);
+      if (e.regionTopFromBottom && e.regionTopFromBottom > 0) {
+        try {
+          const size = copied.getSize();
+          // +10pt safety margin upar ki taraf — "GST/" header ki pehli line
+          // dotted line ke bilkul paas hoti hai, bina margin ke kat sakti hai
+          const h = Math.min(e.regionTopFromBottom + 10, size.height);
+          // Sanity: region page ke 10% se 95% ke beech ho tabhi crop karo,
+          // warna poora page hi de do (galat kata hua invoice bekaar hai)
+          if (h > size.height * 0.10 && h < size.height * 0.95) {
+            copied.setMediaBox(0, 0, size.width, h);
+            copied.setCropBox(0, 0, size.width, h);
+          }
+        } catch (regErr) {}
+      }
+      outDoc.addPage(copied);
+      added++;
+    }
+
+    if (added === 0) return null;
+    const outBytes = await outDoc.save();
+    if (!outBytes || outBytes.byteLength < 500) return null;
+    const header = String.fromCharCode(...outBytes.slice(0, 5));
+    if (!header.startsWith('%PDF')) return null;
     return outBytes;
   }
 
@@ -4802,6 +4848,8 @@ class ShipCropApp {
 
     // Action buttons
     this.btnDownload = document.getElementById('btnDownload');
+    this.btnDownloadInvoice = document.getElementById('btnDownloadInvoice');
+    this.btnDownloadInvoiceRetention = document.getElementById('btnDownloadInvoiceRetention');
     this.btnPrint = document.getElementById('btnPrint');
     this.btnCropAgain = document.getElementById('btnCropAgain');
     this.btnNewPdf = document.getElementById('btnNewPdf');
@@ -5302,6 +5350,8 @@ class ShipCropApp {
 
     // 8. Main Actions: Download, Print, New PDF
     if (this.btnDownload) this.btnDownload.addEventListener('click', () => this.downloadCroppedPDF());
+    if (this.btnDownloadInvoice) this.btnDownloadInvoice.addEventListener('click', () => this.downloadInvoicePDF());
+    if (this.btnDownloadInvoiceRetention) this.btnDownloadInvoiceRetention.addEventListener('click', () => this.downloadInvoicePDF());
     if (this.btnPrint) this.btnPrint.addEventListener('click', () => this.printCroppedLabel());
     if (this.btnCropAgain) this.btnCropAgain.addEventListener('click', () => this.setMode('adjust'));
     // --- Mandatory Controls: ADD PDF, REPLACE, CLEAR ALL ---
@@ -5950,8 +6000,8 @@ class ShipCropApp {
       let processedPageCount = 0;
 
       // Invoice bookkeeping (Ship, 2026-12-09): is session ke pure invoice
-      // pages yahan record honge — download ke time Invoice ON ho to
-      // buildInvoicePlan inhe original pages ke roop mein output mein jodta hai.
+      // pages yahan record honge — Invoice toggle ON ho to ye alag
+      // "Download Invoice" PDF mein jaate hain (collectInvoiceEntries).
       this.sessionInvoicePages = [];
 
       for (let dIdx = 0; dIdx < validDocs.length; dIdx++) {
@@ -6689,6 +6739,7 @@ class ShipCropApp {
         if (window.saveLayoutState) window.saveLayoutState(this.pagesData);
       }
       this.showPreview(isRestore);
+      try { this.refreshInvoiceButton(); } catch (e) {}
 
       // Direct Download (Only if user explicitly checked the box)
       const isDirectDownload = Boolean(this.optDirectDownload && this.optDirectDownload.checked);
@@ -7446,41 +7497,124 @@ class ShipCropApp {
     this.renderSkuEditor(newEntries.length === 0 ? 'removed' : 'applied');
   }
 
-  // Invoice plan (Ship, 2026-12-09): jin platforms ka Invoice toggle ON hai,
-  // unke liye Map<rawBuffer, number[]> (0-based source pages) banao —
-  // (a) processing ke time record hue pure invoice pages, aur
-  // (b) wo label pages jinke saath invoice ek hi page par tha (mask/overlay
-  //     wale pages — unka FULL original page invoice ke roop mein judega).
-  buildInvoicePlan(pagesList) {
+  // Invoice — ALAG download (Ship, 2026-12-09, revised design): invoice
+  // label PDF mein NAHI judta. Per-platform Invoice toggle ON ho to
+  // workspace mein alag "Download Invoice" button dikhta hai, jisse sirf
+  // invoice pages/hisson ki apni PDF (ShipCrop_Invoices.pdf) milti hai.
+  invoiceToggleOn(platId) {
+    if (!platId) return false;
+    try { return localStorage.getItem('shipcrop_invoice_' + platId) === 'true'; } catch (e) { return false; }
+  }
+
+  // Is batch ke invoice entries ikattha karo:
+  // (a) Pure invoice pages (processing ke time record hue) → poora page
+  // (b) Healthmug same-page invoice → label ke neeche, dotted line ke
+  //     neeche wala hissa (overlay.maskTopY = dotted line ki position,
+  //     page ke bottom se points mein) — sirf region
+  collectInvoiceEntries() {
+    const entries = [];
+    const seenByBuf = new Map();
+    const already = (buf, idx, kind) => {
+      if (!seenByBuf.has(buf)) seenByBuf.set(buf, new Set());
+      const s = seenByBuf.get(buf);
+      const k = idx + '|' + kind;
+      if (s.has(k)) return true;
+      s.add(k);
+      return false;
+    };
     try {
-      const plan = new Map();
-      const groups = new Map();
-      (pagesList || []).forEach(p => {
-        if (!p || !p.rawBuffer) return;
-        if (!groups.has(p.rawBuffer)) groups.set(p.rawBuffer, []);
-        groups.get(p.rawBuffer).push(p);
+      const pages = this.pagesData || [];
+      // Buffer → platform (usi file ke label pages se)
+      const bufPlat = new Map();
+      pages.forEach(p => {
+        if (p && p.rawBuffer && p.platform && p.platform.id && !bufPlat.has(p.rawBuffer)) {
+          bufPlat.set(p.rawBuffer, p.platform.id);
+        }
       });
+      const anyToggleOn = ['amazon', 'flipkart', 'healthmug', 'meesho'].some(id => this.invoiceToggleOn(id));
+      const toggleFor = (buf) => {
+        const platId = bufPlat.get(buf) || this.selectedPlatformId || '';
+        return platId ? this.invoiceToggleOn(platId) : anyToggleOn;
+      };
+
+      // (a) Pure invoice pages — poora original page
       const recorded = this.sessionInvoicePages || [];
-      groups.forEach((pages, buf) => {
-        const platId = (pages[0].platform && pages[0].platform.id) || '';
-        if (!platId) return;
-        let invOn = false;
-        try { invOn = localStorage.getItem('shipcrop_invoice_' + platId) === 'true'; } catch (e) {}
-        if (!invOn) return;
-        const idxSet = new Set();
-        recorded.forEach(r => { if (r.rawBuffer === buf) idxSet.add(r.filePageNum - 1); });
-        pages.forEach(pg => {
-          const bx = pg.box || {};
-          if (bx.mask || bx.overlayText || pg.mask || pg.overlayText) {
-            idxSet.add(((pg.filePageNum || pg.pageNum) || 1) - 1);
-          }
-        });
-        if (idxSet.size > 0) plan.set(buf, [...idxSet].sort((a, b) => a - b));
+      recorded.forEach(r => {
+        if (!r || !r.rawBuffer) return;
+        if (!toggleFor(r.rawBuffer)) return;
+        const idx = (r.filePageNum || 1) - 1;
+        if (already(r.rawBuffer, idx, 'full')) return;
+        entries.push({ rawBuffer: r.rawBuffer, pageIndex: idx, regionTopFromBottom: null });
       });
-      return plan.size > 0 ? plan : null;
+
+      // (b) Healthmug same-page invoice region
+      pages.forEach(p => {
+        if (!p || !p.rawBuffer) return;
+        const platId = (p.platform && p.platform.id) || '';
+        if (!this.invoiceToggleOn(platId)) return;
+        const bx = p.box || {};
+        const overlay = bx.overlayText || p.overlayText || null;
+        if (!overlay || !overlay.type || !String(overlay.type).startsWith('healthmug')) return;
+        if (overlay.isPreCropped) return;
+        const mask = bx.mask || p.mask || null;
+        let topFromBottom = (typeof overlay.maskTopY === 'number' && overlay.maskTopY > 0) ? overlay.maskTopY : null;
+        if (topFromBottom === null && mask && typeof mask.y === 'number' && typeof mask.height === 'number') {
+          topFromBottom = mask.y + mask.height;
+        }
+        if (!topFromBottom || topFromBottom <= 0) return;
+        const idx = ((p.filePageNum || p.pageNum) || 1) - 1;
+        if (already(p.rawBuffer, idx, 'full')) return; // poora page pehle se hai
+        if (already(p.rawBuffer, idx, 'region')) return;
+        entries.push({ rawBuffer: p.rawBuffer, pageIndex: idx, regionTopFromBottom: topFromBottom });
+      });
     } catch (e) {
-      console.warn('buildInvoicePlan failed:', e);
-      return null;
+      console.warn('collectInvoiceEntries failed:', e);
+    }
+    return entries;
+  }
+
+  // Invoice button ki visibility/count refresh karo (footer + retention dono)
+  refreshInvoiceButton() {
+    try {
+      const entries = this.collectInvoiceEntries();
+      this._invoiceEntries = entries;
+      const n = entries.length;
+      [this.btnDownloadInvoice, this.btnDownloadInvoiceRetention].forEach(btn => {
+        if (!btn) return;
+        btn.style.display = n > 0 ? '' : 'none';
+        const lbl = btn.querySelector('.btn-invoice-label');
+        if (lbl) lbl.textContent = n > 1 ? `Download Invoice (${n})` : 'Download Invoice';
+      });
+    } catch (e) {}
+  }
+
+  async downloadInvoicePDF() {
+    const btns = [this.btnDownloadInvoice, this.btnDownloadInvoiceRetention].filter(Boolean);
+    try {
+      const entries = (this._invoiceEntries && this._invoiceEntries.length) ? this._invoiceEntries : this.collectInvoiceEntries();
+      if (!entries.length) {
+        alert('Is batch mein koi invoice page nahi mila.');
+        return;
+      }
+      btns.forEach(b => { b.disabled = true; });
+      const bytes = await pdfEngine.buildInvoicePdfBytes(entries);
+      if (!bytes) throw new Error('Invoice PDF nahi ban payi.');
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ShipCrop_Invoices.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      if (window.ShipCropAnimations && typeof window.ShipCropAnimations.showDownloadSuccess === 'function') {
+        window.ShipCropAnimations.showDownloadSuccess();
+      }
+    } catch (err) {
+      alert('Error creating invoice PDF: ' + err.message);
+    } finally {
+      btns.forEach(b => { b.disabled = false; });
     }
   }
 
@@ -7498,18 +7632,9 @@ class ShipCropApp {
         this.btnDownload.innerHTML = `<span class="spinner-small"></span> Cropping ${cur}/${total} (${pct}%)...`;
       };
 
-      // Invoice ON/OFF (per platform) + Merge ON/OFF ka asal asar yahin padta hai
-      const invoicePlan = this.buildInvoicePlan(this.pagesData);
-      // TEMP DEBUG (2026-12-09): invoice plan khali kyun hai — asal wajah pakadne ke liye
-      try {
-        const dbgPlat = (this.pagesData[0]?.platform?.id) || '(none)';
-        const dbgLs = localStorage.getItem('shipcrop_invoice_' + dbgPlat);
-        const dbgMask = this.pagesData.filter(p => (p.box && p.box.mask) || p.mask).length;
-        const dbgOv = this.pagesData.filter(p => (p.box && p.box.overlayText) || p.overlayText).length;
-        const dbgRec = (this.sessionInvoicePages || []).length;
-        const dbgPlan = invoicePlan ? [...invoicePlan.values()].reduce((a, b) => a + b.length, 0) : 0;
-        alert(`INV-DEBUG | platform=${dbgPlat} | savedSetting=${dbgLs} | pages=${this.pagesData.length} | maskPages=${dbgMask} | overlayPages=${dbgOv} | recordedInvoicePages=${dbgRec} | planPages=${dbgPlan}`);
-      } catch (dbgErr) {}
+      // Note (Ship, 2026-12-09): invoice ab label PDF mein NAHI judta —
+      // uske liye alag "Download Invoice" button hai (downloadInvoicePDF).
+      // Merge ON/OFF ka asal asar yahin padta hai.
       const mergeOn = this.optMergeFiles ? this.optMergeFiles.checked : (localStorage.getItem("shipcrop_opt_merge_files") !== "false");
       const distinctBuffers = [...new Set(this.pagesData.map(p => p.rawBuffer).filter(Boolean))];
 
@@ -7533,8 +7658,7 @@ class ShipCropApp {
         const usedNames = {};
         for (const buf of distinctBuffers) {
           const groupPages = this.pagesData.filter(p => p.rawBuffer === buf);
-          const groupPlan = invoicePlan && invoicePlan.has(buf) ? new Map([[buf, invoicePlan.get(buf)]]) : null;
-          const groupBytes = await pdfEngine.cropAndMergeLossless(groupPages, progressCb, groupPlan);
+          const groupBytes = await pdfEngine.cropAndMergeLossless(groupPages, progressCb);
           let gName = ((groupPages[0].sourceFileName || 'Labels.pdf').replace(/\.pdf$/i, '')) + '_ShipCrop_Labels.pdf';
           if (usedNames[gName]) { usedNames[gName]++; gName = gName.replace(/\.pdf$/i, '') + '_' + usedNames[gName] + '.pdf'; }
           else usedNames[gName] = 1;
@@ -7545,7 +7669,7 @@ class ShipCropApp {
         isZipOutput = true;
       } else {
         // Lossless vector crop and merge with live progress callback
-        croppedBytes = await pdfEngine.cropAndMergeLossless(this.pagesData, progressCb, invoicePlan);
+        croppedBytes = await pdfEngine.cropAndMergeLossless(this.pagesData, progressCb);
         outFilename = isMerged ? `ShipCrop_${cleanPlat}${courierPart}_Merged_Labels.pdf` : `ShipCrop_${cleanPlat}${courierPart}_Labels.pdf`;
       }
 
@@ -8272,6 +8396,11 @@ class ShipCropApp {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
               <span>Download Master</span>
             </button>
+            ${summary.hasInvoices ? `
+            <button type="button" class="sc-po-btn-master" id="btnPoHomeDownloadInvoices">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              <span>Download Invoices (${summary.invoicesCount})</span>
+            </button>` : ''}
             <button type="button" class="sc-po-btn-master" id="btnPoHomeAddPdf">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
               <span>Add PDF</span>
@@ -8531,6 +8660,19 @@ class ShipCropApp {
           ShipCropPlatformOrganizer.downloadBytes(
             this.platformOrganizer.masterPdfBytes,
             'ShipCrop_Master_Shipment_Labels.pdf',
+            'application/pdf'
+          );
+        }
+      });
+    }
+
+    const btnInvoices = this.platformOrganizerWorkspace.querySelector('#btnPoHomeDownloadInvoices');
+    if (btnInvoices) {
+      btnInvoices.addEventListener('click', () => {
+        if (this.platformOrganizer?.invoicesPdfBytes) {
+          ShipCropPlatformOrganizer.downloadBytes(
+            this.platformOrganizer.invoicesPdfBytes,
+            'ShipCrop_Invoices.pdf',
             'application/pdf'
           );
         }

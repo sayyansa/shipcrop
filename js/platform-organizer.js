@@ -80,6 +80,8 @@
       };
       this.generatedPdfs = {};
       this.invoicePages = [];
+      this.invoicesPdfBytes = null;
+      this.invoicesCount = 0;
       this.courierBatches = {};
       this.generatedCourierPdfs = {};
       this.isSortCourier = true;
@@ -827,7 +829,7 @@
             } else {
               // Pure Tax Invoices are cleanly excluded from shipping labels (no unnecessary warning needed)
               // Invoice ON/OFF feature (Ship, 2026-12-09): invoice page record kar lo —
-              // Multi invoice ON ho to generation ke time original page output mein judega
+              // Multi invoice ON ho to ye alag ShipCrop_Invoices.pdf mein jayega
               if (invoiceCheck.isInvoice) {
                 this.invoicePages.push({
                   fileIndex: fIdx, fileName, pageNumber: pNum, buffer,
@@ -1058,35 +1060,54 @@
         id => this.batches[id] && this.batches[id].length > 0
       );
 
-      // Invoice ON/OFF — Multi-Platform (Ship, 2026-12-09): shipcrop_invoice_multi
-      // ON ho to record hue invoice pages un files ke platform/master PDF mein
-      // original roop mein (bina crop) end mein judte hain.
+      // Invoice ON/OFF — Multi-Platform (Ship, 2026-12-09, revised design):
+      // invoice label/master PDF mein NAHI judta. shipcrop_invoice_multi ON
+      // ho to invoices ki ALAG PDF (ShipCrop_Invoices.pdf) banti hai —
+      // neeche Step 5b mein. Entries yahan ikattha kar lo.
       const multiInvoiceOn = (typeof localStorage !== 'undefined' && localStorage.getItem('shipcrop_invoice_multi') === 'true');
-      const planForPages = (pages) => {
-        if (!multiInvoiceOn) return null;
-        const m = new Map();
-        const addIdx = (buf, idx) => {
-          if (!buf || !Number.isInteger(idx) || idx < 0) return;
-          if (!m.has(buf)) m.set(buf, []);
-          if (!m.get(buf).includes(idx)) m.get(buf).push(idx);
+      const collectOrganizerInvoiceEntries = () => {
+        const entries = [];
+        const seenByBuf = new Map();
+        const already = (buf, idx, kind) => {
+          if (!buf) return true;
+          if (!seenByBuf.has(buf)) seenByBuf.set(buf, new Set());
+          const s = seenByBuf.get(buf);
+          const k = idx + '|' + kind;
+          if (s.has(k)) return true;
+          s.add(k);
+          return false;
         };
-        // (a) Record hue pure invoice pages — sirf un files ke liye jinke labels is batch mein hain
-        if (this.invoicePages && this.invoicePages.length > 0) {
-          const fileIdxSet = new Set((pages || []).map(p => p.fileIndex));
-          this.invoicePages.forEach(inv => {
-            if (fileIdxSet.has(inv.fileIndex)) addIdx(inv.buffer, inv.pageNumber - 1);
-          });
-        }
-        // (b) Same-page invoice: label page par mask/overlay hai matlab invoice
-        // usi page par tha (Healthmug/Amazon A4) — uska FULL original page jodo
-        (pages || []).forEach(p => {
-          const bx = p.box || {};
-          if (p.mask || p.overlayText || bx.mask || bx.overlayText) {
-            addIdx(p.rawBuffer || p.buffer, ((p.filePageNum || p.pageNumber || p.pageNum) || 1) - 1);
-          }
+        // (a) Record hue pure invoice pages → poora original page
+        (this.invoicePages || []).forEach(inv => {
+          const buf = inv.buffer || inv.rawBuffer;
+          const idx = (inv.pageNumber || 1) - 1;
+          if (already(buf, idx, 'full')) return;
+          entries.push({ rawBuffer: buf, pageIndex: idx, regionTopFromBottom: null });
         });
-        m.forEach((arr, k) => m.set(k, arr.slice().sort((a, b) => a - b)));
-        return m.size > 0 ? m : null;
+        // (b) Healthmug same-page invoice → dotted line ke neeche wala hissa
+        const allPages = [
+          ...(this.batches.meesho || []), ...(this.batches.amazon || []),
+          ...(this.batches.flipkart || []), ...(this.batches.healthmug || [])
+        ];
+        allPages.forEach(p => {
+          const buf = p.rawBuffer || p.buffer;
+          if (!buf) return;
+          const bx = p.box || {};
+          const overlay = bx.overlayText || p.overlayText || null;
+          if (!overlay || !overlay.type || !String(overlay.type).startsWith('healthmug')) return;
+          if (overlay.isPreCropped) return;
+          const mask = bx.mask || p.mask || null;
+          let topFromBottom = (typeof overlay.maskTopY === 'number' && overlay.maskTopY > 0) ? overlay.maskTopY : null;
+          if (topFromBottom === null && mask && typeof mask.y === 'number' && typeof mask.height === 'number') {
+            topFromBottom = mask.y + mask.height;
+          }
+          if (!topFromBottom || topFromBottom <= 0) return;
+          const idx = ((p.filePageNum || p.pageNumber || p.pageNum) || 1) - 1;
+          if (already(buf, idx, 'full')) return;
+          if (already(buf, idx, 'region')) return;
+          entries.push({ rawBuffer: buf, pageIndex: idx, regionTopFromBottom: topFromBottom });
+        });
+        return entries;
       };
 
       for (const platId of detectedPlatformIds) {
@@ -1095,7 +1116,7 @@
         
         let pdfBytes = null;
         if (pdfEngine && typeof pdfEngine.cropAndMergeLossless === 'function') {
-          pdfBytes = await pdfEngine.cropAndMergeLossless(pages, null, planForPages(pages));
+          pdfBytes = await pdfEngine.cropAndMergeLossless(pages);
         } else {
           pdfBytes = await this._buildPlatformPdf(pages, PDFLib);
         }
@@ -1150,9 +1171,27 @@
         onProgress(90, 'Generating combined Master PDF...', 'Merging all platform labels');
 
         if (pdfEngine && typeof pdfEngine.cropAndMergeLossless === 'function') {
-          this.masterPdfBytes = await pdfEngine.cropAndMergeLossless(allOrganizedPages, null, planForPages(allOrganizedPages));
+          this.masterPdfBytes = await pdfEngine.cropAndMergeLossless(allOrganizedPages);
         } else {
           this.masterPdfBytes = await this._buildPlatformPdf(allOrganizedPages, PDFLib);
+        }
+      }
+
+      // Step 5b: Alag Invoices PDF (sirf Multi invoice toggle ON ho to)
+      this.invoicesPdfBytes = null;
+      this.invoicesCount = 0;
+      if (multiInvoiceOn && pdfEngine && typeof pdfEngine.buildInvoicePdfBytes === 'function') {
+        try {
+          const invEntries = collectOrganizerInvoiceEntries();
+          if (invEntries.length > 0) {
+            onProgress(93, 'Generating separate Invoices PDF...', 'Invoices');
+            this.invoicesPdfBytes = await pdfEngine.buildInvoicePdfBytes(invEntries);
+            if (this.invoicesPdfBytes) this.invoicesCount = invEntries.length;
+          }
+        } catch (invErr) {
+          console.warn('Organizer invoices PDF failed:', invErr);
+          this.invoicesPdfBytes = null;
+          this.invoicesCount = 0;
         }
       }
 
@@ -1169,6 +1208,10 @@
           for (const [cName, genCourier] of Object.entries(this.generatedCourierPdfs)) {
             courierFolder.file(genCourier.fileName, genCourier.bytes);
           }
+        }
+        // Alag Invoices PDF bhi ZIP mein (Multi invoice ON par bani ho to)
+        if (this.invoicesPdfBytes) {
+          zip.file('ShipCrop_Invoices.pdf', this.invoicesPdfBytes);
         }
         // Include summary manifest text file in ZIP
         const manifestText = this._generateManifestText();
@@ -1527,7 +1570,9 @@ Designed & Developed by SAYYAN (https://sayyan.in)
         isSortCourier: Boolean(this.isSortCourier),
         isSortProduct: Boolean(this.isSortProduct),
         hasMasterPdf: Boolean(this.masterPdfBytes),
-        hasZip: Boolean(this.zipBytes)
+        hasZip: Boolean(this.zipBytes),
+        hasInvoices: Boolean(this.invoicesPdfBytes),
+        invoicesCount: this.invoicesCount || 0
       };
     }
 

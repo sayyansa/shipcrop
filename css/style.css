@@ -1916,6 +1916,38 @@ section[id],
   transform: translateY(0);
 }
 
+/* Alag Invoice download button (Ship, 2026-12-09) — Invoice toggle ON ho
+   tab workspace footer / retention screen mein dikhta hai */
+.btn-invoice-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #047857;
+  padding: 11px 20px;
+  background: #ecfdf5;
+  border: 1px solid #10b981;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-invoice-action:hover {
+  background: #d1fae5;
+  transform: translateY(-2px);
+}
+
+.btn-invoice-action:active {
+  transform: translateY(0);
+}
+
+.btn-invoice-action:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
 /* ==========================================================================
    Homepage PDF Tools Section
    ========================================================================== */
