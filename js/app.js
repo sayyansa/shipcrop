@@ -7081,7 +7081,8 @@ class ShipCropApp {
       st.id = 'workspaceRailStyles';
       st.textContent = [
         '#workspaceMainRow{display:flex;gap:16px;align-items:flex-start;}',
-        '#workspaceMainRow .preview-stage-area{flex:1 1 auto;min-width:0;margin-bottom:0;}',
+        '#workspaceMainRow .preview-stage-area{flex:1 1 auto;min-width:0;margin-bottom:0;max-height:min(740px,calc(100vh - 150px));}',
+        '#workspaceMainRow .cropped-preview-img{max-height:min(690px,calc(100vh - 185px));max-width:min(100%,560px);}',
         '#workspaceRail{flex:0 0 320px;display:flex;flex-direction:column;gap:12px;min-width:0;}',
         '#workspaceRail .sku-ed-section{position:static;max-width:none;width:100%;margin:0;}',
         '#workspaceRail .preview-action-footer{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:0;padding:12px;background:#fff;border:1.5px solid #e2e8f0;border-radius:10px;}',
