@@ -1494,6 +1494,16 @@ class LabelDetector {
         }
         if (!actualSkuCode) actualSkuCode = 'NA';
 
+        // Product name = SKU line ke upar wali description line
+        // (sirf site par jaankari ke liye — label par kabhi nahi jata)
+        let productName = '';
+        for (let j = i - 1; j >= Math.max(0, i - 2); j--) {
+          const prev = lines[j].text;
+          if (!prev || prev.length < 4) continue;
+          if (/SKU\s*[:=]|HSN\s*:|Item\s*ID|Description|Order\s*ID|Total|Invoice/i.test(prev)) break;
+          productName = productName ? (prev + ' ' + productName) : prev;
+        }
+
         // Find Item ID downwards
         let itemId = null;
         for (let j = i + 1; j <= Math.min(lines.length - 1, i + 3); j++) {
@@ -1512,6 +1522,7 @@ class LabelDetector {
             sku: actualSkuCode,
             shortSku: actualSkuCode,
             qty: qty,
+            productName: productName || '',
             itemId: itemId || (orderId ? orderId + '01' : null),
             orderId: orderId
           });
@@ -7084,8 +7095,8 @@ class ShipCropApp {
         '.sku-ed-page{font-size:.72rem;color:#1d4ed8;font-weight:700;}',
         '.sku-ed-hint{font-size:.72rem;color:#475569;margin-top:2px;}',
         '.sku-ed-main{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;}',
-        '.sku-ed-prod{font-size:10.5px;color:#64748b;margin:1px 0;}',
-        '.sku-ed-prod span{color:#94a3b8;}',
+        '.sku-ed-prodrow{margin-bottom:2px;}',
+        '.sku-ed-prodname{flex:1 1 auto;min-width:0;padding:5px 8px;border:1px dashed #cbd5e1;border-radius:6px;background:#f1f5f9;color:#475569;font-size:.78rem;}',
         '.sku-ed-row{display:flex;gap:6px;align-items:center;flex:1 1 auto;min-width:0;}',
         '.sku-ed-row label{font-size:.72rem;font-weight:700;color:#334155;}',
         '.sku-ed-name{flex:1;min-width:110px;max-width:300px;padding:6px 8px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:.82rem;background:#fff;}',
@@ -7153,7 +7164,10 @@ class ShipCropApp {
     let rowsHtml = '';
     draft.forEach((e, i) => {
       if (e.productName && e.productName.trim() && e.productName.trim().toLowerCase() !== (e.sku || '').trim().toLowerCase()) {
-        rowsHtml += '<div class="sku-ed-prod">Product: ' + esc(e.productName) + ' <span>(sirf site par — label par nahi jayega)</span></div>';
+        rowsHtml += '<div class="sku-ed-row sku-ed-prodrow">' +
+          '<label>Product Name</label>' +
+          '<input type="text" class="sku-ed-prodname" value="' + esc(e.productName) + '" readonly tabindex="-1" title="Ye sirf jaankari ke liye hai — label par nahi jayega">' +
+          '</div>';
       }
       rowsHtml +=
         '<div class="sku-ed-row" data-idx="' + i + '">' +
