@@ -87,7 +87,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="css/style.css?v=20261209_thumbs2.0.0">
-  <link rel="stylesheet" href="css/tools.css?v=20261209_multi2">
+  <link rel="stylesheet" href="css/tools.css?v=20261209_multi3">
   
   <!-- Vendor Libraries -->
   <script src="vendor/pdf-lib.min.js?v=20261127_v3.0.0"></script>
@@ -763,7 +763,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="remove-action-bar-right">
             <button type="button" class="remove-action-primary-btn" id="removeDownloadBtn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-              <span id="removeDownloadBtnText">Remove Pages &amp; Download PDF</span>
+              <span id="removeDownloadBtnText">Delete Selected Pages</span>
+            </button>
+            <button type="button" class="remove-action-primary-btn" id="removeFinalDownloadBtn" style="display: none; background: #2563EB; margin-left: 8px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span id="removeFinalDownloadBtnText">Download PDF</span>
             </button>
           </div>
         </div>
@@ -2113,7 +2117,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Main Tools Logic Script -->
   <script src="js/tool-lock.js?v=20261127_v3.0.0"></script>
   <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
-  <script src="js/tools.js?v=20261209_multi2"></script>
+  <script src="js/tools.js?v=20261209_multi3"></script>
   <script>
     function applyToolsPageSettings(settings) {
       if (!settings) return;

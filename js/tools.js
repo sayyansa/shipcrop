@@ -3308,6 +3308,9 @@
 
       this.downloadBtn = document.getElementById('removeDownloadBtn');
       this.downloadBtnText = document.getElementById('removeDownloadBtnText');
+      this.finalDownloadBtn = document.getElementById('removeFinalDownloadBtn');
+      this.finalDownloadBtnText = document.getElementById('removeFinalDownloadBtnText');
+      this.deletedTotal = 0;
       this.changeFileBtn = document.getElementById('removeChangeFileBtn');
       this.clearSectionBtn = document.getElementById('removeClearSectionBtn');
       this.clearSectionTopBtn = document.getElementById('removeClearSectionTopBtn');
@@ -3351,8 +3354,10 @@
         this.downloadBtn.style.background = 'var(--danger)';
       }
       if (this.downloadBtnText) {
-        this.downloadBtnText.textContent = 'Remove Pages and Download PDF';
+        this.downloadBtnText.textContent = 'Delete Selected Pages';
       }
+      this.deletedTotal = 0;
+      if (this.finalDownloadBtn) this.finalDownloadBtn.style.display = 'none';
       ToolsIDB.clearToolFiles('remove');
       try { localStorage.removeItem('shipcrop_remove_settings'); } catch(e) {}
     }
@@ -3489,7 +3494,8 @@
         }
       });
 
-      this.downloadBtn.addEventListener('click', () => this.executeRemoval());
+      this.downloadBtn.addEventListener('click', () => this.executeDelete());
+      this.finalDownloadBtn?.addEventListener('click', () => this.downloadCurrent());
 
       this.restoreSession();
     }
@@ -3668,14 +3674,14 @@
         this.downloadBtn.style.background = 'var(--danger)';
 
         if (count === 0) {
-          this.downloadBtnText.textContent = `Select pages to remove`;
+          this.downloadBtnText.textContent = `Select pages to delete`;
           this.noticeBanner.style.display = 'none';
         } else if (count >= total) {
-          this.downloadBtnText.textContent = `⚠️ Cannot remove all pages (Deselect at least 1)`;
+          this.downloadBtnText.textContent = `⚠️ Cannot delete all pages (Deselect at least 1)`;
           this.noticeBanner.style.display = 'block';
           this.noticeBanner.innerHTML = `⚠️ <strong>All ${total} pages are marked for deletion:</strong> A PDF must have at least 1 page. Please deselect at least one page you want to keep, or switch to <strong>"Keep Marked Pages"</strong> mode.`;
         } else {
-          this.downloadBtnText.textContent = `Remove ${count} Page${count > 1 ? 's' : ''} & Download PDF`;
+          this.downloadBtnText.textContent = `Delete ${count} Page${count > 1 ? 's' : ''}`;
           this.noticeBanner.style.display = 'none';
         }
       } else {
@@ -3688,7 +3694,7 @@
           this.noticeBanner.style.display = 'block';
           this.noticeBanner.innerHTML = `Click on the pages you want to <strong>KEEP</strong> in your final PDF. All unselected pages will be discarded.`;
         } else {
-          this.downloadBtnText.textContent = `Keep ${count} Page${count > 1 ? 's' : ''} & Download PDF`;
+          this.downloadBtnText.textContent = `Delete ${total - count} Unmarked Page${(total - count) > 1 ? 's' : ''}`;
           this.noticeBanner.style.display = 'none';
         }
       }
@@ -3696,23 +3702,24 @@
       this.saveSettings();
     }
 
-    async executeRemoval() {
+    // Do-step flow (Ship, 2026-12-09): pehle Delete — page sach mein PDF se hat-ta hai,
+    // phir Download ka option aata hai jo bachi hui PDF deta hai.
+    async executeDelete() {
       const count = this.selectedIndices.size;
       const total = this.totalPages;
 
       if (this.mode === 'delete') {
         if (count === 0) {
-          alert('Please click on at least one page thumbnail to select it for removal.');
+          alert('Please click on at least one page thumbnail to select it for deletion.');
           return;
         }
         if (count >= total) {
-          const switchMode = confirm('All pages are currently marked for deletion!\n\nDid you mean to KEEP these pages instead? Click OK to switch to "Keep Marked Pages" and download.');
+          const switchMode = confirm('All pages are currently marked for deletion!\n\nDid you mean to KEEP these pages instead? Click OK to switch to "Keep Marked Pages".');
           if (switchMode) {
             this.mode = 'keep';
             this.btnModeKeep.className = 'mode-toggle-btn active-success';
             this.btnModeDelete.className = 'mode-toggle-btn';
             this.updateThumbnailsSelection();
-            return;
           }
           return;
         }
@@ -3722,11 +3729,15 @@
           alert('Please select at least one page you want to keep.');
           return;
         }
+        if (count >= total) {
+          alert('All pages are marked to keep — there is nothing to delete. Deselect at least one page, or switch to Delete mode.');
+          return;
+        }
       }
 
       const originalBtnText = this.downloadBtn.innerHTML;
       this.downloadBtn.disabled = true;
-      this.downloadBtn.innerHTML = '⏳ Generating Clean PDF...';
+      this.downloadBtn.innerHTML = '⏳ Deleting...';
 
       try {
         const targetDoc = await PDFLib.PDFDocument.create();
@@ -3754,14 +3765,60 @@
           throw new Error(`Output verification failed: expected ${pagesToKeep.length} pages, got ${verifyDoc.getPageCount()}`);
         }
 
-        triggerDownload(resultBytes, `${this.currentFile.name.replace(/\.pdf$/i, '')}_trimmed.pdf`);
+        const removedCount = total - pagesToKeep.length;
+
+        // Working PDF ko sach mein chhota kar do — bache hue pages hi ab asal file hain
+        this.currentBuffer = resultBytes.buffer.slice(resultBytes.byteOffset, resultBytes.byteOffset + resultBytes.byteLength);
+        this.pdfDoc = verifyDoc;
+        if (window.pdfjsLib) {
+          const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(this.currentBuffer.slice(0)) });
+          this.pdfJsDoc = await loadingTask.promise;
+        }
+        this.totalPages = pagesToKeep.length;
+        this.selectedIndices.clear();
+        this.deletedTotal += removedCount;
+
+        const badgeEl = document.getElementById('removePageBadge');
+        if (badgeEl) badgeEl.textContent = `${this.totalPages} Pages`;
+        const sizeEl = document.getElementById('removeFileSizeDisplay');
+        if (sizeEl) sizeEl.textContent = formatBytes(resultBytes.byteLength);
+        if (this.totalCountSpan) this.totalCountSpan.textContent = this.totalPages;
+
+        // Session mein bhi nayi (chhoti) file hi rahe
+        try {
+          const f = new File([this.currentBuffer.slice(0)], this.currentFile.name, { type: 'application/pdf' });
+          ToolsIDB.saveToolFiles('remove', [f]);
+          this.saveSettings();
+        } catch (e) {}
+
+        await this.renderThumbnails();
+
+        if (this.finalDownloadBtn) {
+          this.finalDownloadBtn.style.display = '';
+          if (this.finalDownloadBtnText) {
+            this.finalDownloadBtnText.textContent = `Download PDF (${this.totalPages} Page${this.totalPages > 1 ? 's' : ''})`;
+          }
+        }
+        if (this.noticeBanner) {
+          this.noticeBanner.style.display = 'block';
+          this.noticeBanner.innerHTML = `✅ <strong>${removedCount} page${removedCount > 1 ? 's' : ''} deleted.</strong> ${this.totalPages} page${this.totalPages > 1 ? 's' : ''} remain — aur delete karna ho to pages select karke phir Delete dabao, ya neeche <strong>Download PDF</strong> dabakar file le lo.`;
+        }
       } catch (err) {
-        console.error('Page removal error:', err);
-        alert('Error processing pages: ' + err.message);
+        console.error('Page delete error:', err);
+        alert('Error deleting pages: ' + err.message);
       } finally {
         this.downloadBtn.disabled = false;
         this.downloadBtn.innerHTML = originalBtnText;
+        // innerHTML restore ke baad span naya ban gaya hai — ref dobara lo
+        this.downloadBtnText = document.getElementById('removeDownloadBtnText');
+        this.updateThumbnailsSelection();
       }
+    }
+
+    downloadCurrent() {
+      if (!this.currentBuffer || !this.currentFile) return;
+      const blob = new Blob([this.currentBuffer.slice(0)], { type: 'application/pdf' });
+      triggerDownload(blob, `${this.currentFile.name.replace(/\.pdf$/i, '')}_trimmed.pdf`);
     }
   }
 
