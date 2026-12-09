@@ -1094,30 +1094,35 @@
 }
 
 /* ==========================================================================
-   Compact Platform Cards (2026-12-09, Ship's request)
-   The result cards were too tall — tighter padding, smaller count and
-   buttons, so all 4 platform cards + courier output are easy to view at a
-   glance. Column layout (incl. the 2026-12-07 MacBook 2x2 fix above) is
-   unchanged, and the mobile !important compact rules still win on phones.
+   Compact Platform Cards v2 (2026-12-09, Ship's request)
+   v1 shrank the sizes but the cards still looked big: the buttons sat in
+   their own row at the bottom with a blank band above them. v2 puts the
+   label count and the View/Download buttons on ONE bottom row, drops the
+   forced 2-line description height, and sizes each card to its content —
+   so the count ("kitne labels hai") reads at a glance and the whole
+   result is easy to view. Column layout (incl. the 2026-12-07 MacBook
+   2x2 fix above) is unchanged; the mobile !important rules still win on
+   phones (they force flex-column with !important).
    ========================================================================== */
 .sc-po-platform-grid {
   gap: 0.9rem;
   padding: 1rem;
+  align-items: start;
 }
 
 .sc-po-plat-card {
-  padding: 0.85rem 0.9rem;
+  padding: 0.8rem 0.9rem;
 }
 
 .sc-po-plat-top {
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 
 .sc-po-plat-icon-box {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 7px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
 .sc-po-plat-name {
@@ -1125,26 +1130,60 @@
 }
 
 .sc-po-plat-desc {
-  margin-bottom: 0.5rem;
-}
-
-.sc-po-plat-count-row {
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.45rem;
+  min-height: 0;
 }
 
 .sc-po-plat-count {
-  font-size: 1.35rem;
-}
-
-.sc-po-card-actions {
-  margin-top: 8px;
-  gap: 6px;
+  font-size: 1.45rem;
 }
 
 .sc-po-btn-view-plat,
 .sc-po-btn-download-plat {
-  min-height: 36px;
-  padding: 0.45rem 0.6rem;
-  font-size: 0.8rem;
+  min-height: 35px;
+  padding: 0.42rem 0.55rem;
+  font-size: 0.79rem;
   border-radius: 8px;
+}
+
+/* One-row bottom (count + buttons together) — desktop/tablet only.
+   Scoped to >=769px so the <=768px mobile layout (flex-column with
+   !important rules + stacked full-width buttons) stays untouched:
+   there flex-basis would control heights instead of widths. */
+@media (min-width: 769px) {
+  .sc-po-plat-card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    column-gap: 10px;
+  }
+
+  .sc-po-plat-top,
+  .sc-po-plat-name,
+  .sc-po-plat-desc {
+    flex: 0 0 100%;
+  }
+
+  .sc-po-plat-count-row {
+    flex: 0 0 auto;
+    align-self: center;
+    margin-bottom: 0;
+  }
+
+  .sc-po-card-actions {
+    flex: 1 1 170px;
+    width: auto;
+    align-self: center;
+    margin-top: 0;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .sc-po-btn-view-plat {
+    flex: 0 1 116px;
+  }
+
+  .sc-po-btn-download-plat {
+    flex: 0 1 146px;
+  }
 }
