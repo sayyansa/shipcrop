@@ -1094,56 +1094,78 @@
 }
 
 /* ==========================================================================
-   Compact Platform Cards v2 (2026-12-09, Ship's request)
-   v1 shrank the sizes but the cards still looked big: the buttons sat in
-   their own row at the bottom with a blank band above them. v2 puts the
-   label count and the View/Download buttons on ONE bottom row, drops the
-   forced 2-line description height, and sizes each card to its content —
-   so the count ("kitne labels hai") reads at a glance and the whole
-   result is easy to view. Column layout (incl. the 2026-12-07 MacBook
-   2x2 fix above) is unchanged; the mobile !important rules still win on
-   phones (they force flex-column with !important).
+   Compact Platform Cards v3 (2026-12-09, Ship's request)
+   Ship's feedback on v2: the cards were still big wide rectangles. v3
+   makes them genuinely small — all 4 platform cards in ONE row on
+   desktop (like the courier cards below them), tighter sizes, and a
+   clear visible border on every card so each platform is easy to spot
+   ("border jaisa aana chahiye, taaki maloom ho sake"). The label count
+   and the View/Download buttons share one bottom row, and each card is
+   sized to its content. The mobile !important rules still win on phones
+   (they force flex-column with !important). Note: this overrides the
+   2026-12-07 MacBook 2x2 rule above at 1025-1600px — the side panel is
+   collapsed by default since 2026-12-08, and the one-row layout wraps
+   gracefully if space gets tight.
    ========================================================================== */
 .sc-po-platform-grid {
-  gap: 0.9rem;
-  padding: 1rem;
+  gap: 0.75rem;
+  padding: 0.85rem;
   align-items: start;
 }
 
 .sc-po-plat-card {
-  padding: 0.8rem 0.9rem;
+  padding: 0.65rem 0.7rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.sc-po-plat-card.detected {
+  border-color: #3b82f6;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+}
+
+.sc-po-plat-card.not-detected {
+  opacity: 0.85;
 }
 
 .sc-po-plat-top {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
 }
 
 .sc-po-plat-icon-box {
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-  font-size: 0.82rem;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-size: 0.75rem;
 }
 
 .sc-po-plat-name {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .sc-po-plat-desc {
-  margin-bottom: 0.45rem;
+  font-size: 0.72rem;
+  margin-bottom: 0.4rem;
   min-height: 0;
 }
 
 .sc-po-plat-count {
-  font-size: 1.45rem;
+  font-size: 1.3rem;
 }
 
 .sc-po-btn-view-plat,
 .sc-po-btn-download-plat {
-  min-height: 35px;
-  padding: 0.42rem 0.55rem;
-  font-size: 0.79rem;
-  border-radius: 8px;
+  min-height: 32px;
+  padding: 0.38rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 7px;
+}
+
+@media (min-width: 1025px) {
+  .sc-po-platform-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 /* One-row bottom (count + buttons together) — desktop/tablet only.
@@ -1155,7 +1177,7 @@
     flex-direction: row;
     flex-wrap: wrap;
     align-content: flex-start;
-    column-gap: 10px;
+    column-gap: 8px;
   }
 
   .sc-po-plat-top,
@@ -1171,19 +1193,19 @@
   }
 
   .sc-po-card-actions {
-    flex: 1 1 170px;
+    flex: 1 1 150px;
     width: auto;
     align-self: center;
     margin-top: 0;
-    gap: 6px;
+    gap: 5px;
     justify-content: flex-end;
   }
 
   .sc-po-btn-view-plat {
-    flex: 0 1 116px;
+    flex: 0 1 100px;
   }
 
   .sc-po-btn-download-plat {
-    flex: 0 1 146px;
+    flex: 0 1 128px;
   }
 }

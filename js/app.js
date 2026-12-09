@@ -8117,6 +8117,20 @@ class ShipCropApp {
         const genObj = this.platformOrganizer?.generatedPdfs?.[platId];
         if (genObj && genObj.bytes) {
           ShipCropPlatformOrganizer.downloadBytes(genObj.bytes, genObj.fileName, 'application/pdf');
+          // Auto-remove the card once its PDF is downloaded (Ship's request, 2026-12-09)
+          const card = btn.closest('.sc-po-plat-card');
+          if (card) {
+            card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.96)';
+            setTimeout(() => {
+              const grid = card.parentElement;
+              card.remove();
+              if (grid && !grid.querySelector('.sc-po-plat-card')) {
+                grid.style.display = 'none';
+              }
+            }, 320);
+          }
         }
       });
     });
@@ -8145,6 +8159,21 @@ class ShipCropApp {
         const cObj = this.platformOrganizer?.generatedCourierPdfs?.[cName];
         if (cObj && cObj.bytes) {
           ShipCropPlatformOrganizer.downloadBytes(cObj.bytes, cObj.fileName, 'application/pdf');
+          // Auto-remove the courier card once downloaded (same rule as platform cards, 2026-12-09)
+          const actionsRow = btn.parentElement;
+          const card = actionsRow ? actionsRow.parentElement : null;
+          const section = btn.closest('.sc-po-courier-section');
+          if (card) {
+            card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.96)';
+            setTimeout(() => {
+              card.remove();
+              if (section && !section.querySelector('.sc-po-btn-dl-courier')) {
+                section.style.display = 'none';
+              }
+            }, 320);
+          }
         }
       });
     });
