@@ -7500,6 +7500,16 @@ class ShipCropApp {
 
       // Invoice ON/OFF (per platform) + Merge ON/OFF ka asal asar yahin padta hai
       const invoicePlan = this.buildInvoicePlan(this.pagesData);
+      // TEMP DEBUG (2026-12-09): invoice plan khali kyun hai — asal wajah pakadne ke liye
+      try {
+        const dbgPlat = (this.pagesData[0]?.platform?.id) || '(none)';
+        const dbgLs = localStorage.getItem('shipcrop_invoice_' + dbgPlat);
+        const dbgMask = this.pagesData.filter(p => (p.box && p.box.mask) || p.mask).length;
+        const dbgOv = this.pagesData.filter(p => (p.box && p.box.overlayText) || p.overlayText).length;
+        const dbgRec = (this.sessionInvoicePages || []).length;
+        const dbgPlan = invoicePlan ? [...invoicePlan.values()].reduce((a, b) => a + b.length, 0) : 0;
+        alert(`INV-DEBUG | platform=${dbgPlat} | savedSetting=${dbgLs} | pages=${this.pagesData.length} | maskPages=${dbgMask} | overlayPages=${dbgOv} | recordedInvoicePages=${dbgRec} | planPages=${dbgPlan}`);
+      } catch (dbgErr) {}
       const mergeOn = this.optMergeFiles ? this.optMergeFiles.checked : (localStorage.getItem("shipcrop_opt_merge_files") !== "false");
       const distinctBuffers = [...new Set(this.pagesData.map(p => p.rawBuffer).filter(Boolean))];
 
