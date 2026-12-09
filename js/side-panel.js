@@ -894,51 +894,12 @@ class ShipCropSidePanel {
   }
 
   _patchShipCropApp(app) {
-    // 1. Intercept downloadCroppedPDF to register generated PDF in Activity
-    const originalDownload = app.downloadCroppedPDF.bind(app);
-    app.downloadCroppedPDF = async () => {
-      try {
-        if (!app.pagesData || app.pagesData.length === 0) {
-          return await originalDownload();
-        }
-
-        // Lossless vector crop
-        const croppedBytes = await window.pdfEngine.cropAndMergeLossless(app.pagesData);
-
-        // Determine proper filename
-        const curPlat = app.pagesData[0]?.platform?.name || 'Cropped';
-        const cleanPlat = curPlat.replace(/[^a-zA-Z0-9]/g, '_');
-        const isMerged = app.pagesData.length > 1 && app.pagesData.some(p => p.sourceFileName !== app.pagesData[0].sourceFileName);
-        const outFilename = isMerged ? `ShipCrop_${cleanPlat}_Merged_Labels.pdf` : `ShipCrop_${cleanPlat}_Labels.pdf`;
-
-        const blob = new Blob([croppedBytes], { type: 'application/pdf' });
-        const downloadUrl = URL.createObjectURL(blob);
-
-        // Register in Unified Activity
-        this.addGeneratedFile({
-          name: outFilename,
-          size: blob.size,
-          count: app.pagesData.length,
-          blob,
-          url: downloadUrl
-        });
-
-        // Trigger native download
-        const a = document.createElement('a');
-        a.href = downloadUrl;
-        a.download = outFilename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-
-        // Retention screen
-        app.startRetentionScreen(downloadUrl, outFilename);
-
-      } catch (err) {
-        console.warn('Panel interception fallback:', err);
-        return await originalDownload();
-      }
-    };
+    // 1. NOTE (2026-12-09): downloadCroppedPDF ko ab override NAHI karte.
+    // Purana override hamesha saare pages ko ek merged PDF bana deta tha —
+    // usi wajah se "Merge Multiple Files OFF" kabhi kaam nahi karta tha
+    // (app.js ka asal ZIP branch chal hi nahi pata tha). Ab app.js khud
+    // download ke baad window.sidePanel.addGeneratedFile() se Activity
+    // mein register karta hai; download ka pura control app.js ke paas hai.
 
     // 2. Intercept page selection / rotation to sync rotation buttons
     const originalLoadPage = app.loadCurrentPageIntoUI ? app.loadCurrentPageIntoUI.bind(app) : null;

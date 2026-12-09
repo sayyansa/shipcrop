@@ -7743,6 +7743,21 @@ class ShipCropApp {
         window.ShipCropAnimations.showDownloadSuccess();
       }
 
+      // Activity panel mein generated file register karo (side-panel pehle
+      // iske liye downloadCroppedPDF ko override karta tha — usi override
+      // ne Merge OFF ko kabhi chalne nahi diya; ab registration yahin hai)
+      try {
+        if (window.sidePanel && typeof window.sidePanel.addGeneratedFile === 'function') {
+          window.sidePanel.addGeneratedFile({
+            name: outFilename,
+            size: blob.size,
+            count: this.pagesData.length,
+            blob,
+            url: downloadUrl
+          });
+        }
+      } catch (panelErr) {}
+
       // Record to customer history if logged in
       try {
         if (window.shipCropMobileAuth && typeof window.shipCropMobileAuth.recordPdfHistory === 'function') {
