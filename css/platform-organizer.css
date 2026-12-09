@@ -1092,3 +1092,59 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ==========================================================================
+   Compact Platform Cards (2026-12-09, Ship's request)
+   The result cards were too tall — tighter padding, smaller count and
+   buttons, so all 4 platform cards + courier output are easy to view at a
+   glance. Column layout (incl. the 2026-12-07 MacBook 2x2 fix above) is
+   unchanged, and the mobile !important compact rules still win on phones.
+   ========================================================================== */
+.sc-po-platform-grid {
+  gap: 0.9rem;
+  padding: 1rem;
+}
+
+.sc-po-plat-card {
+  padding: 0.85rem 0.9rem;
+}
+
+.sc-po-plat-top {
+  margin-bottom: 0.45rem;
+}
+
+.sc-po-plat-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  font-size: 0.85rem;
+}
+
+.sc-po-plat-name {
+  font-size: 0.95rem;
+}
+
+.sc-po-plat-desc {
+  margin-bottom: 0.5rem;
+}
+
+.sc-po-plat-count-row {
+  margin-bottom: 0.55rem;
+}
+
+.sc-po-plat-count {
+  font-size: 1.35rem;
+}
+
+.sc-po-card-actions {
+  margin-top: 8px;
+  gap: 6px;
+}
+
+.sc-po-btn-view-plat,
+.sc-po-btn-download-plat {
+  min-height: 36px;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}

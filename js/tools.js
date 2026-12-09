@@ -7286,7 +7286,7 @@
         if (this.resultOldSize) this.resultOldSize.textContent = this.formatFileSize(originalSize);
         if (this.resultNewSize) this.resultNewSize.textContent = this.formatFileSize(newSize);
         if (this.resultSavedPct) {
-          this.resultSavedPct.textContent = savedPct > 0 ? ('-' + savedPct + '%') : '0%';
+          this.resultSavedPct.textContent = savedPct > 0 ? (savedPct + '%') : '0%';
         }
         if (this.resultText) {
           if (savedPct > 0) {
