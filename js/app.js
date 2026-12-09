@@ -825,11 +825,13 @@ class LabelDetector {
         );
       });
 
-      // Table bottom border on Amazon Shipping (ATS) labels sits at 468.0 pt (scaled by scaleY)
-      let tableBottomY = 468.0 * scaleY;
+      // Table bottom border on Amazon Shipping (ATS) labels sits at ~491 pt (scaled by scaleY).
+      // 2026-12-09: asli Healthmug file ko naap kar confirm kiya — purana 468 wala andaza
+      // 23 pt zyada neeche tha, isiliye SKU line item box se door latakti dikhti thi.
+      let tableBottomY = 491.0 * scaleY;
       if (tableItems.length > 0) {
         const minItemY = Math.min(...tableItems.map(it => it.transform[5]));
-        tableBottomY = Math.min(468.0 * scaleY, Math.max(450.0 * scaleY, minItemY - (7.0 * scaleY)));
+        tableBottomY = Math.min(495.0 * scaleY, Math.max(468.0 * scaleY, minItemY - (7.0 * scaleY)));
       }
 
       // 2. Locate carrier routing box / lower shipping details below product table
@@ -3436,7 +3438,7 @@ class PDFEngine {
             ? overlay.entries 
             : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
           // Label par sirf asli SKU code wali entries jayengi — product name kabhi nahi
-          const entries = rawEntries.filter(ent => ((ent.shortSku || ent.sku || '') + '').trim().length > 0).slice(0, 4);
+          const entries = rawEntries.filter(ent => ((ent.shortSku || ent.sku || '') + '').trim().length > 0).slice(0, 7);
           const N = entries.length;
           if (N === 0) return;
           const fontBold = await getCachedFont();
@@ -3444,7 +3446,7 @@ class PDFEngine {
           const scaleY = origHeight / 841.89;
           const scaleX = origWidth / 595.28;
 
-          const tableBottomY = overlay.tableBottomY || (468.0 * scaleY);
+          const tableBottomY = overlay.tableBottomY || (491.0 * scaleY);
           const carrierTopY = overlay.carrierTopY || (442.0 * scaleY);
           const safeTopY = tableBottomY - (0.5 * scaleY);
           const safeBottomY = carrierTopY + (2.0 * scaleY);
@@ -3457,12 +3459,16 @@ class PDFEngine {
             return;
           }
 
-          // ATS SKU overlay: bold, about 8.5 pt (Ship, 2026-12-09: 5 pt bahut chhota tha, 7 pt par bhi "thoda aur bada" kaha)
+          // ATS SKU overlay: bold, 1 SKU par 8.5 pt; zyada SKU (7 tak) par band ki
+          // height ke hisaab se size/spacing — har line saaf padhne layak rahe
           let fontSize = Math.min(8.5, Math.max(7.4, 8.5 * Math.min(1.0, scaleY)));
-          let rowSpacing = (N > 1) ? Math.min(11.0, (availH - fontSize * 0.75) / (N - 1)) : 0;
-          if (N > 1 && rowSpacing < 8.6) {
-            fontSize = Math.max(6.6, fontSize * 0.9);
-            rowSpacing = (availH - fontSize * 0.75) / (N - 1);
+          let rowSpacing = 0;
+          if (N > 1) {
+            rowSpacing = Math.min(10.5, (availH - 6.0) / (N - 1));
+            fontSize = Math.min(fontSize, Math.max(5.8, rowSpacing * 1.02));
+            if (fontSize + (N - 1) * rowSpacing > availH) {
+              rowSpacing = (availH - fontSize) / (N - 1);
+            }
           }
 
           const cbSize = Math.min(7.0, Math.max(5.6, fontSize * 0.85));
@@ -4095,14 +4101,14 @@ class PDFEngine {
           ? overlay.entries 
           : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
         // Label par sirf asli SKU code wali entries jayengi — product name kabhi nahi
-        const entries = rawEntries.filter(ent => ((ent.shortSku || ent.sku || '') + '').trim().length > 0).slice(0, 4);
+        const entries = rawEntries.filter(ent => ((ent.shortSku || ent.sku || '') + '').trim().length > 0).slice(0, 7);
         const N = entries.length;
         if (N === 0) { ctx.restore(); return; }
 
         const scaleY = ph / 841.89;
         const scaleX = pw / 595.28;
 
-        const tableBottomPt = overlay.tableBottomY || (468.0 * scaleY);
+        const tableBottomPt = overlay.tableBottomY || (491.0 * scaleY);
         const carrierTopPt = overlay.carrierTopY || (442.0 * scaleY);
         const safeTopPt = tableBottomPt - (0.5 * scaleY);
         const safeBottomPt = carrierTopPt + (2.0 * scaleY);
@@ -4121,12 +4127,15 @@ class PDFEngine {
           return;
         }
 
-        // ATS SKU overlay: bold, about 8.5 pt (Ship, 2026-12-09)
+        // ATS SKU overlay: bold, 1 SKU par 8.5 pt; zyada SKU (7 tak) par band ke hisaab se size
         let fSizePt = Math.min(8.5, Math.max(7.4, 8.5 * Math.min(1.0, scaleY)));
-        let rowSpacingPt = (N > 1) ? Math.min(11.0, (availPtH - fSizePt * 0.75) / (N - 1)) : 0;
-        if (N > 1 && rowSpacingPt < 8.6) {
-          fSizePt = Math.max(6.6, fSizePt * 0.9);
-          rowSpacingPt = (availPtH - fSizePt * 0.75) / (N - 1);
+        let rowSpacingPt = 0;
+        if (N > 1) {
+          rowSpacingPt = Math.min(10.5, (availPtH - 6.0) / (N - 1));
+          fSizePt = Math.min(fSizePt, Math.max(5.8, rowSpacingPt * 1.02));
+          if (fSizePt + (N - 1) * rowSpacingPt > availPtH) {
+            rowSpacingPt = (availPtH - fSizePt) / (N - 1);
+          }
         }
 
         const fSizePx = Math.max(8, Math.round(fSizePt * scaleFactor));
@@ -7290,11 +7299,11 @@ class ShipCropApp {
 
     sec.style.display = 'block';
     sec.innerHTML = headHtml +
-      '<div class="sku-ed-hint">Is page ke SKU code ya quantity mein galti hai to yahan theek karke <strong>Apply</strong> dabao — label par sirf SKU code aur Qty jayega, product name nahi. Preview aur Download wali PDF dono mein update ho jayega. Zyada se zyada 4 SKU ek page par.</div>' +
+      '<div class="sku-ed-hint">Is page ke SKU code ya quantity mein galti hai to yahan theek karke <strong>Apply</strong> dabao — label par sirf SKU code aur Qty jayega, product name nahi. Preview aur Download wali PDF dono mein update ho jayega. Zyada se zyada 7 SKU ek page par.</div>' +
       '<div class="sku-ed-main">' + rowsHtml +
       '<div class="sku-ed-actions">' +
       '<button type="button" class="sku-ed-apply" id="skuEdApplyBtn">Apply</button>' +
-      (draft.length < 4 ? '<button type="button" class="sku-ed-add" id="skuEdAddBtn">+ Add SKU</button>' : '') +
+      (draft.length < 7 ? '<button type="button" class="sku-ed-add" id="skuEdAddBtn">+ Add SKU</button>' : '') +
       (feedback === 'applied' ? '<span class="sku-ed-success">✓ Apply ho gaya — preview aur Download PDF dono mein naya SKU/Qty dikhega.</span>' : '') +
       (feedback === 'removed' ? '<span class="sku-ed-success">✓ Is page se SKU line hata di gayi hai.</span>' : '') +
       '</div></div>';
@@ -7323,7 +7332,7 @@ class ShipCropApp {
     const addBtn = document.getElementById('skuEdAddBtn');
     if (addBtn) {
       addBtn.addEventListener('click', () => {
-        if (this._skuDraft && this._skuDraft.length < 4) {
+        if (this._skuDraft && this._skuDraft.length < 7) {
           this._skuDraft.push({ sku: '', qty: '1' });
           this.renderSkuEditor();
         }
