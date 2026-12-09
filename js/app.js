@@ -3429,8 +3429,8 @@ class PDFEngine {
         const font = await getCachedFont();
 
         if (overlay.type === 'healthmug_ats') {
-          // ATS (Amazon Shipping) Label: Compact small SKU overlay (about 5 pt bold)
-          // Snug directly below Item description box with ~2 pt gap
+          // ATS (Amazon Shipping) Label: Medium SKU overlay (about 7 pt bold)
+          // Snug directly below Item description box with ~0.5 pt gap
           // Stacks multiple SKUs (1 to 4+) in the blank band above BLUM/SBCZ routing box
           const rawEntries = overlay.entries && overlay.entries.length > 0 
             ? overlay.entries 
@@ -3446,7 +3446,7 @@ class PDFEngine {
 
           const tableBottomY = overlay.tableBottomY || (468.0 * scaleY);
           const carrierTopY = overlay.carrierTopY || (442.0 * scaleY);
-          const safeTopY = tableBottomY - (2.0 * scaleY);
+          const safeTopY = tableBottomY - (0.5 * scaleY);
           const safeBottomY = carrierTopY + (2.0 * scaleY);
 
           const leftX = overlay.x || (151.0 * scaleX);
@@ -3457,15 +3457,15 @@ class PDFEngine {
             return;
           }
 
-          // Small ATS SKU overlay: bold, about 5 pt, compact and clearly readable
-          let fontSize = Math.min(5.0, Math.max(4.5, 5.0 * Math.min(1.0, scaleY)));
-          let rowSpacing = (N > 1) ? Math.min(7.0, (availH - fontSize * 0.75) / (N - 1)) : 0;
-          if (N > 1 && rowSpacing < 5.4) {
-            fontSize = Math.max(4.2, fontSize * 0.9);
+          // ATS SKU overlay: bold, medium size about 7 pt (Ship, 2026-12-09: pehle wala 5 pt bahut chhota lagta tha)
+          let fontSize = Math.min(7.0, Math.max(6.2, 7.0 * Math.min(1.0, scaleY)));
+          let rowSpacing = (N > 1) ? Math.min(9.5, (availH - fontSize * 0.75) / (N - 1)) : 0;
+          if (N > 1 && rowSpacing < 7.2) {
+            fontSize = Math.max(5.6, fontSize * 0.9);
             rowSpacing = (availH - fontSize * 0.75) / (N - 1);
           }
 
-          const cbSize = Math.min(4.2, Math.max(3.4, fontSize * 0.85));
+          const cbSize = Math.min(5.9, Math.max(4.8, fontSize * 0.85));
           const startY = safeTopY - (fontSize * 0.75);
 
           // Clear white backing strictly in plain white area behind active rows
@@ -4104,7 +4104,7 @@ class PDFEngine {
 
         const tableBottomPt = overlay.tableBottomY || (468.0 * scaleY);
         const carrierTopPt = overlay.carrierTopY || (442.0 * scaleY);
-        const safeTopPt = tableBottomPt - (2.0 * scaleY);
+        const safeTopPt = tableBottomPt - (0.5 * scaleY);
         const safeBottomPt = carrierTopPt + (2.0 * scaleY);
 
         const safeTopCanvasY = Math.round(((ph - safeTopPt) / ph - box.y) * sh);
@@ -4121,16 +4121,16 @@ class PDFEngine {
           return;
         }
 
-        // Small ATS SKU overlay: bold, about 5 pt, compact and clearly readable
-        let fSizePt = Math.min(5.0, Math.max(4.5, 5.0 * Math.min(1.0, scaleY)));
-        let rowSpacingPt = (N > 1) ? Math.min(7.0, (availPtH - fSizePt * 0.75) / (N - 1)) : 0;
-        if (N > 1 && rowSpacingPt < 5.4) {
-          fSizePt = Math.max(4.2, fSizePt * 0.9);
+        // ATS SKU overlay: bold, medium size about 7 pt (Ship, 2026-12-09)
+        let fSizePt = Math.min(7.0, Math.max(6.2, 7.0 * Math.min(1.0, scaleY)));
+        let rowSpacingPt = (N > 1) ? Math.min(9.5, (availPtH - fSizePt * 0.75) / (N - 1)) : 0;
+        if (N > 1 && rowSpacingPt < 7.2) {
+          fSizePt = Math.max(5.6, fSizePt * 0.9);
           rowSpacingPt = (availPtH - fSizePt * 0.75) / (N - 1);
         }
 
-        const fSizePx = Math.max(5, Math.round(fSizePt * scaleFactor));
-        const cbSizePt = Math.min(4.2, Math.max(3.4, fSizePt * 0.85));
+        const fSizePx = Math.max(7, Math.round(fSizePt * scaleFactor));
+        const cbSizePt = Math.min(5.9, Math.max(4.8, fSizePt * 0.85));
         const cbCanvasSize = Math.max(4, Math.round(cbSizePt * scaleFactor));
         const textCanvasX = leftCanvasX + cbCanvasSize + Math.round(3.5 * scaleFactor);
         const maxAllowedW = rightCanvasX - textCanvasX;
