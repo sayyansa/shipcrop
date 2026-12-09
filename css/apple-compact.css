@@ -750,3 +750,114 @@ h2 {
 .sc-input-group .sc-input {
   padding-right: 44px;
 }
+
+/* ---------- 23. Mobile Workspace (andar ka feature — app jaisa) ---------- */
+@media (max-width: 768px) {
+  /* Workspace container tight */
+  .tool-section {
+    padding-top: 16px !important;
+    padding-bottom: 20px !important;
+  }
+  .preview-workspace {
+    padding: 10px !important;
+    border-radius: 14px !important;
+  }
+  .workspace-file-controls {
+    gap: 6px !important;
+  }
+  .workspace-file-controls .btn-action-add-pdf,
+  .workspace-file-controls .btn-action-replace-pdf,
+  .workspace-file-controls .btn-action-clear-all,
+  .workspace-file-controls button {
+    min-height: 36px !important;
+    padding: 6px 10px !important;
+    font-size: 12.5px !important;
+    border-radius: 9px !important;
+  }
+  /* Cropped / Adjust tabs chhote */
+  .view-tabs {
+    gap: 6px !important;
+  }
+  .tab-btn {
+    min-height: 34px !important;
+    padding: 6px 10px !important;
+    font-size: 12.5px !important;
+    border-radius: 9px !important;
+  }
+  /* Platform tabs (Amazon/Flipkart/...) mobile par compact */
+  .btn-plat-tab {
+    min-height: 34px !important;
+    padding: 5px 5px !important;
+  }
+  .btn-plat-tab .plat-tag {
+    font-size: 11.5px !important;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .btn-plat-tab .plat-desc {
+    font-size: 9px !important;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  /* Batch pages: bade wide pills ki jagah chhote square thumbnails —
+     ek strip mein 5-6 pages ek saath dikhte hain */
+  .batch-thumbnails-strip .batch-thumb-item,
+  .batch-thumb-item {
+    width: 58px !important;
+    min-width: 58px !important;
+    height: 76px !important;
+    min-height: 76px !important;
+    max-height: 76px !important;
+    padding: 4px !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    border-radius: 10px !important;
+    white-space: normal !important;
+  }
+  .batch-thumb-item .thumb-img-wrap {
+    width: 100% !important;
+    height: 40px !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+  }
+  .batch-thumb-item .thumb-img {
+    max-width: 100% !important;
+    max-height: 40px !important;
+    object-fit: contain !important;
+  }
+  .batch-thumbnails-strip .batch-thumb-item .thumb-label,
+  .batch-thumb-item .thumb-label {
+    font-size: 10px !important;
+  }
+  .batch-thumbnails-strip .batch-thumb-item .thumb-badge,
+  .batch-thumb-item .thumb-badge {
+    font-size: 8.5px !important;
+    padding: 1px 5px !important;
+    background: transparent !important;
+  }
+  .batch-thumbnails-strip {
+    gap: 6px !important;
+    padding: 4px 2px 8px 2px !important;
+  }
+  /* Label preview: poora label dikhe, lekin screen par bada-bada na lage —
+     height screen ke hisaab se simit, photo chhoti hokar bhi poori dikhegi */
+  .preview-stage-area {
+    padding: 8px !important;
+    margin-top: 8px !important;
+  }
+  /* NOTE: JS runtime par ek inline style #workspaceMainRow ke saath
+     max-height:none !important lagata hai — isliye yahan zyada specific
+     selector (doहरी class) use kiya hai taaki cap pakka lage. */
+  #workspaceMainRow .cropped-preview-img.cropped-preview-img,
+  .cropped-preview-img.cropped-preview-img {
+    max-height: 54vh !important;
+    width: auto !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+  }
+  /* SKU Editor + right rail mobile par compact */
+  .sku-editor-panel,
+  .sku-editor {
+    padding: 10px !important;
+  }
+}
