@@ -4896,8 +4896,8 @@ textarea.contact-input-control {
     min-height: 36px !important;
     max-height: 36px !important;
     width: auto !important;
-    min-width: 78px !important;
-    padding: 0 14px !important;
+    min-width: 0 !important;
+    padding: 0 10px !important;
     display: inline-flex !important;
     flex-direction: row !important;
     align-items: center !important;

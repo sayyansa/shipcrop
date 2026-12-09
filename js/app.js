@@ -6960,6 +6960,7 @@ class ShipCropApp {
   updateCroppedPreviewImage() {
     const cur = this.pagesData[this.currentPageIndex];
     if (!cur) return;
+    this.ensureStageArrows();
 
     const croppedCanvas = pdfEngine.constructor.getCroppedCanvas(cur.canvas, cur.box, cur.rotation, cur.platform);
     this.croppedPreviewImg.src = croppedCanvas.toDataURL('image/png', 1.0);
@@ -7031,6 +7032,7 @@ class ShipCropApp {
       this.adjustControls.style.display = 'flex';
       this.cropperUI.renderOverlay();
     }
+    this.refreshStageArrows();
   }
 
   async applyPlatformToAll(platformId) {
@@ -7113,14 +7115,20 @@ class ShipCropApp {
       st.id = 'workspaceRailStyles';
       st.textContent = [
         '#workspaceMainRow{display:flex;gap:16px;align-items:flex-start;}',
-        '#workspaceMainRow .preview-stage-area{flex:1 1 auto;min-width:0;margin-bottom:0;max-height:min(740px,calc(100vh - 150px));}',
+        '#workspaceMainRow .preview-stage-area{flex:1 1 auto;min-width:0;margin-bottom:0;max-height:min(740px,calc(100vh - 150px));position:relative;}',
         '#workspaceMainRow .cropped-preview-img{max-height:min(690px,calc(100vh - 185px));max-width:min(100%,560px);}',
         '#workspaceRail{flex:0 0 320px;display:flex;flex-direction:column;gap:12px;min-width:0;}',
         '#workspaceRail .sku-ed-section{position:static;max-width:none;width:100%;margin:0;}',
-        '#workspaceRail .preview-action-footer{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:0;padding:12px;background:#fff;border:1.5px solid #e2e8f0;border-radius:10px;}',
-        '#workspaceRail .preview-action-footer .action-left,#workspaceRail .preview-action-footer .action-right{display:flex;flex-direction:column;gap:8px;align-items:stretch;}',
-        '#workspaceRail .preview-action-footer button{width:100%;justify-content:center;}',
-        '@media (max-width:1024px){#workspaceMainRow{flex-direction:column;}#workspaceRail{flex:1 1 auto;width:100%;}#workspaceMainRow .preview-stage-area{width:100%;}}'
+        '#workspaceRail .preview-action-footer{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:10px;margin:0;padding:12px;background:#fff;border:1.5px solid #e2e8f0;border-radius:10px;position:static !important;}',
+        '#workspaceRail .preview-action-footer .action-left,#workspaceRail .preview-action-footer .action-right{display:flex !important;flex-direction:column !important;gap:8px;align-items:stretch !important;}',
+        '#workspaceRail .preview-action-footer button{width:100% !important;justify-content:center;}',
+        '.stage-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:40;width:42px;height:42px;border-radius:50%;border:1.5px solid #cbd5e1;background:#fff;color:#1d4ed8;font-size:24px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,.18);padding:0;}',
+        '.stage-arrow:hover{background:#eff6ff;}',
+        '.stage-arrow-prev{left:10px;}',
+        '.stage-arrow-next{right:10px;}',
+        '.stage-arrow.disabled{opacity:.32;pointer-events:none;}',
+        '@media (max-width:1024px){#workspaceMainRow{flex-direction:column;}#workspaceRail{flex:1 1 auto;width:100%;}#workspaceMainRow .preview-stage-area{width:100%;}}',
+        '@media (max-width:768px){#workspaceMainRow .preview-stage-area{max-height:68vh !important;}#workspaceMainRow .cropped-preview-img{max-height:64vh !important;}.stage-arrow{width:38px;height:38px;font-size:21px;}.stage-arrow-prev{left:6px;}.stage-arrow-next{right:6px;}}'
       ].join('\n');
       document.head.appendChild(st);
     }
@@ -7133,6 +7141,48 @@ class ShipCropApp {
     row.appendChild(rail);
     const footer = section.querySelector('.preview-action-footer');
     if (footer) rail.appendChild(footer);
+    this.ensureStageArrows();
+  }
+
+  // Preview ke dono side bade arrow button — bina scroll kiye page badlo
+  // (Ship, 2026-12-09: laptop aur mobile dono par, preview ke side mein)
+  ensureStageArrows() {
+    const stage = document.querySelector('.preview-stage-area');
+    if (!stage) return;
+    if (!stage.querySelector('.stage-arrow-prev')) {
+      const prev = document.createElement('button');
+      prev.type = 'button';
+      prev.className = 'stage-arrow stage-arrow-prev';
+      prev.setAttribute('aria-label', 'Previous page');
+      prev.title = 'Previous page';
+      prev.textContent = '‹';
+      prev.addEventListener('click', () => { if (this.currentPageIndex > 0) this.switchPage(this.currentPageIndex - 1); });
+      stage.appendChild(prev);
+    }
+    if (!stage.querySelector('.stage-arrow-next')) {
+      const next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'stage-arrow stage-arrow-next';
+      next.setAttribute('aria-label', 'Next page');
+      next.title = 'Next page';
+      next.textContent = '›';
+      next.addEventListener('click', () => { if (this.currentPageIndex < this.pageCount - 1) this.switchPage(this.currentPageIndex + 1); });
+      stage.appendChild(next);
+    }
+    this.refreshStageArrows();
+  }
+
+  refreshStageArrows() {
+    const stage = document.querySelector('.preview-stage-area');
+    if (!stage) return;
+    const prev = stage.querySelector('.stage-arrow-prev');
+    const next = stage.querySelector('.stage-arrow-next');
+    if (!prev || !next) return;
+    const multi = (this.pageCount || 1) > 1 && !this.isAdjustMode;
+    prev.style.display = multi ? 'flex' : 'none';
+    next.style.display = multi ? 'flex' : 'none';
+    prev.classList.toggle('disabled', this.currentPageIndex <= 0);
+    next.classList.toggle('disabled', this.currentPageIndex >= (this.pageCount || 1) - 1);
   }
 
   ensureSkuEditor() {
@@ -7171,7 +7221,7 @@ class ShipCropApp {
         '.sku-ed-download:hover{background:#15803d;}',
         '.sku-ed-note{font-size:.8rem;color:#475569;margin-top:6px;line-height:1.5;}',
         '.sku-ed-success{color:#15803d;font-weight:700;font-size:.8rem;}',
-        '@media (max-width:768px){.sku-ed-section{padding:8px;}.sku-ed-row{flex:1 1 100%;}.sku-ed-name{flex:1 1 auto;min-width:0;max-width:none;}.sku-ed-actions{flex:1 1 100%;}.sku-ed-apply,.sku-ed-add{min-height:38px;flex:1;}.sku-ed-success{flex:1 1 100%;}}'
+        '@media (max-width:768px){.sku-ed-section{padding:8px;}.sku-ed-row{flex:1 1 100%;}.sku-ed-name{flex:1 1 auto;min-width:0;max-width:none;}.sku-ed-qty{width:56px;flex:0 0 56px;}.sku-ed-actions{flex:1 1 100%;}.sku-ed-apply,.sku-ed-add{min-height:38px;flex:1;}.sku-ed-success{flex:1 1 100%;}}'
       ].join('\n');
       document.head.appendChild(st);
     }
