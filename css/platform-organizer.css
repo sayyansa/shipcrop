@@ -1094,7 +1094,7 @@
 }
 
 /* ==========================================================================
-   Compact Platform Cards v3 (2026-12-09, Ship's request)
+   Compact Platform Cards v4 (2026-12-09, Ship's request)
    Ship's feedback on v2: the cards were still big wide rectangles. v3
    makes them genuinely small — all 4 platform cards in ONE row on
    desktop (like the courier cards below them), tighter sizes, and a
@@ -1114,7 +1114,7 @@
 }
 
 .sc-po-plat-card {
-  padding: 0.65rem 0.7rem;
+  padding: 0.6rem 0.65rem;
   border: 1.5px solid #cbd5e1;
   border-radius: 10px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
@@ -1134,10 +1134,10 @@
 }
 
 .sc-po-plat-icon-box {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 6px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
 }
 
 .sc-po-plat-name {
@@ -1168,10 +1168,14 @@
   }
 }
 
-/* One-row bottom (count + buttons together) — desktop/tablet only.
-   Scoped to >=769px so the <=768px mobile layout (flex-column with
-   !important rules + stacked full-width buttons) stays untouched:
-   there flex-basis would control heights instead of widths. */
+/* Compact rows — desktop/tablet only. Scoped to >=769px so the
+   <=768px mobile layout (flex-column with !important rules + stacked
+   full-width buttons) stays untouched: there flex-basis and order
+   would rearrange the column. Layout: icon/pill row, then NAME and
+   COUNT on one row (count right-aligned, big — "kitne labels hai" ek
+   nazar mein), description, then View/Download side by side. v3 tried
+   count+buttons on one row, but at 4-across card widths the buttons
+   wrapped and stacked, making the card taller again. */
 @media (min-width: 769px) {
   .sc-po-plat-card {
     flex-direction: row;
@@ -1180,32 +1184,43 @@
     column-gap: 8px;
   }
 
-  .sc-po-plat-top,
-  .sc-po-plat-name,
-  .sc-po-plat-desc {
+  .sc-po-plat-top {
+    order: 1;
     flex: 0 0 100%;
   }
 
-  .sc-po-plat-count-row {
+  .sc-po-plat-name {
+    order: 2;
     flex: 0 0 auto;
     align-self: center;
+  }
+
+  .sc-po-plat-count-row {
+    order: 3;
+    flex: 1 1 auto;
+    align-self: center;
+    justify-content: flex-end;
     margin-bottom: 0;
   }
 
+  .sc-po-plat-desc {
+    order: 4;
+    flex: 0 0 100%;
+  }
+
   .sc-po-card-actions {
-    flex: 1 1 150px;
-    width: auto;
-    align-self: center;
-    margin-top: 0;
-    gap: 5px;
-    justify-content: flex-end;
+    order: 5;
+    flex: 0 0 100%;
+    width: 100%;
+    margin-top: 2px;
+    gap: 6px;
   }
 
   .sc-po-btn-view-plat {
-    flex: 0 1 100px;
+    flex: 1;
   }
 
   .sc-po-btn-download-plat {
-    flex: 0 1 128px;
+    flex: 1.3;
   }
 }
