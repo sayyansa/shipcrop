@@ -1018,10 +1018,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="view-tabs">
               <button id="tabCropped" class="tab-btn active">Cropped Preview</button>
               <button id="tabAdjust" class="tab-btn">Adjust Crop Box</button>
-              <button type="button" id="btnQuickPasteSku" class="tab-btn" title="Paste / Manage SKUs (1-4 Items)" style="display: inline-flex; align-items: center; gap: 4px;">
-                <span>📋 SKU Plan</span>
-                <span id="badgePasteCount" class="badge-count" style="display:none; background:#2563eb; color:white; border-radius:10px; padding:1px 6px; font-size:10px;"></span>
-              </button>
 
             </div>
           </div>
@@ -1483,52 +1479,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- PDF Tools Section -->
   
   <!-- Modal: Copy-Paste Healthmug Multi-SKU (1-4 Items) -->
-  <div id="modalPasteSku" class="of-modal-overlay hidden" style="display: none;">
-    <div class="of-modal-container" style="max-width: 600px;">
-      <div class="of-modal-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; padding: 1rem 1.25rem;">
-        <div style="display: flex; align-items: center; gap: 0.5rem;">
-          <span style="font-size: 1.2rem;">📋</span>
-          <h3 style="margin: 0; font-size: 1.05rem; color: #0F172A; font-weight: 700;">Multi-SKU Plan (1-4 Items Support)</h3>
-        </div>
-        <button type="button" class="of-modal-close-btn" id="btnClosePasteSku" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:#64748B;">&times;</button>
-      </div>
-      <div class="of-modal-body" style="padding: 1.25rem;">
-        <p style="font-size: 0.85rem; color: #475569; margin-top: 0; margin-bottom: 0.75rem; line-height: 1.4;">
-          Paste your SKU list below from Excel, Google Sheets, or Text. Supports 1 to 4 SKUs per label, placed cleanly inside the plain white area.
-        </p>
-        <div style="font-size: 0.75rem; color: #64748B; background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 6px; padding: 0.5rem 0.75rem; margin-bottom: 0.75rem;">
-          <strong>Format Options:</strong><br>
-          • With Order ID: <code>OD2611251566552663 | Ujooba Cream | 3</code><br>
-          • Simple text: <code>SKU: Face Wash | QTY: 1</code>
-        </div>
-        <textarea id="txtPasteSku" rows="5" placeholder="Paste SKUs here..." style="width: 100%; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 0.75rem; font-family: monospace; font-size: 0.85rem; line-height: 1.4; resize: vertical; box-sizing: border-box;"></textarea>
-        
-        <div id="pasteSkuSummary" class="hidden" style="display:none; margin-top: 0.75rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
-            <span style="font-size:0.8rem; font-weight:600; color:#334155;">Parsed SKUs (<span id="pasteCount">0</span> detected):</span>
-          </div>
-          <div style="max-height: 130px; overflow-y: auto; border: 1px solid #E2E8F0; border-radius: 6px;">
-            <table style="width:100%; border-collapse:collapse; font-size:0.78rem; text-align:left;">
-              <thead style="background:#F1F5F9; color:#475569;">
-                <tr>
-                  <th style="padding:4px 8px;">#</th>
-                  <th style="padding:4px 8px;">Order ID</th>
-                  <th style="padding:4px 8px;">SKU</th>
-                  <th style="padding:4px 8px; text-align:center;">Qty</th>
-                </tr>
-              </thead>
-              <tbody id="pasteTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-      <div class="of-modal-footer" style="display: flex; justify-content: flex-end; gap: 0.5rem; border-top: 1px solid #E2E8F0; padding: 0.75rem 1.25rem;">
-        <button type="button" id="btnClearPastedSku" class="btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.82rem;">Clear</button>
-        <button type="button" id="btnCancelPasteSku" class="btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.82rem;">Cancel</button>
-        <button type="button" id="btnApplyPasteSku" class="btn-primary-action" style="padding: 0.45rem 1rem; font-size: 0.82rem; font-weight:600;">Apply SKUs</button>
-      </div>
-    </div>
-  </div>
 <section class="section-pdf-tools" id="pdfToolsSection">
     <div class="container">
       <div class="section-header">
@@ -2107,7 +2057,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Application Modules -->
   <script src="js/tool-lock.js?v=20261127_v3.0.0"></script>
   <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
-  <script src="js/app.js?v=20261209_skuv9"></script>
+  <script src="js/app.js?v=20261209_skuv10"></script>
   <script src="js/side-panel.js?v=20261208_paneloff"></script>
   <script src="js/landing-animations.js?v=20261127_v3.0.0"></script>
   <script src="js/smart-pdf-animation.js?v=20261127_v3.0.0"></script>

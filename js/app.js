@@ -7147,9 +7147,7 @@ class ShipCropApp {
     if (!entries) {
       sec.style.display = 'block';
       sec.innerHTML = headHtml +
-        '<div class="sku-ed-note">Is page par ShipCrop khud SKU line nahi lagata — SKU is label par pehle se printed hai, isliye yahan se usey badla nahi ja sakta. Ye editor sirf un pages ke liye hai jahan SKU line ShipCrop auto-fill karta hai (Healthmug / Amazon ATS).</div>' +
-        '<div class="sku-ed-actions" style="margin-top:8px;"><button type="button" class="sku-ed-download" id="skuEdDownloadBtn">⬇ Download PDF</button></div>';
-      this.bindSkuDownload(sec);
+        '<div class="sku-ed-note">Is page par ShipCrop khud SKU line nahi lagata — SKU is label par pehle se printed hai, isliye yahan se usey badla nahi ja sakta. Ye editor sirf un pages ke liye hai jahan SKU line ShipCrop auto-fill karta hai (Healthmug / Amazon ATS).</div>';
       this._skuDraft = null;
       this._skuDraftPage = this.currentPageIndex;
       return;
@@ -7186,7 +7184,6 @@ class ShipCropApp {
       '<div class="sku-ed-actions">' +
       '<button type="button" class="sku-ed-apply" id="skuEdApplyBtn">Apply</button>' +
       (draft.length < 4 ? '<button type="button" class="sku-ed-add" id="skuEdAddBtn">+ Add SKU</button>' : '') +
-      '<button type="button" class="sku-ed-download" id="skuEdDownloadBtn">⬇ Download PDF</button>' +
       (feedback === 'applied' ? '<span class="sku-ed-success">✓ Apply ho gaya — preview aur Download PDF dono mein naya SKU/Qty dikhega.</span>' : '') +
       (feedback === 'removed' ? '<span class="sku-ed-success">✓ Is page se SKU line hata di gayi hai.</span>' : '') +
       '</div></div>';
@@ -7225,7 +7222,6 @@ class ShipCropApp {
     if (applyBtn) {
       applyBtn.addEventListener('click', () => this.applySkuEditor());
     }
-    this.bindSkuDownload(sec);
   }
 
   // The editor strip is sticky (Ship, 2026-12-09: no scrolling down to
