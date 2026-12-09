@@ -7065,16 +7065,54 @@ class ShipCropApp {
     return [];
   }
 
+  // Workspace side-rail layout (Ship, 2026-12-09): the label preview used
+  // to sit in the middle of a wide grey box with blank space on both sides
+  // and all the buttons far below. Now the workspace is two columns —
+  // preview on the LEFT, a side rail on the RIGHT holding the SKU Editor
+  // and all action buttons — compact and functional, on every page that
+  // uses this workspace. On narrow screens the rail stacks below.
+  buildWorkspaceRail() {
+    if (document.getElementById('workspaceMainRow')) return;
+    const stage = document.querySelector('.preview-stage-area');
+    const section = document.getElementById('previewSection');
+    if (!stage || !section || !stage.parentNode) return;
+    if (!document.getElementById('workspaceRailStyles')) {
+      const st = document.createElement('style');
+      st.id = 'workspaceRailStyles';
+      st.textContent = [
+        '#workspaceMainRow{display:flex;gap:16px;align-items:flex-start;}',
+        '#workspaceMainRow .preview-stage-area{flex:1 1 auto;min-width:0;margin-bottom:0;}',
+        '#workspaceRail{flex:0 0 320px;display:flex;flex-direction:column;gap:12px;min-width:0;}',
+        '#workspaceRail .sku-ed-section{position:static;max-width:none;width:100%;margin:0;}',
+        '#workspaceRail .preview-action-footer{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:0;padding:12px;background:#fff;border:1.5px solid #e2e8f0;border-radius:10px;}',
+        '#workspaceRail .preview-action-footer .action-left,#workspaceRail .preview-action-footer .action-right{display:flex;flex-direction:column;gap:8px;align-items:stretch;}',
+        '#workspaceRail .preview-action-footer button{width:100%;justify-content:center;}',
+        '@media (max-width:1024px){#workspaceMainRow{flex-direction:column;}#workspaceRail{flex:1 1 auto;width:100%;}#workspaceMainRow .preview-stage-area{width:100%;}}'
+      ].join('\n');
+      document.head.appendChild(st);
+    }
+    const row = document.createElement('div');
+    row.id = 'workspaceMainRow';
+    stage.parentNode.insertBefore(row, stage);
+    row.appendChild(stage);
+    const rail = document.createElement('div');
+    rail.id = 'workspaceRail';
+    row.appendChild(rail);
+    const footer = section.querySelector('.preview-action-footer');
+    if (footer) rail.appendChild(footer);
+  }
+
   ensureSkuEditor() {
     let sec = document.getElementById('skuEditorSection');
     if (sec) return sec;
     const previewBox = document.getElementById('croppedPreviewContainer');
     if (!previewBox) return null;
-    // Ship (2026-12-09): the editor must sit ABOVE the PDF preview as its
-    // own small strip — not inside/beside the preview stage, which squeezed
-    // the label. Insert before the whole stage area so it spans full width.
-    const anchor = previewBox.closest('.preview-stage-area') || previewBox;
-    if (!anchor.parentNode) return null;
+    // Prefer the side rail (editor goes at the top of the rail); fall back
+    // to a strip above the stage when the rail could not be built.
+    this.buildWorkspaceRail();
+    const rail = document.getElementById('workspaceRail');
+    const anchor = rail || previewBox.closest('.preview-stage-area') || previewBox;
+    if (!anchor.parentNode && !rail) return null;
     if (!document.getElementById('skuEditorStyles')) {
       const st = document.createElement('style');
       st.id = 'skuEditorStyles';
@@ -7106,7 +7144,11 @@ class ShipCropApp {
     sec.id = 'skuEditorSection';
     sec.className = 'sku-ed-section';
     sec.style.display = 'none';
-    anchor.parentNode.insertBefore(sec, anchor);
+    if (rail) {
+      rail.insertBefore(sec, rail.firstChild);
+    } else {
+      anchor.parentNode.insertBefore(sec, anchor);
+    }
     return sec;
   }
 
