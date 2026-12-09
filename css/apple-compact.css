@@ -1,0 +1,752 @@
+/* =====================================================================
+   ShipCrop — Apple-Inspired Compact UI Layer (TASK 3, 2026-12-09)
+   Poori site par ek hi saaf, compact, app-jaisa design system.
+   Ye file SAB stylesheets ke baad load hoti hai (har page mein </body>
+   se pehle) taaki iske rules jeetein. Koi feature/logic nahi badla —
+   sirf size, spacing, radius, shadow aur typography compact ki hai.
+   ===================================================================== */
+
+:root {
+  --sc-radius: 12px;
+  --sc-radius-lg: 16px;
+  --sc-border: #e5e7eb;
+  --sc-shadow: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --sc-shadow-md: 0 4px 14px rgba(16, 24, 40, 0.08);
+  --sc-text: #111827;
+  --sc-text-2: #4b5563;
+  --sc-blue: #2563eb;
+}
+
+/* ---------- 1. Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--sc-text);
+  padding-top: 56px; /* compact header (56px) ka offset — purana 72px tha */
+  overflow-x: clip;
+}
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+img, video, svg {
+  max-width: 100%;
+}
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.container {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ---------- 2. Header / Nav (compact, frosted) ---------- */
+.site-header {
+  height: 56px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  box-shadow: 0 1px 0 rgba(16, 24, 40, 0.06) !important;
+}
+.site-header .brand-logo-img {
+  width: 34px !important;
+  height: 34px !important;
+}
+.site-header .brand-name {
+  font-size: 17px !important;
+  line-height: 1.1;
+}
+.site-header .brand-tagline {
+  font-size: 8.5px !important;
+  letter-spacing: 0.14em;
+}
+.site-header .nav-links {
+  gap: 4px !important;
+}
+.site-header .nav-links a,
+.site-header .nav-tools-link {
+  font-size: 13.5px !important;
+  font-weight: 600;
+  padding: 7px 13px !important;
+  border-radius: 999px;
+}
+.desktop-auth-btn,
+#btnDesktopHeaderAuth {
+  height: 36px !important;
+  padding: 0 16px !important;
+  font-size: 13.5px !important;
+  border-radius: 999px !important;
+}
+.nav-mega-menu {
+  border-radius: var(--sc-radius-lg) !important;
+  box-shadow: var(--sc-shadow-md) !important;
+  border: 1px solid var(--sc-border);
+}
+
+/* ---------- 3. Hero (compact) ---------- */
+.hero-section {
+  padding: 26px 0 34px !important;
+}
+.hero-top-badge {
+  font-size: 11.5px !important;
+  padding: 5px 12px !important;
+  border-radius: 999px;
+  margin-bottom: 12px !important;
+}
+.hero-main-title {
+  font-size: 36px !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px !important;
+}
+.hero-main-subtitle {
+  font-size: 15px !important;
+  line-height: 1.55;
+  max-width: 640px;
+  margin-bottom: 14px !important;
+}
+.hero-feature-inline {
+  gap: 8px 14px !important;
+  margin-bottom: 18px !important;
+}
+.hero-feature-item {
+  font-size: 12.5px !important;
+  font-weight: 600;
+}
+.hero-cta-buttons {
+  gap: 10px !important;
+}
+.btn-hero-primary,
+.btn-hero-secondary {
+  height: 42px !important;
+  padding: 0 20px !important;
+  font-size: 14px !important;
+  border-radius: 999px !important;
+  box-shadow: var(--sc-shadow) !important;
+}
+.hero-stage-layout {
+  margin-top: 22px !important;
+}
+
+/* ---------- 4. Sections & Titles (compact) ---------- */
+.ecommerce-hub-section,
+.section-before-after,
+.section-how,
+.section-privacy,
+.section-faq,
+.tool-section {
+  padding-top: 34px !important;
+  padding-bottom: 34px !important;
+}
+.section-header {
+  margin-bottom: 18px !important;
+}
+.section-title,
+.section-header-title {
+  font-size: 23px !important;
+  line-height: 1.2;
+  margin-bottom: 6px !important;
+}
+.section-desc {
+  font-size: 13.5px !important;
+  line-height: 1.55;
+  color: var(--sc-text-2);
+}
+.section-eyebrow,
+.section-kicker {
+  font-size: 11px !important;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- 5. Buttons (app-style, comfortable tap) ---------- */
+.btn-primary,
+.btn-secondary,
+.btn-download-primary,
+.btn-upload-cta,
+.btn-select-file,
+.btn-split-primary,
+.btn-ctrl-crop-main {
+  min-height: 40px;
+  padding: 8px 18px !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  border-radius: 10px !important;
+  box-shadow: var(--sc-shadow);
+}
+.btn-action-add-pdf,
+.btn-action-replace-pdf,
+.btn-action-clear-all,
+.btn-action-auto-detect,
+.btn-clear-section,
+.btn-back-tools,
+.btn-start-over,
+.btn-ctrl-add,
+.btn-ctrl-clear,
+.btn-ctrl-replace,
+.btn-action-full-section {
+  min-height: 38px;
+  padding: 7px 14px !important;
+  font-size: 13.5px !important;
+  font-weight: 600;
+  border-radius: 10px !important;
+}
+.btn-mini-download,
+.btn-secondary-xs,
+.btn-action-secondary-sm,
+.tc-btn-action-sm,
+.btn-copy-mini,
+.btn-thumb-icon {
+  min-height: 30px;
+  padding: 4px 10px !important;
+  font-size: 12.5px !important;
+  border-radius: 8px !important;
+}
+.btn-plat-tab {
+  min-height: 38px !important;
+  padding: 6px 12px !important;
+  border-radius: 10px !important;
+}
+.btn-plat-tab .plat-tag {
+  font-size: 13px !important;
+}
+.btn-plat-tab .plat-desc {
+  font-size: 10.5px !important;
+}
+.btn-preset-chip,
+.btn-courier-chip,
+.btn-tool-mode {
+  min-height: 32px;
+  padding: 5px 12px !important;
+  font-size: 12.5px !important;
+  border-radius: 999px !important;
+}
+
+/* ---------- 6. Marketplace / Tool Cards (compact) ---------- */
+.ecommerce-cards-grid {
+  gap: 12px !important;
+}
+.ecommerce-card {
+  padding: 14px !important;
+  border-radius: var(--sc-radius-lg) !important;
+  border: 1px solid var(--sc-border) !important;
+  box-shadow: var(--sc-shadow) !important;
+}
+.ecom-name {
+  font-size: 15.5px !important;
+  margin: 6px 0 2px !important;
+}
+.ecom-desc {
+  font-size: 12.5px !important;
+  line-height: 1.45;
+}
+.ecom-logo-badge {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+}
+.ecom-rule-tag,
+.ecom-status-tag {
+  font-size: 10.5px !important;
+  padding: 2px 8px !important;
+}
+.btn-ecom-action,
+.btn-card-action {
+  min-height: 36px;
+  font-size: 13px !important;
+  border-radius: 9px !important;
+  padding: 7px 12px !important;
+}
+.tool-card,
+.tools-card,
+.pdf-tool-card {
+  padding: 16px !important;
+  border-radius: var(--sc-radius-lg) !important;
+  border: 1px solid var(--sc-border) !important;
+  box-shadow: var(--sc-shadow) !important;
+}
+.benefits-card,
+.feature-card,
+.how-card,
+.faq-item {
+  border-radius: var(--sc-radius-lg) !important;
+  border: 1px solid var(--sc-border) !important;
+  box-shadow: var(--sc-shadow) !important;
+}
+.faq-item {
+  padding: 14px 16px !important;
+  margin-bottom: 10px !important;
+}
+
+/* ---------- 7. Workspace / Cropper (compact) ---------- */
+.upload-zone,
+.dropzone,
+.upload-dropzone,
+.tool-upload-area {
+  padding: 22px 16px !important;
+  border-radius: var(--sc-radius-lg) !important;
+}
+.workspace-options,
+.options-bar {
+  gap: 8px !important;
+  padding: 10px 12px !important;
+  border-radius: var(--sc-radius) !important;
+}
+.preview-stage-area {
+  padding: 14px !important;
+  border-radius: var(--sc-radius-lg) !important;
+}
+.batch-thumb-item {
+  border-radius: 10px !important;
+}
+.sku-editor-panel,
+.sku-editor {
+  padding: 12px !important;
+  border-radius: var(--sc-radius) !important;
+}
+.crop-file-card,
+.compress-file-card {
+  padding: 10px 12px !important;
+  border-radius: var(--sc-radius) !important;
+  box-shadow: var(--sc-shadow) !important;
+}
+.compress-file-name,
+.crop-file-name {
+  font-size: 13px !important;
+}
+.compress-file-meta {
+  font-size: 11.5px !important;
+}
+
+/* ---------- 8. Settings & Activity Panel (compact) ---------- */
+.side-panel {
+  font-size: 13.5px;
+}
+.panel-section {
+  padding: 12px 14px !important;
+}
+.panel-section-header-static,
+.panel-activity-header {
+  font-size: 13px !important;
+}
+.panel-switch-row {
+  padding: 7px 0 !important;
+  min-height: 36px;
+}
+.panel-switch-label {
+  font-size: 13px !important;
+}
+.panel-radio-option {
+  padding: 7px 10px !important;
+  border-radius: 9px !important;
+  font-size: 13px !important;
+}
+.activity-row-log,
+.activity-card-file {
+  padding: 8px 10px !important;
+  border-radius: 9px !important;
+}
+#btnSidePanelFloat {
+  height: 38px !important;
+  padding: 0 14px !important;
+  font-size: 13px !important;
+  border-radius: 999px !important;
+  box-shadow: var(--sc-shadow-md) !important;
+}
+
+/* ---------- 9. Forms & Inputs (app-style) ---------- */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="search"],
+input[type="url"],
+select,
+textarea {
+  font-size: 14px;
+}
+.auth-input,
+.admin-input,
+.apple-select-input,
+.details-form-group input,
+.details-form-group select {
+  min-height: 40px;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+}
+.auth-modal-card {
+  border-radius: 18px !important;
+  padding: 22px !important;
+}
+.auth-modal-title {
+  font-size: 19px !important;
+}
+.auth-modal-subtitle {
+  font-size: 13px !important;
+}
+.auth-submit-btn,
+.btn-google-auth {
+  min-height: 42px !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+}
+.auth-tab-btn {
+  min-height: 36px;
+  font-size: 13.5px !important;
+}
+
+/* ---------- 10. Tables (compact) ---------- */
+.admin-data-table th,
+.admin-data-table td,
+.admin-table th,
+.admin-table td,
+.comparison-table th,
+.comparison-table td,
+.courier-orders-table th,
+.courier-orders-table td {
+  padding: 8px 10px !important;
+  font-size: 13px !important;
+}
+
+/* ---------- 11. Tracking Center (compact) ---------- */
+.tc-btn-hero-upload,
+.tc-btn-portal-primary {
+  min-height: 40px;
+  padding: 8px 18px !important;
+  font-size: 14px !important;
+  border-radius: 10px !important;
+}
+.tc-btn-portal-secondary {
+  min-height: 40px;
+  padding: 8px 16px !important;
+  font-size: 13.5px !important;
+  border-radius: 10px !important;
+}
+
+/* ---------- 12. Admin Panel (compact) ---------- */
+.admin-card,
+.admin-panel-card,
+.admin-card-surface {
+  padding: 16px !important;
+  border-radius: var(--sc-radius-lg) !important;
+  border: 1px solid var(--sc-border) !important;
+  box-shadow: var(--sc-shadow) !important;
+}
+.admin-card-title,
+.admin-top-title,
+.admin-header-title {
+  font-size: 16px !important;
+}
+.admin-card-desc {
+  font-size: 12.5px !important;
+}
+.admin-login-card {
+  border-radius: 18px !important;
+  padding: 24px !important;
+}
+.admin-login-title {
+  font-size: 20px !important;
+}
+.admin-modal-dialog {
+  border-radius: var(--sc-radius-lg) !important;
+}
+
+/* ---------- 13. Footer (compact) ---------- */
+.site-footer {
+  padding: 34px 0 22px !important;
+  font-size: 13px;
+}
+.site-footer h4,
+.site-footer .footer-title {
+  font-size: 14px !important;
+  margin-bottom: 10px !important;
+}
+.site-footer a {
+  font-size: 13px;
+}
+
+/* ---------- 14. Floating buttons ---------- */
+#supportChatBtn,
+.support-chat-btn {
+  width: 48px !important;
+  height: 48px !important;
+  box-shadow: var(--sc-shadow-md) !important;
+}
+
+/* ---------- 15. Mobile (app experience) ---------- */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+  .hero-section {
+    padding: 18px 0 24px !important;
+  }
+  .hero-main-title {
+    font-size: 27px !important;
+    line-height: 1.15 !important;
+  }
+  .hero-main-subtitle {
+    font-size: 13.5px !important;
+  }
+  .hero-top-badge {
+    font-size: 11px !important;
+  }
+  .btn-hero-primary,
+  .btn-hero-secondary {
+    height: 44px !important;
+    font-size: 14px !important;
+  }
+  .ecommerce-hub-section,
+  .section-before-after,
+  .section-how,
+  .section-privacy,
+  .section-faq,
+  .tool-section {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+  .section-title,
+  .section-header-title {
+    font-size: 20px !important;
+  }
+  .section-desc {
+    font-size: 13px !important;
+  }
+  .ecommerce-card {
+    padding: 12px !important;
+  }
+  .ecom-name {
+    font-size: 14.5px !important;
+  }
+  .site-header .brand-name {
+    font-size: 16px !important;
+  }
+  .site-header .brand-logo-img {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .desktop-auth-btn,
+  #btnDesktopHeaderAuth {
+    height: 34px !important;
+    padding: 0 13px !important;
+    font-size: 13px !important;
+  }
+  .preview-stage-area {
+    padding: 10px !important;
+  }
+  .auth-modal-card {
+    padding: 18px !important;
+    border-radius: 16px !important;
+  }
+  .admin-login-card {
+    padding: 20px !important;
+  }
+  .site-footer {
+    padding: 26px 0 84px !important; /* neeche bottom-nav ki jagah */
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-main-title {
+    font-size: 24px !important;
+  }
+  .btn-hero-primary,
+  .btn-hero-secondary {
+    padding: 0 14px !important;
+    font-size: 13.5px !important;
+  }
+}
+
+/* ---------- 16. Page titles (sab pages par ek size) ---------- */
+h1 {
+  font-size: clamp(23px, 4.2vw, 32px) !important;
+  line-height: 1.18 !important;
+}
+h2 {
+  font-size: clamp(19px, 3vw, 25px);
+  line-height: 1.22;
+}
+
+/* ---------- 17. Tools Hub ---------- */
+.tools-hero {
+  padding: 26px 0 12px !important;
+}
+.tools-hero-badge {
+  font-size: 11px !important;
+  padding: 5px 12px !important;
+}
+.tools-hero-title {
+  font-size: 30px !important;
+  margin-bottom: 8px !important;
+}
+.tools-hero-subtitle {
+  font-size: 14px !important;
+  line-height: 1.55;
+}
+.tool-hub-card {
+  padding: 16px !important;
+  border-radius: var(--sc-radius-lg) !important;
+  box-shadow: var(--sc-shadow) !important;
+}
+.tool-hub-icon-wrapper {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+}
+.tool-hub-title {
+  font-size: 16px !important;
+  margin-bottom: 4px !important;
+}
+.tool-hub-desc {
+  font-size: 13px !important;
+  line-height: 1.5;
+}
+.tool-hub-badge {
+  font-size: 10.5px !important;
+  padding: 2px 8px !important;
+}
+.tool-hub-action {
+  font-size: 13.5px !important;
+}
+.tool-hub-pill {
+  font-size: 11px !important;
+}
+
+/* ---------- 18. Tool Workspaces (Crop/Merge/Split/Compress...) ---------- */
+.apple-card-panel {
+  padding: 16px !important;
+  border-radius: var(--sc-radius-lg) !important;
+  box-shadow: var(--sc-shadow) !important;
+}
+.apple-panel-title {
+  font-size: 15px !important;
+}
+.dropzone-title {
+  font-size: 16px !important;
+}
+.dropzone-subtitle {
+  font-size: 13px !important;
+}
+.crop-sidebar-card {
+  padding: 14px !important;
+  border-radius: var(--sc-radius) !important;
+}
+.crop-sidebar-title {
+  font-size: 14px !important;
+}
+.crop-tool-pill-btn {
+  min-height: 34px;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+  border-radius: 999px !important;
+}
+.compress-quality-card {
+  padding: 12px !important;
+  border-radius: var(--sc-radius) !important;
+}
+.compress-quality-title {
+  font-size: 13.5px !important;
+}
+.crop-modal-title {
+  font-size: 16px !important;
+}
+
+/* ---------- 19. Admin (sc- classes) ---------- */
+.sc-login-card {
+  padding: 24px !important;
+  border-radius: 18px !important;
+  box-shadow: var(--sc-shadow-md) !important;
+}
+.sc-login-title {
+  font-size: 20px !important;
+}
+.sc-login-subtitle {
+  font-size: 13px !important;
+}
+.sc-card {
+  padding: 16px !important;
+  border-radius: var(--sc-radius-lg) !important;
+  box-shadow: var(--sc-shadow) !important;
+}
+.sc-card-title {
+  font-size: 15px !important;
+}
+
+/* ---------- 20. Tracking / Contact / Footer bits ---------- */
+.tc-hero-dropzone {
+  padding: 20px 16px !important;
+  border-radius: var(--sc-radius-lg) !important;
+}
+.tc-gate-title {
+  font-size: 19px !important;
+}
+.tc-gate-subtitle {
+  font-size: 13px !important;
+}
+.footer-col-title {
+  font-size: 13.5px !important;
+  margin-bottom: 10px !important;
+}
+.footer-brand-title {
+  font-size: 16px !important;
+}
+
+/* ---------- 21. Marketplace size-tag fix (text kata hua na dikhe) ---------- */
+.ecom-top-badge-wrap {
+  flex: none !important;
+}
+.ecom-status-tag {
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+@media (max-width: 768px) {
+  .tools-hero {
+    padding: 18px 0 8px !important;
+  }
+  .tools-hero-title {
+    font-size: 24px !important;
+  }
+  .tool-hub-card {
+    padding: 13px !important;
+  }
+  .tool-hub-title {
+    font-size: 15px !important;
+  }
+  .tool-hub-desc {
+    font-size: 12.5px !important;
+  }
+  .ecom-status-tag {
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+  }
+  .apple-card-panel {
+    padding: 13px !important;
+  }
+}
+
+/* ---------- 22. Admin password eye fix (pehle se bahar kata tha) ---------- */
+.sc-input-toggle-pw {
+  position: absolute !important;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: none !important;
+  font-size: 15px;
+  cursor: pointer;
+  z-index: 2;
+}
+.sc-input-group .sc-input {
+  padding-right: 44px;
+}
