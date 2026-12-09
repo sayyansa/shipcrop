@@ -2627,7 +2627,31 @@ class LabelDetector {
       }
     });
 
-    // 3. (Removed) Description/Title se product name ko SKU banana band — label par sirf asli SKU code jayega
+    // 3. Check Description / Title in invoice if no "SKU:" found
+    // AMAZON RULE (Ship, 2026-12-09): Amazon par invoice mein jo product name dikhta hai
+    // wahi label line mein jayega — pehle wala system. (Healthmug par sirf SKU code wala
+    // rule alag hai, wo is function se nahi chalta.)
+    if (items.length === 0) {
+      const descHdr = invoiceItems.find(it => /description|title|item\s+name/i.test(it.str.trim()));
+      if (descHdr) {
+        const descX = descHdr.transform[4];
+        const descRows = invoiceItems.filter(it => {
+          const y = it.transform[5];
+          const x = it.transform[4];
+          return y < descHdr.transform[5] - 10 && Math.abs(x - descX) < 50 && it.str.trim().length > 3 &&
+            !/hsn|total|tax|cgst|sgst|igst|amount|rate|discount|invoice|buyer|seller/i.test(it.str);
+        });
+        descRows.forEach(row => {
+          const skuVal = row.str.trim();
+          let itemQty = 1;
+          const qtyCandidates = invoiceItems.filter(q => Math.abs(q.transform[5] - row.transform[5]) < 12 && /^\d+$/.test(q.str.trim()));
+          if (qtyCandidates.length > 0) itemQty = parseInt(qtyCandidates[0].str.trim(), 10) || 1;
+          if (!items.find(x => x.sku.toLowerCase() === skuVal.toLowerCase())) {
+            items.push({ sku: skuVal, shortSku: skuVal, productName: skuVal, qty: itemQty });
+          }
+        });
+      }
+    }
 
     // 4. Check Order Id or shipping label text if invoice has no SKUs:
     if (items.length === 0) {
@@ -3677,9 +3701,9 @@ class PDFEngine {
             }
           }
         } else if (overlay.type === 'amazon_sku') {
-          const rawAmzEntries = overlay.entries && overlay.entries.length > 0 ? overlay.entries : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
-          // Label par sirf SKU code jayega — product name kabhi nahi
-          const entries = rawAmzEntries.filter(ent => ((ent.sku || ent.shortSku || '') + '').trim().length > 0);
+          // AMAZON RULE (Ship, 2026-12-09): pehle wala system — invoice ka product name
+          // hi line mein jayega; alag SKU code ho to naam ke saath (code) mein
+          const entries = overlay.entries && overlay.entries.length > 0 ? overlay.entries : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
           const N = entries.length;
           const boxX = overlay.x || 35.0;
           const boxY = overlay.y || 460.0;
@@ -3687,7 +3711,7 @@ class PDFEngine {
           const boxH = overlay.boxH || (N === 1 ? 16.0 : (N === 2 ? 26.0 : Math.min(42.0, N * 11.5)));
 
           // Solid clean white background rectangle to replace any existing cryptic SKU text
-          if (N > 0) copiedPage.drawRectangle({
+          copiedPage.drawRectangle({
             x: boxX,
             y: boxY,
             width: boxW,
@@ -3697,9 +3721,16 @@ class PDFEngine {
 
           if (N === 1) {
             const ent = entries[0];
-            const pSku = (ent.shortSku || ent.sku || '').trim();
-            if (pSku) {
-              const lineText = `SKU: ${pSku} | QTY: ${ent.qty || 1}`;
+            const pName = (ent.productName || '').trim();
+            const pSku = (ent.sku || '').trim();
+            let display = pName;
+            if (pSku && !pName.toLowerCase().includes(pSku.toLowerCase())) {
+              display = pName ? `${pName} (${pSku})` : pSku;
+            } else if (!pName && pSku) {
+              display = pSku;
+            }
+            if (display && display.trim()) {
+              const lineText = `${display} | QTY: ${ent.qty || 1}`;
               let effFSize = 10.5;
               let textW = font.widthOfTextAtSize(lineText, effFSize);
               const maxTextW = boxW - 12.0;
@@ -3722,8 +3753,15 @@ class PDFEngine {
 
             for (let i = 0; i < N; i++) {
               const ent = entries[i];
-              const pSku = (ent.shortSku || ent.sku || '').trim();
-              const lineText = `${i + 1}. SKU: ${pSku} | QTY: ${ent.qty || 1}`;
+              const pName = (ent.productName || '').trim();
+              const pSku = (ent.sku || '').trim();
+              let display = pName;
+              if (pSku && !pName.toLowerCase().includes(pSku.toLowerCase())) {
+                display = pName ? `${pName} (${pSku})` : pSku;
+              } else if (!pName && pSku) {
+                display = pSku;
+              }
+              const lineText = `${i + 1}. ${display} | QTY: ${ent.qty || 1}`;
 
               let effFSize = baseFontSize;
               let textW = font.widthOfTextAtSize(lineText, effFSize);
@@ -4290,9 +4328,9 @@ class PDFEngine {
         ctx.restore();
       } else if (overlay.type === 'amazon_sku') {
         ctx.save();
-        const rawAmzEntries = overlay.entries && overlay.entries.length > 0 ? overlay.entries : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
-        // Label par sirf SKU code jayega — product name kabhi nahi
-        const entries = rawAmzEntries.filter(ent => ((ent.sku || ent.shortSku || '') + '').trim().length > 0);
+        // AMAZON RULE (Ship, 2026-12-09): pehle wala system — invoice ka product name
+        // hi line mein jayega; alag SKU code ho to naam ke saath (code) mein
+        const entries = overlay.entries && overlay.entries.length > 0 ? overlay.entries : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
         const N = entries.length;
         const boxX = overlay.x || 35.0;
         const boxY = overlay.y || 460.0;
@@ -4304,17 +4342,22 @@ class PDFEngine {
         const bgW = Math.round((boxW / pw) * sw);
         const bgH = Math.round((boxH / ph) * sh);
 
-        // Seamless white background patch (sirf tab jab SKU code draw hona hai)
-        if (N > 0) {
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(bgX, bgY, bgW, bgH);
-        }
+        // Seamless white background patch
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(bgX, bgY, bgW, bgH);
 
         if (N === 1) {
           const ent = entries[0];
-          const pSku = (ent.shortSku || ent.sku || '').trim();
-          if (pSku) {
-            const lineText = `SKU: ${pSku} | QTY: ${ent.qty || 1}`;
+          const pName = (ent.productName || '').trim();
+          const pSku = (ent.sku || '').trim();
+          let display = pName;
+          if (pSku && !pName.toLowerCase().includes(pSku.toLowerCase())) {
+            display = pName ? `${pName} (${pSku})` : pSku;
+          } else if (!pName && pSku) {
+            display = pSku;
+          }
+          if (display && display.trim()) {
+            const lineText = `${display} | QTY: ${ent.qty || 1}`;
             let fSize = Math.max(10, Math.round(11.0 * scaleFactor));
             ctx.font = `bold ${fSize}px Arial, sans-serif`;
             let textW = ctx.measureText(lineText).width;
@@ -4335,8 +4378,15 @@ class PDFEngine {
 
           for (let i = 0; i < N; i++) {
             const ent = entries[i];
-            const pSku = (ent.shortSku || ent.sku || '').trim();
-            const lineText = `${i + 1}. SKU: ${pSku} | QTY: ${ent.qty || 1}`;
+            const pName = (ent.productName || '').trim();
+            const pSku = (ent.sku || '').trim();
+            let display = pName;
+            if (pSku && !pName.toLowerCase().includes(pSku.toLowerCase())) {
+              display = pName ? `${pName} (${pSku})` : pSku;
+            } else if (!pName && pSku) {
+              display = pSku;
+            }
+            const lineText = `${i + 1}. ${display} | QTY: ${ent.qty || 1}`;
             let fSize = baseFSize;
             ctx.font = `bold ${fSize}px Arial, sans-serif`;
             let textW = ctx.measureText(lineText).width;
