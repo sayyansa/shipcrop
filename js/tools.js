@@ -3648,19 +3648,14 @@
         if (card) {
           card.classList.remove('selected-remove', 'selected-keep');
           if (this.selectedIndices.has(i)) {
-            if (this.mode === 'delete') {
-              card.classList.add('selected-remove');
-              if (delBadge) delBadge.style.display = 'flex';
-              if (keepBadge) keepBadge.style.display = 'none';
-            } else {
-              card.classList.add('selected-keep');
-              if (keepBadge) keepBadge.style.display = 'flex';
-              if (delBadge) delBadge.style.display = 'none';
-            }
-          } else {
-            if (delBadge) delBadge.style.display = 'none';
-            if (keepBadge) keepBadge.style.display = 'none';
+            card.classList.add(this.mode === 'delete' ? 'selected-remove' : 'selected-keep');
           }
+          // Har page par uski haalat saaf dikhe: jo page final PDF se HATEGA us par
+          // solid laal ✕, jo RAHEGA us par hara ✓ — badge hamesha visible (Ship, 2026-12-09)
+          const willRemove = (this.mode === 'delete') === this.selectedIndices.has(i);
+          card.classList.toggle('will-remove', willRemove);
+          if (delBadge) delBadge.style.display = willRemove ? 'flex' : 'none';
+          if (keepBadge) keepBadge.style.display = willRemove ? 'none' : 'flex';
         }
       }
 

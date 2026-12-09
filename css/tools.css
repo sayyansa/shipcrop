@@ -7735,6 +7735,18 @@
 .compress-row-remove { background: none; border: none; color: #9CA3AF; font-size: 20px; line-height: 1; cursor: pointer; padding: 2px 6px; }
 .compress-row-remove:hover { color: #DC2626; }
 @media (max-width: 700px) { .compress-file-row { flex-wrap: wrap; } .compress-file-row-status { white-space: normal; } }
+
+/* ===== Remove Pages: per-page remove/keep badges + REMOVE stamp (2026-12-09) ===== */
+#panelRemove .page-thumb-card { position: relative; }
+#panelRemove .page-delete-badge, #panelRemove .page-keep-badge { position: absolute; top: 8px; right: 8px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: 800; z-index: 3; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25); }
+#panelRemove .page-delete-badge { background: #DC2626; color: #ffffff; width: 27px; height: 27px; font-size: 14px; }
+#panelRemove .page-keep-badge { background: #059669; color: #ffffff; width: 22px; height: 22px; font-size: 12px; opacity: 0.92; }
+#panelRemove .page-thumb-card.will-remove { border: 2px solid #DC2626 !important; background: #FEF2F2; }
+#panelRemove .page-thumb-card.will-remove canvas { opacity: 0.45; }
+#panelRemove .page-thumb-card.will-remove .page-thumb-canvas-box { position: relative; }
+#panelRemove .page-thumb-card.will-remove .page-thumb-canvas-box::after { content: '✕ REMOVE'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #DC2626; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; pointer-events: none; }
+#panelRemove .page-thumb-card.will-remove .page-thumb-num { color: #DC2626; font-weight: 700; }
+#panelRemove .page-thumb-card.selected-keep { border: 2px solid #059669 !important; }
 .compress-secondary-btn { background: #ffffff; border: 1.5px solid #D1D5DB; color: #374151; padding: 9px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; }
 .compress-secondary-btn:hover { border-color: #2563EB; color: #2563EB; }
 .compress-quality-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
