@@ -7713,3 +7713,37 @@
 
 /* ===== Match homepage hero background 2026-12-02 ===== */
 .tools-hero { background: #f7faff; }
+
+/* ===== Compress PDF Tool (added 2026-12-09) ===== */
+.tools-dropzone.drag-over { border-color: #2563EB; background: #EFF6FF; }
+.compress-file-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border: 1px solid #E5E7EB; border-radius: 12px; padding: 14px 16px; background: #F9FAFB; }
+.compress-file-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.compress-file-name { font-weight: 700; color: #111827; word-break: break-all; }
+.compress-file-sub { color: #6B7280; font-size: 13px; }
+.compress-file-actions { display: flex; gap: 8px; }
+.compress-secondary-btn { background: #ffffff; border: 1.5px solid #D1D5DB; color: #374151; padding: 9px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+.compress-secondary-btn:hover { border-color: #2563EB; color: #2563EB; }
+.compress-quality-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+@media (max-width: 700px) { .compress-quality-grid { grid-template-columns: 1fr; } }
+.compress-quality-card { border: 2px solid #E5E7EB; border-radius: 12px; padding: 14px 16px; cursor: pointer; display: block; background: #ffffff; }
+.compress-quality-card.selected { border-color: #2563EB; background: #EFF6FF; }
+.compress-quality-head { display: flex; align-items: center; gap: 6px; }
+.compress-quality-title { font-weight: 700; color: #111827; }
+.compress-quality-desc { display: block; color: #6B7280; font-size: 13px; margin-top: 6px; line-height: 1.5; }
+.compress-progress-wrap { margin: 14px 0; }
+.compress-progress-meta { display: flex; justify-content: space-between; font-size: 13px; color: #374151; margin-bottom: 6px; }
+.compress-progress { height: 10px; background: #E5E7EB; border-radius: 999px; overflow: hidden; }
+.compress-progress-fill { height: 100%; background: #2563EB; width: 0%; transition: width 0.2s ease; }
+.compress-action-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+.compress-primary-btn { background: #2563EB; color: #ffffff; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; }
+.compress-primary-btn:hover { background: #1D4ED8; }
+.compress-primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.compress-note { color: #6B7280; font-size: 13px; line-height: 1.55; }
+.compress-result { border: 1.5px solid #A7F3D0; background: #ECFDF5; border-radius: 12px; padding: 16px; margin-top: 16px; }
+.compress-result-stats { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.compress-stat { display: flex; flex-direction: column; }
+.compress-stat-label { font-size: 12px; color: #065F46; text-transform: uppercase; letter-spacing: 0.04em; }
+.compress-stat-value { font-size: 18px; font-weight: 800; color: #111827; }
+.compress-stat-value.compress-saved { color: #059669; }
+.compress-stat-arrow { font-size: 20px; color: #6B7280; }
+.compress-result-text { color: #374151; line-height: 1.55; margin: 10px 0 4px; }

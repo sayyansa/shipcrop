@@ -57,7 +57,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "@type": "WebApplication",
     "name": "ShipCrop PDF Tools Suite",
     "url": "https://shipcrop.com/tools",
-    "description": "Comprehensive, private in-browser PDF suite for e-commerce sellers: Merge, Split, Crop, Remove Pages, PDF to Image, Image to PDF, and OrderFlow.",
+    "description": "Comprehensive, private in-browser PDF suite for e-commerce sellers: Merge, Split, Compress, Crop, Remove Pages, PDF to Image, Image to PDF, and OrderFlow.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "All",
     "offers": {
@@ -87,7 +87,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="css/style.css?v=20261127_v3.0.0">
-  <link rel="stylesheet" href="css/tools.css?v=20261127_v3.0.0">
+  <link rel="stylesheet" href="css/tools.css?v=20261209_compress">
   
   <!-- Vendor Libraries -->
   <script src="vendor/pdf-lib.min.js?v=20261127_v3.0.0"></script>
@@ -260,6 +260,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                       <div class="mega-info">
                         <span class="mega-item-name">Split PDF</span>
                         <span class="mega-item-desc">Separate pages or extract ranges</span>
+                      </div>
+                    </a>
+                    <a href="tools.html?tool=compress" class="mega-item" data-tool-id="compress" data-keywords="compress reduce size shrink smaller pdf file whatsapp email optimize">
+                      <div class="mega-icon-box" style="background: #ECFEFF; color: #0E7490;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                      </div>
+                      <div class="mega-info">
+                        <span class="mega-item-name">Compress PDF</span>
+                        <span class="mega-item-desc">Reduce PDF file size instantly</span>
                       </div>
                     </a>
 
@@ -1359,6 +1368,128 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ======================================================================
          TOOL 6: PDF TO IMAGE (REDESIGNED APPLE-INSPIRED EXPERIENCE)
          ====================================================================== -->
+    <section class="tool-workspace-card tool-panel compress-redesign-panel" id="panelCompress" style="display: none;">
+      <!-- Header -->
+      <div class="tool-header-block">
+        <div class="tool-title-group">
+          <div class="tool-icon-large" style="background: #ECFEFF; color: #0E7490;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 14 10 14 10 20"></polyline>
+              <polyline points="20 10 14 10 14 4"></polyline>
+              <line x1="14" y1="10" x2="21" y2="3"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </div>
+          <div class="tool-title-text">
+            <h2>Compress PDF</h2>
+            <p>Reduce the file size of any PDF — perfect for sharing labels and documents on WhatsApp and email.</p>
+          </div>
+        </div>
+
+        <!-- Visual Step Flow Pills -->
+        <div class="split-step-flow" aria-label="Compress Workflow Steps">
+          <span class="step-pill active" id="compressStepPill1"><span class="step-pill-num">1</span> Upload PDF</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="compressStepPill2"><span class="step-pill-num">2</span> Choose Quality</span>
+          <span class="step-pill-arrow">&rarr;</span>
+          <span class="step-pill" id="compressStepPill3"><span class="step-pill-num">3</span> Compress &amp; Download</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Dropzone -->
+      <div class="tools-dropzone" id="compressDropzone">
+        <div class="split-dropzone-icon-wrap">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+        </div>
+        <div class="dropzone-title">Drop your PDF file here</div>
+        <div class="dropzone-subtitle">or select a file from your device to make it smaller</div>
+        <button type="button" class="btn-select-file" onclick="document.getElementById('compressFileInput').click()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Select PDF File
+        </button>
+        <input type="file" id="compressFileInput" accept="application/pdf,.pdf" style="display: none;">
+        <div class="split-badges-row">
+          <span class="split-safe-badge">100% Private — file never leaves your device</span>
+          <span class="split-safe-badge">No sign-up needed</span>
+        </div>
+      </div>
+
+      <!-- Step 2 & 3: Workspace -->
+      <div id="compressWorkspaceSection" style="display: none;">
+        <div class="compress-file-card">
+          <div class="compress-file-meta">
+            <span class="compress-file-name" id="compressFileNameDisplay">document.pdf</span>
+            <span class="compress-file-sub"><span id="compressDocTotalPages">0</span> pages &bull; <span id="compressFileSizeBadge">0 KB</span></span>
+          </div>
+          <div class="compress-file-actions">
+            <button type="button" class="compress-secondary-btn" id="compressChangeFileBtn">Change File</button>
+            <button type="button" class="compress-secondary-btn" id="compressClearSectionBtn">Clear</button>
+          </div>
+        </div>
+
+        <div class="compress-quality-grid" role="radiogroup" aria-label="Compression quality">
+          <label class="compress-quality-card">
+            <span class="compress-quality-head"><input type="radio" name="compressQuality" value="smallest"> <span class="compress-quality-title">Smallest Size</span></span>
+            <span class="compress-quality-desc">Best for WhatsApp &amp; email. Maximum size reduction, everyday readability.</span>
+          </label>
+          <label class="compress-quality-card selected">
+            <span class="compress-quality-head"><input type="radio" name="compressQuality" value="balanced" checked> <span class="compress-quality-title">Balanced (Recommended)</span></span>
+            <span class="compress-quality-desc">Strong size reduction with clean, print-friendly pages.</span>
+          </label>
+          <label class="compress-quality-card">
+            <span class="compress-quality-head"><input type="radio" name="compressQuality" value="quality"> <span class="compress-quality-title">High Quality</span></span>
+            <span class="compress-quality-desc">Sharpest output for printing labels, with a slightly larger file.</span>
+          </label>
+        </div>
+
+        <div class="compress-progress-wrap" id="compressProgressContainer" style="display: none;">
+          <div class="compress-progress-meta">
+            <span id="compressProgressLabel">Preparing...</span>
+            <span id="compressProgressPct">0%</span>
+          </div>
+          <div class="compress-progress"><div class="compress-progress-fill" id="compressProgressFill"></div></div>
+        </div>
+
+        <div class="compress-action-row">
+          <button type="button" class="compress-primary-btn" id="compressStartBtn">
+            <span id="compressBtnMainText">Compress PDF</span>
+          </button>
+        </div>
+        <p class="compress-note">Compression rebuilds each page as an optimized image — ideal for shipping labels, invoices and scanned PDFs. Everything runs in your browser; your file is never uploaded.</p>
+
+        <!-- Result -->
+        <div class="compress-result" id="compressResultSection" style="display: none;">
+          <div class="compress-result-stats">
+            <div class="compress-stat">
+              <span class="compress-stat-label">Original Size</span>
+              <span class="compress-stat-value" id="compressResultOldSize">0 KB</span>
+            </div>
+            <span class="compress-stat-arrow">&rarr;</span>
+            <div class="compress-stat">
+              <span class="compress-stat-label">Compressed Size</span>
+              <span class="compress-stat-value" id="compressResultNewSize">0 KB</span>
+            </div>
+            <div class="compress-stat">
+              <span class="compress-stat-label">Saved</span>
+              <span class="compress-stat-value compress-saved" id="compressResultSavedPct">0%</span>
+            </div>
+          </div>
+          <p class="compress-result-text" id="compressResultText"></p>
+          <div class="compress-action-row">
+            <button type="button" class="compress-primary-btn" id="compressDownloadBtn">
+              <span id="compressDownloadBtnText">Download Compressed PDF</span>
+            </button>
+            <button type="button" class="compress-secondary-btn" id="compressResetBtn">Compress Another File</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="tool-workspace-card tool-panel pdf2img-redesign-panel" id="panelPdf2Img" style="display: none;">
       <!-- Header -->
       <div class="tool-header-block pdf2img-header-clean">
@@ -1944,7 +2075,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Main Tools Logic Script -->
   <script src="js/tool-lock.js?v=20261127_v3.0.0"></script>
   <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
-  <script src="js/tools.js?v=20261127_v3.0.0"></script>
+  <script src="js/tools.js?v=20261209_compress"></script>
   <script>
     function applyToolsPageSettings(settings) {
       if (!settings) return;
@@ -2033,7 +2164,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <script src="js/theme-manager.js?v=20261127_v3.0.0"></script>
   <script src="js/mobile-auth.js?v=20261208_loginback"></script>
-  <script src="js/site-header.js?v=20261127_v3.0.0"></script>
+  <script src="js/site-header.js?v=20261209_compress"></script>
   <script src="js/mobile-nav.js?v=20261127_v3.0.0"></script>
   <script src="js/support-chat.js?v=20261208_loginback"></script>
 </body>

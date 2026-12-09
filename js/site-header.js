@@ -96,6 +96,7 @@
       file === 'orderflow' ||
       file.includes('merge') ||
       file.includes('split') ||
+      file.includes('compress') ||
       file.includes('remove') ||
       file.includes('image-to-pdf') ||
       file.includes('pdf-to-image')
@@ -329,6 +330,7 @@
       let tool = null;
       if (href.includes('merge-pdf')) tool = 'merge';
       else if (href.includes('split-pdf')) tool = 'split';
+      else if (href.includes('compress-pdf')) tool = 'compress';
       else if (href.includes('crop-pdf')) tool = 'crop';
       else if (href.includes('pdf-to-image')) tool = 'pdf2img';
       else if (href.includes('image-to-pdf')) tool = 'img2pdf';

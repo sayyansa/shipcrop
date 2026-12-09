@@ -45,7 +45,7 @@
     "badge": "CR",
     "badgeBg": "#EFF6FF",
     "badgeColor": "#2563EB",
-    "description": "Standard thermal 4×6 and custom shipping label crop",
+    "description": "Standard thermal 4\u00d76 and custom shipping label crop",
     "route": "index.html",
     "status": "active"
   },
@@ -57,6 +57,16 @@
     "badgeColor": "#D97706",
     "description": "Separate PDF into individual pages or custom page ranges",
     "route": "tools.html?tool=split",
+    "status": "active"
+  },
+  {
+    "id": "compress",
+    "name": "Compress PDF",
+    "badge": "CP",
+    "badgeBg": "#ECFEFF",
+    "badgeColor": "#0E7490",
+    "description": "Reduce PDF file size for easy WhatsApp & email sharing",
+    "route": "tools.html?tool=compress",
     "status": "active"
   },
   {

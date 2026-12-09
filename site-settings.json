@@ -28,7 +28,8 @@
     "split": true,
     "crop": true,
     "pdf2img": true,
-    "img2pdf": true
+    "img2pdf": true,
+    "compress": true
   },
   "customerDashboard": {
     "mobileDashboard": true,
