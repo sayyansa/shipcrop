@@ -7721,6 +7721,20 @@
 .compress-file-name { font-weight: 700; color: #111827; word-break: break-all; }
 .compress-file-sub { color: #6B7280; font-size: 13px; }
 .compress-file-actions { display: flex; gap: 8px; }
+.compress-file-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.compress-file-row { display: flex; align-items: center; gap: 10px; border: 1px solid #E5E7EB; border-radius: 10px; padding: 10px 12px; background: #ffffff; }
+.compress-file-row-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.compress-file-row-name { font-weight: 600; color: #111827; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.compress-file-row-meta { color: #6B7280; font-size: 12px; }
+.compress-file-row-status { font-size: 12px; font-weight: 600; color: #6B7280; white-space: nowrap; }
+.compress-file-row-status.is-working { color: #2563EB; }
+.compress-file-row-status.is-done { color: #059669; }
+.compress-file-row-status.is-error { color: #DC2626; }
+.compress-row-btn { background: #2563EB; color: #ffffff; border: none; padding: 7px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.compress-row-btn:hover { background: #1D4ED8; }
+.compress-row-remove { background: none; border: none; color: #9CA3AF; font-size: 20px; line-height: 1; cursor: pointer; padding: 2px 6px; }
+.compress-row-remove:hover { color: #DC2626; }
+@media (max-width: 700px) { .compress-file-row { flex-wrap: wrap; } .compress-file-row-status { white-space: normal; } }
 .compress-secondary-btn { background: #ffffff; border: 1.5px solid #D1D5DB; color: #374151; padding: 9px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; }
 .compress-secondary-btn:hover { border-color: #2563EB; color: #2563EB; }
 .compress-quality-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }

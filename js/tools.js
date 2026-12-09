@@ -7056,6 +7056,8 @@
       this.resultBlob = null;
       this.resultName = '';
       this.isProcessing = false;
+      this.files = [];
+      this.fileSeq = 0;
 
       this.panel = document.getElementById('panelCompress');
       if (!this.panel) return;
@@ -7083,6 +7085,8 @@
       this.resultSavedPct = document.getElementById('compressResultSavedPct');
       this.downloadBtn = document.getElementById('compressDownloadBtn');
       this.downloadBtnText = document.getElementById('compressDownloadBtnText');
+      this.downloadAllBtn = document.getElementById('compressDownloadAllBtn');
+      this.fileList = document.getElementById('compressFileList');
       this.resetBtn = document.getElementById('compressResetBtn');
 
       this.bindEvents();
@@ -7108,14 +7112,15 @@
         this.dropzone.addEventListener('drop', (e) => {
           e.preventDefault();
           this.dropzone.classList.remove('drag-over');
-          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-          if (file) this.loadFile(file);
+          const files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files.length) this.loadFiles(files);
         });
       }
       if (this.fileInput) {
         this.fileInput.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (file) this.loadFile(file);
+          const files = e.target.files;
+          if (files && files.length) this.loadFiles(files);
+          e.target.value = '';
         });
       }
       if (this.changeFileBtn) {
@@ -7149,6 +7154,9 @@
           if (this.resultBlob) triggerDownload(this.resultBlob, this.resultName);
         });
       }
+      if (this.downloadAllBtn) {
+        this.downloadAllBtn.addEventListener('click', () => this.downloadAllZip());
+      }
       this.syncQualityCards();
     }
 
@@ -7177,31 +7185,184 @@
     }
 
     async loadFile(file) {
-      if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') {
+      return this.loadFiles([file]);
+    }
+
+    async loadFiles(fileList) {
+      const MAX_FILES = 20;
+      const picked = Array.from(fileList || []).filter(f => f && (f.name.toLowerCase().endsWith('.pdf') || f.type === 'application/pdf'));
+      if (picked.length === 0) {
         alert('Please upload a valid PDF document.');
         return;
       }
-      try {
-        this.currentFile = file;
-        this.currentBuffer = await file.arrayBuffer();
-        const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(this.currentBuffer.slice(0)) });
-        const pdfJsDoc = await loadingTask.promise;
-        this.totalPages = pdfJsDoc.numPages;
-        try { await pdfJsDoc.destroy(); } catch (e) {}
-
-        if (this.fileNameDisplay) this.fileNameDisplay.textContent = file.name;
-        if (this.docTotalPagesSpan) this.docTotalPagesSpan.textContent = this.totalPages;
-        if (this.fileSizeBadge) this.fileSizeBadge.textContent = this.formatFileSize(file.size);
-        if (this.dropzone) this.dropzone.style.display = 'none';
-        if (this.workspace) this.workspace.style.display = 'block';
-        if (this.resultSection) this.resultSection.style.display = 'none';
-        if (this.progressContainer) this.progressContainer.style.display = 'none';
-        this.resultBlob = null;
-        this.setStep(2);
-      } catch (err) {
-        console.error('CompressTool load error:', err);
-        alert('Could not open this PDF. It may be password-protected or corrupted.');
+      if (picked.length > MAX_FILES) {
+        alert('You can compress up to ' + MAX_FILES + ' PDFs at a time. Only the first ' + MAX_FILES + ' files were added.');
+      }
+      const entries = [];
+      for (const file of picked.slice(0, MAX_FILES)) {
+        try {
+          const buffer = await file.arrayBuffer();
+          const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(buffer.slice(0)) });
+          const pdfJsDoc = await loadingTask.promise;
+          const pages = pdfJsDoc.numPages;
+          try { await pdfJsDoc.destroy(); } catch (e) {}
+          entries.push({
+            id: ++this.fileSeq,
+            file: file,
+            buffer: buffer,
+            pages: pages,
+            status: 'ready',
+            resultBlob: null,
+            resultName: '',
+            newSize: 0,
+            savedPct: 0,
+            rowEl: null,
+            statusEl: null,
+            dlBtn: null
+          });
+        } catch (err) {
+          console.error('CompressTool load error:', err);
+          alert('Could not open "' + file.name + '". It may be password-protected or corrupted, so it was skipped.');
+        }
+      }
+      if (entries.length === 0) {
         this.reset();
+        return;
+      }
+
+      this.files = entries;
+      const first = entries[0];
+      this.currentFile = first.file;
+      this.currentBuffer = first.buffer;
+      this.totalPages = first.pages;
+      this.resultBlob = null;
+
+      this.renderFileList();
+      this.syncFileHeader();
+      if (this.dropzone) this.dropzone.style.display = 'none';
+      if (this.workspace) this.workspace.style.display = 'block';
+      if (this.resultSection) this.resultSection.style.display = 'none';
+      if (this.progressContainer) this.progressContainer.style.display = 'none';
+      this.setStep(2);
+    }
+
+    syncFileHeader() {
+      const n = this.files.length;
+      const totalPages = this.files.reduce((s, e) => s + e.pages, 0);
+      const totalSize = this.files.reduce((s, e) => s + e.file.size, 0);
+      if (n === 1) {
+        if (this.fileNameDisplay) this.fileNameDisplay.textContent = this.files[0].file.name;
+        if (this.docTotalPagesSpan) this.docTotalPagesSpan.textContent = this.files[0].pages;
+        if (this.fileSizeBadge) this.fileSizeBadge.textContent = this.formatFileSize(this.files[0].file.size);
+      } else {
+        if (this.fileNameDisplay) this.fileNameDisplay.textContent = n + ' PDF files selected';
+        if (this.docTotalPagesSpan) this.docTotalPagesSpan.textContent = totalPages;
+        if (this.fileSizeBadge) this.fileSizeBadge.textContent = this.formatFileSize(totalSize) + ' total';
+      }
+      if (this.btnMainText) {
+        this.btnMainText.textContent = n > 1 ? ('Compress ' + n + ' PDFs') : 'Compress PDF';
+      }
+    }
+
+    renderFileList() {
+      if (!this.fileList) return;
+      this.fileList.innerHTML = '';
+      if (this.files.length <= 1) {
+        this.fileList.style.display = 'none';
+        return;
+      }
+      this.fileList.style.display = 'block';
+      this.files.forEach((entry) => {
+        const row = document.createElement('div');
+        row.className = 'compress-file-row';
+
+        const main = document.createElement('div');
+        main.className = 'compress-file-row-main';
+        const name = document.createElement('span');
+        name.className = 'compress-file-row-name';
+        name.textContent = entry.file.name;
+        const meta = document.createElement('span');
+        meta.className = 'compress-file-row-meta';
+        meta.textContent = entry.pages + ' pages • ' + this.formatFileSize(entry.file.size);
+        main.appendChild(name);
+        main.appendChild(meta);
+
+        const status = document.createElement('span');
+        status.className = 'compress-file-row-status';
+        status.textContent = 'Ready';
+
+        const dl = document.createElement('button');
+        dl.type = 'button';
+        dl.className = 'compress-row-btn';
+        dl.textContent = 'Download';
+        dl.style.display = 'none';
+        dl.addEventListener('click', () => {
+          if (entry.resultBlob) triggerDownload(entry.resultBlob, entry.resultName);
+        });
+
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'compress-row-remove';
+        rm.setAttribute('aria-label', 'Remove file');
+        rm.textContent = '×';
+        rm.addEventListener('click', () => this.removeFile(entry.id));
+
+        row.appendChild(main);
+        row.appendChild(status);
+        row.appendChild(dl);
+        row.appendChild(rm);
+        this.fileList.appendChild(row);
+        entry.rowEl = row;
+        entry.statusEl = status;
+        entry.dlBtn = dl;
+        entry.rmBtn = rm;
+      });
+    }
+
+    setRowStatus(entry, text, kind) {
+      if (!entry.statusEl) return;
+      entry.statusEl.textContent = text;
+      entry.statusEl.className = 'compress-file-row-status' + (kind ? (' is-' + kind) : '');
+    }
+
+    removeFile(id) {
+      if (this.isProcessing) return;
+      this.files = this.files.filter(e => e.id !== id);
+      if (this.files.length === 0) {
+        this.reset();
+        return;
+      }
+      const first = this.files[0];
+      this.currentFile = first.file;
+      this.currentBuffer = first.buffer;
+      this.totalPages = first.pages;
+      this.renderFileList();
+      this.syncFileHeader();
+    }
+
+    async downloadAllZip() {
+      const done = this.files.filter(e => e.status === 'done' && e.resultBlob);
+      if (done.length === 0) return;
+      if (typeof JSZip === 'undefined') {
+        done.forEach(e => triggerDownload(e.resultBlob, e.resultName));
+        return;
+      }
+      try {
+        const zip = new JSZip();
+        const usedNames = {};
+        done.forEach(e => {
+          let name = e.resultName;
+          if (usedNames[name]) {
+            name = name.replace(/\.pdf$/i, '') + '-' + usedNames[name] + '.pdf';
+          }
+          usedNames[e.resultName] = (usedNames[e.resultName] || 0) + 1;
+          zip.file(name, e.resultBlob);
+        });
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        triggerDownload(zipBlob, 'shipcrop-compressed-pdfs.zip');
+      } catch (err) {
+        console.error('CompressTool zip error:', err);
+        done.forEach(e => triggerDownload(e.resultBlob, e.resultName));
       }
     }
 
@@ -7212,8 +7373,62 @@
       if (this.progressLabel && label) this.progressLabel.textContent = label;
     }
 
+    async compressBuffer(buffer, originalSize, preset, onPage) {
+      const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(buffer.slice(0)) });
+      const pdfJsDoc = await loadingTask.promise;
+      const numPages = pdfJsDoc.numPages;
+      const outDoc = await PDFLib.PDFDocument.create();
+      const MAX_PIXELS = 16000000;
+
+      for (let i = 1; i <= numPages; i++) {
+        const page = await pdfJsDoc.getPage(i);
+        const baseViewport = page.getViewport({ scale: 1 });
+        let scale = preset.dpi / 72;
+        const rawPixels = baseViewport.width * scale * (baseViewport.height * scale);
+        if (rawPixels > MAX_PIXELS) {
+          scale = scale * Math.sqrt(MAX_PIXELS / rawPixels);
+        }
+        const viewport = page.getViewport({ scale: scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.floor(viewport.width));
+        canvas.height = Math.max(1, Math.floor(viewport.height));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', preset.quality));
+        if (!blob) throw new Error('Could not render page ' + i);
+        const imgBytes = new Uint8Array(await blob.arrayBuffer());
+        const img = await outDoc.embedJpg(imgBytes);
+        const newPage = outDoc.addPage([baseViewport.width, baseViewport.height]);
+        newPage.drawImage(img, { x: 0, y: 0, width: baseViewport.width, height: baseViewport.height });
+
+        canvas.width = 0;
+        canvas.height = 0;
+        if (onPage) onPage(i, numPages);
+      }
+      try { await pdfJsDoc.destroy(); } catch (e) {}
+
+      let bestBytes = await outDoc.save();
+      let note = '';
+
+      if (bestBytes.length >= originalSize) {
+        // Raster output was not smaller: try a structural re-save of the original.
+        try {
+          const srcDoc = await PDFLib.PDFDocument.load(buffer.slice(0), { ignoreEncryption: true });
+          const resaved = await srcDoc.save();
+          if (resaved.length < bestBytes.length) {
+            bestBytes = resaved;
+            note = 'structural';
+          }
+        } catch (e) {}
+      }
+      return { bytes: bestBytes, note: note };
+    }
+
     async compress() {
-      if (this.isProcessing || !this.currentBuffer) return;
+      if (this.isProcessing || this.files.length === 0) return;
       this.isProcessing = true;
       if (this.startBtn) this.startBtn.disabled = true;
       if (this.btnMainText) this.btnMainText.textContent = 'Compressing...';
@@ -7222,83 +7437,83 @@
       this.setStep(3);
 
       const preset = this.getPreset();
-      const originalSize = this.currentFile ? this.currentFile.size : this.currentBuffer.byteLength;
+      const multi = this.files.length > 1;
+      const totalFiles = this.files.length;
 
       try {
-        const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(this.currentBuffer.slice(0)) });
-        const pdfJsDoc = await loadingTask.promise;
-        const numPages = pdfJsDoc.numPages;
-        const outDoc = await PDFLib.PDFDocument.create();
-        const MAX_PIXELS = 16000000;
+        let totalOld = 0;
+        let totalNew = 0;
+        let doneCount = 0;
+        let failCount = 0;
+        let lastNote = '';
 
-        for (let i = 1; i <= numPages; i++) {
-          const page = await pdfJsDoc.getPage(i);
-          const baseViewport = page.getViewport({ scale: 1 });
-          let scale = preset.dpi / 72;
-          const rawPixels = baseViewport.width * scale * (baseViewport.height * scale);
-          if (rawPixels > MAX_PIXELS) {
-            scale = scale * Math.sqrt(MAX_PIXELS / rawPixels);
+        for (let f = 0; f < totalFiles; f++) {
+          const entry = this.files[f];
+          const originalSize = entry.file.size;
+          totalOld += originalSize;
+          this.setRowStatus(entry, 'Compressing...', 'working');
+          if (entry.dlBtn) entry.dlBtn.style.display = 'none';
+          if (entry.rmBtn) entry.rmBtn.style.display = 'none';
+
+          try {
+            const result = await this.compressBuffer(entry.buffer, originalSize, preset, (pageIdx, numPages) => {
+              const frac = (f + pageIdx / numPages) / totalFiles;
+              const label = multi
+                ? ('File ' + (f + 1) + ' of ' + totalFiles + ' — ' + entry.file.name + ' (page ' + pageIdx + ' of ' + numPages + ')')
+                : ('Compressing page ' + pageIdx + ' of ' + numPages + '...');
+              this.setProgress(Math.round(frac * 92) + 2, label);
+            });
+            const newSize = result.bytes.length;
+            entry.newSize = newSize;
+            entry.savedPct = originalSize > 0 ? Math.round((1 - newSize / originalSize) * 100) : 0;
+            entry.resultName = entry.file.name.replace(/\.pdf$/i, '') + '-compressed.pdf';
+            entry.resultBlob = new Blob([result.bytes], { type: 'application/pdf' });
+            entry.status = 'done';
+            lastNote = result.note;
+            totalNew += newSize;
+            doneCount++;
+            this.setRowStatus(entry, this.formatFileSize(originalSize) + ' → ' + this.formatFileSize(newSize) + ' (' + (entry.savedPct > 0 ? entry.savedPct : 0) + '% saved)', 'done');
+            if (entry.dlBtn) entry.dlBtn.style.display = 'inline-block';
+          } catch (err) {
+            console.error('CompressTool file error:', err);
+            entry.status = 'error';
+            failCount++;
+            totalNew += originalSize;
+            this.setRowStatus(entry, 'Failed — file skipped', 'error');
           }
-          const viewport = page.getViewport({ scale: scale });
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.max(1, Math.floor(viewport.width));
-          canvas.height = Math.max(1, Math.floor(viewport.height));
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-
-          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', preset.quality));
-          if (!blob) throw new Error('Could not render page ' + i);
-          const imgBytes = new Uint8Array(await blob.arrayBuffer());
-          const img = await outDoc.embedJpg(imgBytes);
-          const newPage = outDoc.addPage([baseViewport.width, baseViewport.height]);
-          newPage.drawImage(img, { x: 0, y: 0, width: baseViewport.width, height: baseViewport.height });
-
-          canvas.width = 0;
-          canvas.height = 0;
-          this.setProgress(Math.round((i / numPages) * 92) + 2, 'Compressing page ' + i + ' of ' + numPages + '...');
         }
-        try { await pdfJsDoc.destroy(); } catch (e) {}
+
+        if (doneCount === 0) throw new Error('Compression failed for all files.');
 
         this.setProgress(97, 'Building your compressed PDF...');
-        let bestBytes = await outDoc.save();
-        let note = '';
+        const savedPct = totalOld > 0 ? Math.round((1 - totalNew / totalOld) * 100) : 0;
 
-        if (bestBytes.length >= originalSize) {
-          // Raster output was not smaller: try a structural re-save of the original.
-          try {
-            const srcDoc = await PDFLib.PDFDocument.load(this.currentBuffer.slice(0), { ignoreEncryption: true });
-            const resaved = await srcDoc.save();
-            if (resaved.length < bestBytes.length) {
-              bestBytes = resaved;
-              note = 'structural';
-            }
-          } catch (e) {}
+        if (!multi) {
+          const entry = this.files[0];
+          this.resultBlob = entry.resultBlob;
+          this.resultName = entry.resultName;
+          if (this.downloadBtnText) {
+            this.downloadBtnText.textContent = 'Download Compressed PDF (' + this.formatFileSize(entry.newSize) + ')';
+          }
         }
+        if (this.downloadBtn) this.downloadBtn.style.display = multi ? 'none' : '';
+        if (this.downloadAllBtn) this.downloadAllBtn.style.display = multi ? '' : 'none';
 
-        const newSize = bestBytes.length;
-        const savedPct = originalSize > 0 ? Math.round((1 - newSize / originalSize) * 100) : 0;
-        const baseName = (this.currentFile ? this.currentFile.name : 'document.pdf').replace(/\.pdf$/i, '');
-        this.resultName = baseName + '-compressed.pdf';
-        this.resultBlob = new Blob([bestBytes], { type: 'application/pdf' });
-
-        if (this.resultOldSize) this.resultOldSize.textContent = this.formatFileSize(originalSize);
-        if (this.resultNewSize) this.resultNewSize.textContent = this.formatFileSize(newSize);
+        if (this.resultOldSize) this.resultOldSize.textContent = this.formatFileSize(totalOld);
+        if (this.resultNewSize) this.resultNewSize.textContent = this.formatFileSize(totalNew);
         if (this.resultSavedPct) {
           this.resultSavedPct.textContent = savedPct > 0 ? (savedPct + '%') : '0%';
         }
         if (this.resultText) {
-          if (savedPct > 0) {
-            this.resultText.innerHTML = 'Your PDF was compressed from <strong>' + this.formatFileSize(originalSize) + '</strong> to <strong>' + this.formatFileSize(newSize) + '</strong> (' + savedPct + '% smaller) using the <strong>' + preset.label + '</strong> setting. It is ready to download and share.';
-          } else if (note === 'structural') {
-            this.resultText.innerHTML = 'This PDF was already tightly optimized, so only a small structural saving was possible. The re-saved file (<strong>' + this.formatFileSize(newSize) + '</strong>) is ready to download.';
+          if (multi) {
+            this.resultText.innerHTML = '<strong>' + doneCount + ' PDF' + (doneCount > 1 ? 's' : '') + '</strong> compressed from <strong>' + this.formatFileSize(totalOld) + '</strong> to <strong>' + this.formatFileSize(totalNew) + '</strong> (' + (savedPct > 0 ? savedPct : 0) + '% smaller) using the <strong>' + preset.label + '</strong> setting.' + (failCount > 0 ? ' ' + failCount + ' file(s) could not be compressed and were skipped.' : '') + ' Download each file from its row, or get them all together as one ZIP.';
+          } else if (savedPct > 0) {
+            this.resultText.innerHTML = 'Your PDF was compressed from <strong>' + this.formatFileSize(totalOld) + '</strong> to <strong>' + this.formatFileSize(totalNew) + '</strong> (' + savedPct + '% smaller) using the <strong>' + preset.label + '</strong> setting. It is ready to download and share.';
+          } else if (lastNote === 'structural') {
+            this.resultText.innerHTML = 'This PDF was already tightly optimized, so only a small structural saving was possible. The re-saved file (<strong>' + this.formatFileSize(totalNew) + '</strong>) is ready to download.';
           } else {
-            this.resultText.innerHTML = 'This PDF is already well optimized — no further size reduction was possible at this setting. Try the <strong>Smallest Size</strong> setting, or download the re-processed file (<strong>' + this.formatFileSize(newSize) + '</strong>) as is.';
+            this.resultText.innerHTML = 'This PDF is already well optimized — no further size reduction was possible at this setting. Try the <strong>Smallest Size</strong> setting, or download the re-processed file (<strong>' + this.formatFileSize(totalNew) + '</strong>) as is.';
           }
-        }
-        if (this.downloadBtnText) {
-          this.downloadBtnText.textContent = 'Download Compressed PDF (' + this.formatFileSize(newSize) + ')';
         }
         if (this.resultSection) this.resultSection.style.display = 'block';
         this.setProgress(100, 'Done');
@@ -7315,16 +7530,23 @@
       } finally {
         this.isProcessing = false;
         if (this.startBtn) this.startBtn.disabled = false;
-        if (this.btnMainText) this.btnMainText.textContent = 'Compress PDF';
+        if (this.btnMainText) this.btnMainText.textContent = this.files.length > 1 ? ('Compress ' + this.files.length + ' PDFs') : 'Compress PDF';
       }
     }
-
     reset() {
       this.currentFile = null;
       this.currentBuffer = null;
       this.totalPages = 0;
       this.resultBlob = null;
       this.resultName = '';
+      this.files = [];
+      if (this.fileList) {
+        this.fileList.innerHTML = '';
+        this.fileList.style.display = 'none';
+      }
+      if (this.downloadBtn) this.downloadBtn.style.display = '';
+      if (this.downloadAllBtn) this.downloadAllBtn.style.display = 'none';
+      if (this.btnMainText) this.btnMainText.textContent = 'Compress PDF';
       if (this.fileInput) this.fileInput.value = '';
       if (this.dropzone) this.dropzone.style.display = 'block';
       if (this.workspace) this.workspace.style.display = 'none';

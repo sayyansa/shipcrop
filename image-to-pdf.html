@@ -87,7 +87,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="css/style.css?v=20261209_thumbs2.0.0">
-  <link rel="stylesheet" href="css/tools.css?v=20261209_compress">
+  <link rel="stylesheet" href="css/tools.css?v=20261209_multi1">
   
   <!-- Vendor Libraries -->
   <script src="vendor/pdf-lib.min.js?v=20261127_v3.0.0"></script>
@@ -1455,13 +1455,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <line x1="9" y1="15" x2="15" y2="15"></line>
           </svg>
         </div>
-        <div class="dropzone-title">Drop your PDF file here</div>
-        <div class="dropzone-subtitle">or select a file from your device to make it smaller</div>
+        <div class="dropzone-title">Drop your PDF files here</div>
+        <div class="dropzone-subtitle">or select one or more files from your device to make them smaller</div>
         <button type="button" class="btn-select-file" onclick="document.getElementById('compressFileInput').click()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-          Select PDF File
+          Select PDF Files
         </button>
-        <input type="file" id="compressFileInput" accept="application/pdf,.pdf" style="display: none;">
+        <input type="file" id="compressFileInput" accept="application/pdf,.pdf" multiple style="display: none;">
         <div class="split-badges-row">
           <span class="split-safe-badge">100% Private — file never leaves your device</span>
           <span class="split-safe-badge">No sign-up needed</span>
@@ -1480,6 +1480,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <button type="button" class="compress-secondary-btn" id="compressClearSectionBtn">Clear</button>
           </div>
         </div>
+
+        <div class="compress-file-list" id="compressFileList" style="display: none;"></div>
 
         <div class="compress-quality-grid" role="radiogroup" aria-label="Compression quality">
           <label class="compress-quality-card">
@@ -1509,7 +1511,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span id="compressBtnMainText">Compress PDF</span>
           </button>
         </div>
-        <p class="compress-note">Compression rebuilds each page as an optimized image — ideal for shipping labels, invoices and scanned PDFs. Everything runs in your browser; your file is never uploaded.</p>
+        <p class="compress-note">Compression rebuilds each page as an optimized image — ideal for shipping labels, invoices and scanned PDFs. Everything runs in your browser; your files are never uploaded. You can add multiple PDFs at once and download them all together as one ZIP.</p>
 
         <!-- Result -->
         <div class="compress-result" id="compressResultSection" style="display: none;">
@@ -1532,6 +1534,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="compress-action-row">
             <button type="button" class="compress-primary-btn" id="compressDownloadBtn">
               <span id="compressDownloadBtnText">Download Compressed PDF</span>
+            </button>
+            <button type="button" class="compress-primary-btn" id="compressDownloadAllBtn" style="display: none;">
+              <span>Download All as ZIP</span>
             </button>
             <button type="button" class="compress-secondary-btn" id="compressResetBtn">Compress Another File</button>
           </div>
@@ -1923,7 +1928,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Main Tools Logic Script -->
   <script src="js/tool-lock.js?v=20261127_v3.0.0"></script>
   <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
-  <script src="js/tools.js?v=20261209_compact2"></script>
+  <script src="js/tools.js?v=20261209_multi1"></script>
   <script>
     function applyToolsPageSettings(settings) {
       if (!settings) return;
