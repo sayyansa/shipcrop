@@ -7637,6 +7637,10 @@ class ShipCropApp {
       // Merge ON/OFF ka asal asar yahin padta hai.
       const mergeOn = this.optMergeFiles ? this.optMergeFiles.checked : (localStorage.getItem("shipcrop_opt_merge_files") !== "false");
       const distinctBuffers = [...new Set(this.pagesData.map(p => p.rawBuffer).filter(Boolean))];
+      // TEMP DEBUG (2026-12-09): Merge OFF par ZIP kyun nahi banta — asal wajah
+      try {
+        alert(`MERGE-DEBUG | mergeOn=${mergeOn} | optEl=${this.optMergeFiles ? ('checked=' + this.optMergeFiles.checked + ', connected=' + this.optMergeFiles.isConnected) : 'null'} | saved=${localStorage.getItem('shipcrop_opt_merge_files')} | distinctBuffers=${distinctBuffers.length} | pages=${this.pagesData.length} | JSZip=${typeof JSZip}`);
+      } catch (dbgErr) {}
 
       // Determine proper filename
       const curPlat = this.pagesData[0]?.platform?.name || 'Cropped';
