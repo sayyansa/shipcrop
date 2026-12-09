@@ -946,39 +946,7 @@ h2 {
     display: none !important;
   }
 
-  /* Quick tiles — square 4-section (Ship ka final design) */
-  .app-quick-tiles {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 9px;
-    padding: 14px 12px 2px;
-  }
-  .app-tile {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
-    background: #ffffff;
-    border: 1px solid var(--sc-border);
-    border-radius: 14px;
-    padding: 12px 2px 10px;
-    box-shadow: var(--sc-shadow);
-    color: var(--sc-text);
-    text-decoration: none;
-  }
-  .app-tile svg {
-    width: 25px;
-    height: 25px;
-    color: var(--sc-blue);
-  }
-  .app-tile span {
-    font-size: 11px;
-    font-weight: 600;
-    text-align: center;
-    line-height: 1.25;
-  }
-
-  /* Select Platform — 4 chhote cards ek line mein */
+  /* Select Platform — bade square cards, ek line mein 2 (one-two, one-two) */
   .ecommerce-hub-section {
     padding: 18px 0 6px !important;
   }
@@ -996,11 +964,11 @@ h2 {
   }
   /* ID selector — style.css ki zyada-specific !important grid rule ko haraane ke liye */
   #platformCardsGroup {
-    grid-template-columns: repeat(4, 1fr) !important;
-    gap: 8px !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
   }
   #platformCardsGroup .ecommerce-card {
-    align-items: center !important;
+    align-items: stretch !important;
     justify-content: flex-start !important;
     min-height: 0 !important;
     height: auto !important;
@@ -1009,31 +977,37 @@ h2 {
     grid-column: 1 / -1 !important;
   }
   .ecommerce-card {
-    padding: 10px 3px 9px !important;
-    border-radius: 13px !important;
-    align-items: center !important;
-    text-align: center !important;
+    padding: 12px !important;
+    border-radius: 14px !important;
+    text-align: left !important;
   }
   .ecom-card-top {
-    justify-content: center !important;
-    margin-bottom: 5px !important;
-  }
-  .ecom-top-badge-wrap {
-    display: none !important;
+    justify-content: space-between !important;
+    margin-bottom: 8px !important;
   }
   .ecom-logo-badge {
-    width: 34px !important;
-    height: 34px !important;
-    border-radius: 9px !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 10px !important;
+  }
+  .ecom-status-tag {
+    font-size: 10px !important;
+    padding: 2px 6px !important;
   }
   .ecom-name {
-    font-size: 11px !important;
-    margin: 0 !important;
-    line-height: 1.2 !important;
+    font-size: 13.5px !important;
+    margin: 0 0 3px !important;
+    line-height: 1.25 !important;
   }
-  .ecom-rule-wrap,
+  .ecom-rule-tag {
+    font-size: 10.5px !important;
+  }
   .ecom-desc,
   .ecom-card-footer {
+    display: none !important;
+  }
+  #platformCardsGroup .ecom-card-multiplatform .ecom-top-badge-wrap,
+  #platformCardsGroup .ecom-card-multiplatform .ecom-rule-wrap {
     display: none !important;
   }
   .ecommerce-card.ecom-card-multiplatform {
