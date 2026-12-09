@@ -7093,7 +7093,7 @@ class ShipCropApp {
         '.stage-arrow-next{right:10px;}',
         '.stage-arrow.disabled{opacity:.32;pointer-events:none;}',
         '@media (max-width:1024px){#workspaceMainRow{flex-direction:column;}#workspaceRail{flex:1 1 auto;width:100%;}#workspaceMainRow .preview-stage-area{width:100%;}}',
-        '@media (max-width:768px){#workspaceMainRow .preview-stage-area{max-height:68vh !important;}#workspaceMainRow .cropped-preview-img{max-height:64vh !important;}.stage-arrow{width:38px;height:38px;font-size:21px;}.stage-arrow-prev{left:6px;}.stage-arrow-next{right:6px;}}'
+        '@media (max-width:768px){#workspaceMainRow .preview-stage-area{max-height:none !important;height:auto !important;min-height:0 !important;overflow:visible !important;}#workspaceMainRow .cropped-preview-box{height:auto !important;max-height:none !important;}#workspaceMainRow .cropped-preview-img{width:100% !important;height:auto !important;max-width:100% !important;max-height:none !important;}.stage-arrow{width:38px;height:38px;font-size:21px;}.stage-arrow-prev{left:6px;}.stage-arrow-next{right:6px;}}'
       ].join('\n');
       document.head.appendChild(st);
     }
