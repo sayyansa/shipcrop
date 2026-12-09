@@ -79,6 +79,7 @@
         unidentified: []
       };
       this.generatedPdfs = {};
+      this.invoicePages = [];
       this.courierBatches = {};
       this.generatedCourierPdfs = {};
       this.isSortCourier = true;
@@ -825,6 +826,14 @@
               detectionReason = 'Amazon shipping label (vector / image layout paired with Amazon invoice)';
             } else {
               // Pure Tax Invoices are cleanly excluded from shipping labels (no unnecessary warning needed)
+              // Invoice ON/OFF feature (Ship, 2026-12-09): invoice page record kar lo —
+              // Multi invoice ON ho to generation ke time original page output mein judega
+              if (invoiceCheck.isInvoice) {
+                this.invoicePages.push({
+                  fileIndex: fIdx, fileName, pageNumber: pNum, buffer,
+                  docPlatform: isDocAmazon ? 'amazon' : (isDocHealthmug ? 'healthmug' : (isDocFlipkart ? 'flipkart' : (isDocMeesho ? 'meesho' : null)))
+                });
+              }
               continue;
             }
           }
@@ -843,6 +852,11 @@
               detectionReason = staticDet.reason;
             } else if (staticDet.isInvoice) {
               // Pure Tax Invoices are cleanly excluded from shipping labels
+              // Invoice ON/OFF feature (Ship, 2026-12-09): record for optional inclusion
+              this.invoicePages.push({
+                fileIndex: fIdx, fileName, pageNumber: pNum, buffer,
+                docPlatform: isDocAmazon ? 'amazon' : (isDocHealthmug ? 'healthmug' : (isDocFlipkart ? 'flipkart' : (isDocMeesho ? 'meesho' : null)))
+              });
               continue;
             }
           }
@@ -1044,13 +1058,29 @@
         id => this.batches[id] && this.batches[id].length > 0
       );
 
+      // Invoice ON/OFF — Multi-Platform (Ship, 2026-12-09): shipcrop_invoice_multi
+      // ON ho to record hue invoice pages un files ke platform/master PDF mein
+      // original roop mein (bina crop) end mein judte hain.
+      const multiInvoiceOn = (typeof localStorage !== 'undefined' && localStorage.getItem('shipcrop_invoice_multi') === 'true');
+      const planForPages = (pages) => {
+        if (!multiInvoiceOn || !this.invoicePages || this.invoicePages.length === 0) return null;
+        const fileIdxSet = new Set((pages || []).map(p => p.fileIndex));
+        const m = new Map();
+        this.invoicePages.forEach(inv => {
+          if (!fileIdxSet.has(inv.fileIndex)) return;
+          if (!m.has(inv.buffer)) m.set(inv.buffer, []);
+          m.get(inv.buffer).push(inv.pageNumber - 1);
+        });
+        return m.size > 0 ? m : null;
+      };
+
       for (const platId of detectedPlatformIds) {
         const pages = this.batches[platId];
         onProgress(80, `Generating ${this.platforms[platId].name} labels PDF (${pages.length} labels)...`);
         
         let pdfBytes = null;
         if (pdfEngine && typeof pdfEngine.cropAndMergeLossless === 'function') {
-          pdfBytes = await pdfEngine.cropAndMergeLossless(pages);
+          pdfBytes = await pdfEngine.cropAndMergeLossless(pages, null, planForPages(pages));
         } else {
           pdfBytes = await this._buildPlatformPdf(pages, PDFLib);
         }
@@ -1105,7 +1135,7 @@
         onProgress(90, 'Generating combined Master PDF...', 'Merging all platform labels');
 
         if (pdfEngine && typeof pdfEngine.cropAndMergeLossless === 'function') {
-          this.masterPdfBytes = await pdfEngine.cropAndMergeLossless(allOrganizedPages);
+          this.masterPdfBytes = await pdfEngine.cropAndMergeLossless(allOrganizedPages, null, planForPages(allOrganizedPages));
         } else {
           this.masterPdfBytes = await this._buildPlatformPdf(allOrganizedPages, PDFLib);
         }

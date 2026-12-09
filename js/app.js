@@ -3336,7 +3336,7 @@ class PDFEngine {
    * @param {Function|null} onProgress - optional progress callback (current, total, message)
    * @returns {Promise<Uint8Array>} merged and cropped PDF bytes
    */
-  async cropAndMergeLossless(pagesList, onProgress = null) {
+  async cropAndMergeLossless(pagesList, onProgress = null, invoicePlan = null) {
     const { PDFDocument, degrees } = this.getPDFLib();
     const finalDoc = await PDFDocument.create();
 
@@ -3999,6 +3999,22 @@ class PDFEngine {
       }
     }
 
+    // Optional invoice pages (Ship, 2026-12-09): caller invoicePlan deta hai —
+    // Map<rawBuffer, number[]> (0-based source page indices). Ye pages BINA kisi
+    // crop/mask/overlay ke, original haal mein label pages ke BAAD judte hain.
+    let appendedInvoiceCount = 0;
+    if (invoicePlan && invoicePlan.size > 0) {
+      for (const [invBuf, invIndices] of invoicePlan.entries()) {
+        const invSrcDoc = docCache.get(invBuf);
+        if (!invSrcDoc || !invIndices || invIndices.length === 0) continue;
+        const validIdx = invIndices.filter(i => Number.isInteger(i) && i >= 0 && i < invSrcDoc.getPageCount());
+        if (validIdx.length === 0) continue;
+        const invCopies = await finalDoc.copyPages(invSrcDoc, validIdx);
+        invCopies.forEach(p => finalDoc.addPage(p));
+        appendedInvoiceCount += invCopies.length;
+      }
+    }
+
     const outBytes = await finalDoc.save();
 
     // Strict Programmatic Output Verification
@@ -4010,8 +4026,8 @@ class PDFEngine {
       throw new Error("Output verification failed: Generated file does not contain a valid PDF header.");
     }
     const verifyDoc = await PDFDocument.load(outBytes, { ignoreEncryption: true });
-    if (verifyDoc.getPageCount() !== pagesList.length) {
-      throw new Error(`Output verification failed: Expected ${pagesList.length} pages, but generated ${verifyDoc.getPageCount()} pages.`);
+    if (verifyDoc.getPageCount() !== pagesList.length + appendedInvoiceCount) {
+      throw new Error(`Output verification failed: Expected ${pagesList.length + appendedInvoiceCount} pages, but generated ${verifyDoc.getPageCount()} pages.`);
     }
 
     return outBytes;
@@ -5933,6 +5949,11 @@ class ShipCropApp {
 
       let processedPageCount = 0;
 
+      // Invoice bookkeeping (Ship, 2026-12-09): is session ke pure invoice
+      // pages yahan record honge — download ke time Invoice ON ho to
+      // buildInvoicePlan inhe original pages ke roop mein output mein jodta hai.
+      this.sessionInvoicePages = [];
+
       for (let dIdx = 0; dIdx < validDocs.length; dIdx++) {
         if (this.processingAborted) { this.cleanupProcessingState(); return; }
         const { file, fIdx, rawBuffer, docResult } = validDocs[dIdx];
@@ -5988,6 +6009,18 @@ class ShipCropApp {
               healthmugOrderIndex.byFilePage.set(prevKey, hmItems);
             }
           }
+
+          // Pure invoice page hai to record kar lo (label page nahi banta ye)
+          try {
+            let isPureInvPage = Boolean(details && details.isPureInvoicePage) || isPureHealthmugInvoice;
+            if (!isPureInvPage && typeof ShipCropPlatformOrganizer !== 'undefined' && typeof ShipCropPlatformOrganizer.isPureInvoiceOrNonLabel === 'function') {
+              const cls = ShipCropPlatformOrganizer.isPureInvoiceOrNonLabel(fullText, items);
+              if (cls && cls.isInvoice) isPureInvPage = true;
+            }
+            if (isPureInvPage) {
+              this.sessionInvoicePages.push({ rawBuffer, filePageNum: p, fileIndex: fIdx, fileName: file.name });
+            }
+          } catch (invRecErr) {}
 
           pageMetas.push({ pMeta, items, fullText, details });
 
@@ -7413,6 +7446,44 @@ class ShipCropApp {
     this.renderSkuEditor(newEntries.length === 0 ? 'removed' : 'applied');
   }
 
+  // Invoice plan (Ship, 2026-12-09): jin platforms ka Invoice toggle ON hai,
+  // unke liye Map<rawBuffer, number[]> (0-based source pages) banao —
+  // (a) processing ke time record hue pure invoice pages, aur
+  // (b) wo label pages jinke saath invoice ek hi page par tha (mask/overlay
+  //     wale pages — unka FULL original page invoice ke roop mein judega).
+  buildInvoicePlan(pagesList) {
+    try {
+      const plan = new Map();
+      const groups = new Map();
+      (pagesList || []).forEach(p => {
+        if (!p || !p.rawBuffer) return;
+        if (!groups.has(p.rawBuffer)) groups.set(p.rawBuffer, []);
+        groups.get(p.rawBuffer).push(p);
+      });
+      const recorded = this.sessionInvoicePages || [];
+      groups.forEach((pages, buf) => {
+        const platId = (pages[0].platform && pages[0].platform.id) || '';
+        if (!platId) return;
+        let invOn = false;
+        try { invOn = localStorage.getItem('shipcrop_invoice_' + platId) === 'true'; } catch (e) {}
+        if (!invOn) return;
+        const idxSet = new Set();
+        recorded.forEach(r => { if (r.rawBuffer === buf) idxSet.add(r.filePageNum - 1); });
+        pages.forEach(pg => {
+          const bx = pg.box || {};
+          if (bx.mask || bx.overlayText || pg.mask || pg.overlayText) {
+            idxSet.add(((pg.filePageNum || pg.pageNum) || 1) - 1);
+          }
+        });
+        if (idxSet.size > 0) plan.set(buf, [...idxSet].sort((a, b) => a - b));
+      });
+      return plan.size > 0 ? plan : null;
+    } catch (e) {
+      console.warn('buildInvoicePlan failed:', e);
+      return null;
+    }
+  }
+
   async downloadCroppedPDF() {
     try {
       this.btnDownload.disabled = true;
@@ -7422,11 +7493,15 @@ class ShipCropApp {
         throw new Error('No cropped pages available. Please upload your shipping label again.');
       }
 
-      // Lossless vector crop and merge with live progress callback
-      const croppedBytes = await pdfEngine.cropAndMergeLossless(this.pagesData, (cur, total) => {
+      const progressCb = (cur, total) => {
         const pct = Math.round((cur / total) * 100);
         this.btnDownload.innerHTML = `<span class="spinner-small"></span> Cropping ${cur}/${total} (${pct}%)...`;
-      });
+      };
+
+      // Invoice ON/OFF (per platform) + Merge ON/OFF ka asal asar yahin padta hai
+      const invoicePlan = this.buildInvoicePlan(this.pagesData);
+      const mergeOn = this.optMergeFiles ? this.optMergeFiles.checked : (localStorage.getItem("shipcrop_opt_merge_files") !== "false");
+      const distinctBuffers = [...new Set(this.pagesData.map(p => p.rawBuffer).filter(Boolean))];
 
       // Determine proper filename
       const curPlat = this.pagesData[0]?.platform?.name || 'Cropped';
@@ -7437,10 +7512,35 @@ class ShipCropApp {
         const cClean = this.selectedCourier.charAt(0).toUpperCase() + this.selectedCourier.slice(1);
         courierPart = `_${cClean}`;
       }
-      const outFilename = isMerged ? `ShipCrop_${cleanPlat}${courierPart}_Merged_Labels.pdf` : `ShipCrop_${cleanPlat}${courierPart}_Labels.pdf`;
+
+      let croppedBytes = null;
+      let outFilename = '';
+      let isZipOutput = false;
+
+      if (!mergeOn && distinctBuffers.length > 1 && typeof JSZip !== 'undefined') {
+        // Merge OFF: har source file ki ALAG cropped PDF — sab ek ZIP mein
+        const zip = new JSZip();
+        const usedNames = {};
+        for (const buf of distinctBuffers) {
+          const groupPages = this.pagesData.filter(p => p.rawBuffer === buf);
+          const groupPlan = invoicePlan && invoicePlan.has(buf) ? new Map([[buf, invoicePlan.get(buf)]]) : null;
+          const groupBytes = await pdfEngine.cropAndMergeLossless(groupPages, progressCb, groupPlan);
+          let gName = ((groupPages[0].sourceFileName || 'Labels.pdf').replace(/\.pdf$/i, '')) + '_ShipCrop_Labels.pdf';
+          if (usedNames[gName]) { usedNames[gName]++; gName = gName.replace(/\.pdf$/i, '') + '_' + usedNames[gName] + '.pdf'; }
+          else usedNames[gName] = 1;
+          zip.file(gName, groupBytes);
+        }
+        croppedBytes = await zip.generateAsync({ type: 'uint8array' });
+        outFilename = 'ShipCrop_Separate_Labels.zip';
+        isZipOutput = true;
+      } else {
+        // Lossless vector crop and merge with live progress callback
+        croppedBytes = await pdfEngine.cropAndMergeLossless(this.pagesData, progressCb, invoicePlan);
+        outFilename = isMerged ? `ShipCrop_${cleanPlat}${courierPart}_Merged_Labels.pdf` : `ShipCrop_${cleanPlat}${courierPart}_Labels.pdf`;
+      }
 
       // Trigger download
-      const blob = new Blob([croppedBytes], { type: 'application/pdf' });
+      const blob = new Blob([croppedBytes], { type: isZipOutput ? 'application/zip' : 'application/pdf' });
       const downloadUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = downloadUrl;

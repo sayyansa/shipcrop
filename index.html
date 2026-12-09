@@ -1539,6 +1539,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </label>
               </div>
 
+              <!-- Invoice (Optional) — per-platform ON/OFF (Ship, 2026-12-09) -->
+              <div class="setting-item" style="margin-top: 16px;">
+                <label class="setting-label">Invoice — Optional</label>
+                <div class="setting-switches-list">
+                  <label class="panel-switch-row" for="panelSwitchInvoiceAmazon">
+                    <span class="switch-text">Amazon Invoice</span>
+                    <input type="checkbox" id="panelSwitchInvoiceAmazon" class="panel-switch-input">
+                    <span class="panel-switch-slider"></span>
+                  </label>
+                  <label class="panel-switch-row" for="panelSwitchInvoiceFlipkart">
+                    <span class="switch-text">Flipkart Invoice</span>
+                    <input type="checkbox" id="panelSwitchInvoiceFlipkart" class="panel-switch-input">
+                    <span class="panel-switch-slider"></span>
+                  </label>
+                  <label class="panel-switch-row" for="panelSwitchInvoiceHealthmug">
+                    <span class="switch-text">Healthmug Invoice</span>
+                    <input type="checkbox" id="panelSwitchInvoiceHealthmug" class="panel-switch-input">
+                    <span class="panel-switch-slider"></span>
+                  </label>
+                  <label class="panel-switch-row" for="panelSwitchInvoiceMeesho">
+                    <span class="switch-text">Meesho Invoice</span>
+                    <input type="checkbox" id="panelSwitchInvoiceMeesho" class="panel-switch-input">
+                    <span class="panel-switch-slider"></span>
+                  </label>
+                  <label class="panel-switch-row" for="panelSwitchInvoiceMulti">
+                    <span class="switch-text">Multi-Platform Invoice</span>
+                    <input type="checkbox" id="panelSwitchInvoiceMulti" class="panel-switch-input">
+                    <span class="panel-switch-slider"></span>
+                  </label>
+                </div>
+                <p style="font-size: 11.5px; line-height: 1.5; color: #64748b; margin: 8px 0 0;">ON: the original invoice pages are added at the end of the downloaded PDF. OFF: shipping label only.</p>
+              </div>
+
               <!-- Interface Language -->
               <div class="setting-item" id="panelSettingLanguageWrap" style="display: none !important;">
                 <label class="setting-label" for="panelSettingLanguage">Interface Language</label>
@@ -1926,13 +1959,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <script src="vendor/pdf.min.js?v=20261127_v3.0.0"></script>
   <script src="vendor/pdf-lib.min.js?v=20261127_v3.0.0"></script>
   <script src="vendor/jszip.min.js?v=20261127_v3.0.0"></script>
-  <script src="js/platform-organizer.js?v=20261127_v3.0.0"></script>
+  <script src="js/platform-organizer.js?v=20261209_invoice1.0.0"></script>
 
   <!-- Application Modules -->
   <script src="js/tool-lock.js?v=20261127_v3.0.0"></script>
   <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
-  <script src="js/app.js?v=20261209_skuv19"></script>
-  <script src="js/side-panel.js?v=20261208_paneloff"></script>
+  <script src="js/app.js?v=20261209_skuv20"></script>
+  <script src="js/side-panel.js?v=20261209_invoice1"></script>
   <script src="js/landing-animations.js?v=20261127_v3.0.0"></script>
   <script src="js/premium-hero.js?v=20261127_v3.0.0"></script>
   <script src="js/smart-pdf-animation.js?v=20261127_v3.0.0"></script>

@@ -141,6 +141,24 @@ class ShipCropSidePanel {
       }
     });
 
+    // Invoice ON/OFF toggles (Ship, 2026-12-09) — per platform, localStorage
+    // mein save hote hain; app.js / platform-organizer.js download ke time
+    // 'shipcrop_invoice_<platform>' key padh kar asal processing badalte hain.
+    [
+      ['panelSwitchInvoiceAmazon', 'amazon'],
+      ['panelSwitchInvoiceFlipkart', 'flipkart'],
+      ['panelSwitchInvoiceHealthmug', 'healthmug'],
+      ['panelSwitchInvoiceMeesho', 'meesho'],
+      ['panelSwitchInvoiceMulti', 'multi']
+    ].forEach(([elId, key]) => {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      try { el.checked = localStorage.getItem('shipcrop_invoice_' + key) === 'true'; } catch (e) {}
+      el.addEventListener('change', () => {
+        try { localStorage.setItem('shipcrop_invoice_' + key, el.checked ? 'true' : 'false'); } catch (e) {}
+      });
+    });
+
     // High-DPI 300+ Rendering toggle
     if (this.switchHighDPI) {
       this.switchHighDPI.addEventListener('change', () => {
