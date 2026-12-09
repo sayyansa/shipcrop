@@ -1001,6 +1001,7 @@
             platformName: this.platforms[platformId]?.name || platformId,
             buffer,
             rawBuffer: buffer,
+            textItems: items,
             box: cropBoxResult.box || cropBoxResult,
             mask: cropBoxResult.mask || cropBoxResult.box?.mask,
             overlayText: cropBoxResult.overlayText || cropBoxResult.box?.overlayText,
@@ -1113,6 +1114,27 @@
           if (already(buf, idx, 'full')) return;
           if (already(buf, idx, 'region')) return;
           entries.push({ rawBuffer: buf, pageIndex: idx, regionTopFromBottom: topFromBottom });
+        });
+        // (c) Baaki platforms (Meesho / Flipkart / Amazon): 'Tax Invoice'
+        // header se page ke bottom tak ka region (app.js wala hi helper)
+        allPages.forEach(p => {
+          const platId = p.platformId || (p.platform && p.platform.id) || '';
+          if (!platId || platId === 'healthmug') return;
+          const buf = p.rawBuffer || p.buffer;
+          if (!buf) return;
+          const items = p.textItems || [];
+          if (!items.length) return;
+          let topY = null;
+          try {
+            if (typeof LabelDetector !== 'undefined' && typeof LabelDetector.findInvoiceRegionTopY === 'function') {
+              topY = LabelDetector.findInvoiceRegionTopY(items, p.originalHeight || 0);
+            }
+          } catch (e) {}
+          if (!topY || topY <= 0) return;
+          const idx = ((p.filePageNum || p.pageNumber || p.pageNum) || 1) - 1;
+          if (already(buf, idx, 'full')) return;
+          if (already(buf, idx, 'region')) return;
+          entries.push({ rawBuffer: buf, pageIndex: idx, regionTopFromBottom: topY });
         });
         return entries;
       };

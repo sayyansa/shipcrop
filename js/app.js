@@ -2908,6 +2908,28 @@ class LabelDetector {
   /**
    * Extract Order ID, AWB, SKU, Quantity, Courier, and Source File isolated per page
    */
+  // Same-page invoice ki boundary (Ship, 2026-12-09): page ke text items
+  // mein invoice header ('Tax Invoice' / 'TAX INVOICE' / 'Invoice/Bill')
+  // dhoondo — uski top edge (page ke bottom se, points mein) return karo.
+  // Invoice hamesha label ke NEECHE hota hai, isliye page ke upar wale
+  // 35% hisse ke matches ignore karo (label ki chhoti print ho sakti hai).
+  // Na mile to null.
+  static findInvoiceRegionTopY(textItems, pageHeight) {
+    if (!Array.isArray(textItems) || !pageHeight || pageHeight <= 0) return null;
+    let best = null;
+    for (const it of textItems) {
+      if (!it || !it.str || !it.transform) continue;
+      const s = it.str.trim().toLowerCase().replace(/\s+/g, ' ');
+      const isHeader = s === 'tax invoice' || s.startsWith('tax invoice ') || s.startsWith('tax invoice:') || s.includes('invoice/bill');
+      if (!isHeader) continue;
+      const y = it.transform[5];
+      if (typeof y !== 'number' || y > pageHeight * 0.65) continue;
+      const topEdge = y + (it.height || 10);
+      if (best === null || topEdge > best) best = topEdge;
+    }
+    return best;
+  }
+
   static extractPageMetadata(textItems, fullText, platformId, fileName = '', pageNum = 1) {
     const lower = (fullText || '').toLowerCase();
 
@@ -7575,6 +7597,26 @@ class ShipCropApp {
         if (already(p.rawBuffer, idx, 'region')) return;
         entries.push({ rawBuffer: p.rawBuffer, pageIndex: idx, regionTopFromBottom: topFromBottom });
       });
+
+      // (c) Baaki platforms (Meesho / Flipkart / Amazon / generic): same-page
+      // invoice ka hissa — page ke text mein 'Tax Invoice' header jahan se
+      // shuru hota hai, wahan se page ke bottom tak ka region
+      pages.forEach(p => {
+        if (!p || !p.rawBuffer) return;
+        const platId = (p.platform && p.platform.id) || '';
+        if (!platId || platId === 'healthmug') return; // healthmug ka proven rasta upar (b) mein hai
+        if (!this.invoiceToggleOn(platId)) return;
+        const items = (p.textContent && p.textContent.items) || [];
+        if (!items.length) return;
+        const pageH = p.originalHeight || (p.box && p.box.pageHeight) || 0;
+        let topY = null;
+        try { topY = LabelDetector.findInvoiceRegionTopY(items, pageH); } catch (e) {}
+        if (!topY || topY <= 0) return;
+        const idx = ((p.filePageNum || p.pageNum) || 1) - 1;
+        if (already(p.rawBuffer, idx, 'full')) return;
+        if (already(p.rawBuffer, idx, 'region')) return;
+        entries.push({ rawBuffer: p.rawBuffer, pageIndex: idx, regionTopFromBottom: topY });
+      });
     } catch (e) {
       console.warn('collectInvoiceEntries failed:', e);
     }
@@ -7642,24 +7684,15 @@ class ShipCropApp {
 
       // Note (Ship, 2026-12-09): invoice ab label PDF mein NAHI judta —
       // uske liye alag "Download Invoice" button hai (downloadInvoicePDF).
-      // Merge ON/OFF ka asal asar yahin padta hai.
-      const mergeOn = this.optMergeFiles ? this.optMergeFiles.checked : (localStorage.getItem("shipcrop_opt_merge_files") !== "false");
-      const distinctBuffers = [...new Set(this.pagesData.map(p => p.rawBuffer).filter(Boolean))];
-      // TEMP DEBUG (2026-12-09): Merge OFF par ZIP kyun nahi banta — asal wajah
-      // (alert automation mein auto-dismiss ho jata hai, isliye values ek
-      // visible div mein daal rahe hain jo retention screen par dikhega)
-      try {
-        const dbgInfo = `MERGE-DEBUG | mergeOn=${mergeOn} | optEl=${this.optMergeFiles ? ('checked=' + this.optMergeFiles.checked + ', connected=' + this.optMergeFiles.isConnected) : 'null'} | saved=${localStorage.getItem('shipcrop_opt_merge_files')} | distinctBuffers=${distinctBuffers.length} | pages=${this.pagesData.length} | JSZip=${typeof JSZip} | bufSizes=${this.pagesData.map(p => (p.rawBuffer ? p.rawBuffer.byteLength : 'none')).join(',')} | files=${this.pagesData.map(p => p.sourceFileName || '?').join(',')}`;
-        window.__mergeDebugInfo = dbgInfo;
-        const dbgDiv = document.createElement('div');
-        dbgDiv.id = 'mergeDebugBox';
-        dbgDiv.style.cssText = 'margin:16px auto;max-width:700px;padding:12px;background:#fef3c7;border:2px solid #f59e0b;border-radius:8px;font-size:13px;color:#92400e;word-break:break-all;';
-        dbgDiv.textContent = dbgInfo;
-        setTimeout(() => {
-          const host = document.getElementById('retentionSection') || document.body;
-          host.appendChild(dbgDiv);
-        }, 300);
-      } catch (dbgErr) {}
+      // Merge ON/OFF: setting seedha localStorage se padho (panel switch,
+      // workspace checkbox aur chips — teeno wahi likhte hain; cached
+      // element state par bharosa mat karo), aur pages ko fileIndex /
+      // sourceFileName se group karo (rawBuffer identity par nahi —
+      // wahi purani gadbad thi jis se Merge OFF par bhi merged PDF banta tha).
+      let mergeOn = true;
+      try { mergeOn = localStorage.getItem("shipcrop_opt_merge_files") !== "false"; } catch (e) {}
+      const fileKeyOf = p => (p && p.fileIndex !== undefined && p.fileIndex !== null) ? 'fi:' + p.fileIndex : 'fn:' + ((p && p.sourceFileName) || '');
+      const distinctFileKeys = [...new Set(this.pagesData.map(fileKeyOf))];
 
       // Determine proper filename
       const curPlat = this.pagesData[0]?.platform?.name || 'Cropped';
@@ -7675,12 +7708,13 @@ class ShipCropApp {
       let outFilename = '';
       let isZipOutput = false;
 
-      if (!mergeOn && distinctBuffers.length > 1 && typeof JSZip !== 'undefined') {
+      if (!mergeOn && distinctFileKeys.length > 1 && typeof JSZip !== 'undefined') {
         // Merge OFF: har source file ki ALAG cropped PDF — sab ek ZIP mein
         const zip = new JSZip();
         const usedNames = {};
-        for (const buf of distinctBuffers) {
-          const groupPages = this.pagesData.filter(p => p.rawBuffer === buf);
+        for (const fKey of distinctFileKeys) {
+          const groupPages = this.pagesData.filter(p => fileKeyOf(p) === fKey);
+          if (groupPages.length === 0) continue;
           const groupBytes = await pdfEngine.cropAndMergeLossless(groupPages, progressCb);
           let gName = ((groupPages[0].sourceFileName || 'Labels.pdf').replace(/\.pdf$/i, '')) + '_ShipCrop_Labels.pdf';
           if (usedNames[gName]) { usedNames[gName]++; gName = gName.replace(/\.pdf$/i, '') + '_' + usedNames[gName] + '.pdf'; }
