@@ -6736,7 +6736,7 @@ class ShipCropApp {
           ? 'Amazon'
           : (courierRaw === 'Standard Courier' ? 'Standard' : courierRaw);
         thumbBtn.innerHTML = `
-          <span class="thumb-img-wrap"><img class="thumb-img" alt="Page ${page.pageNum} label photo"></span>
+          <span class="thumb-img-wrap"><img class="thumb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Page ${page.pageNum} label photo"></span>
           <span class="thumb-label">Page ${page.pageNum}</span>
           <span class="thumb-badge">${courierShort}</span>
         `;
