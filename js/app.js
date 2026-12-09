@@ -7561,6 +7561,14 @@ class ShipCropApp {
         if (topFromBottom === null && mask && typeof mask.y === 'number' && typeof mask.height === 'number') {
           topFromBottom = mask.y + mask.height;
         }
+        if (topFromBottom === null && overlay.type === 'healthmug_ats') {
+          // ATS: overlay par maskTopY nahi hota — invoice label image ke
+          // neeche hota hai, to label box ke bottom edge ko hi boundary lo
+          const pH = bx.pageHeight || 0;
+          if (pH > 0 && typeof bx.y === 'number' && typeof bx.height === 'number') {
+            topFromBottom = pH - (bx.y + bx.height) * pH;
+          }
+        }
         if (!topFromBottom || topFromBottom <= 0) return;
         const idx = ((p.filePageNum || p.pageNum) || 1) - 1;
         if (already(p.rawBuffer, idx, 'full')) return; // poora page pehle se hai

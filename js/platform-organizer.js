@@ -1101,6 +1101,13 @@
           if (topFromBottom === null && mask && typeof mask.y === 'number' && typeof mask.height === 'number') {
             topFromBottom = mask.y + mask.height;
           }
+          if (topFromBottom === null && overlay.type === 'healthmug_ats') {
+            // ATS: invoice label image ke neeche — box bottom edge = boundary
+            const pH = bx.pageHeight || 0;
+            if (pH > 0 && typeof bx.y === 'number' && typeof bx.height === 'number') {
+              topFromBottom = pH - (bx.y + bx.height) * pH;
+            }
+          }
           if (!topFromBottom || topFromBottom <= 0) return;
           const idx = ((p.filePageNum || p.pageNumber || p.pageNum) || 1) - 1;
           if (already(buf, idx, 'full')) return;
