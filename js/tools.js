@@ -3799,10 +3799,9 @@
             this.finalDownloadBtnText.textContent = `Download PDF (${this.totalPages} Page${this.totalPages > 1 ? 's' : ''})`;
           }
         }
-        if (this.noticeBanner) {
-          this.noticeBanner.style.display = 'block';
-          this.noticeBanner.innerHTML = `✅ <strong>${removedCount} page${removedCount > 1 ? 's' : ''} deleted.</strong> ${this.totalPages} page${this.totalPages > 1 ? 's' : ''} remain — aur delete karna ho to pages select karke phir Delete dabao, ya neeche <strong>Download PDF</strong> dabakar file le lo.`;
-        }
+        // Banner ka text yahan save karo — finally mein updateThumbnailsSelection
+        // use chhupa deta hai, isliye wahan dobara dikhana padega
+        this.lastDeleteMsg = `✅ <strong>${removedCount} page${removedCount > 1 ? 's' : ''} deleted.</strong> ${this.totalPages} page${this.totalPages > 1 ? 's' : ''} remain — aur delete karna ho to pages select karke phir Delete dabao, ya neeche <strong>Download PDF</strong> dabakar file le lo.`;
       } catch (err) {
         console.error('Page delete error:', err);
         alert('Error deleting pages: ' + err.message);
@@ -3812,6 +3811,10 @@
         // innerHTML restore ke baad span naya ban gaya hai — ref dobara lo
         this.downloadBtnText = document.getElementById('removeDownloadBtnText');
         this.updateThumbnailsSelection();
+        if (this.lastDeleteMsg && this.noticeBanner) {
+          this.noticeBanner.style.display = 'block';
+          this.noticeBanner.innerHTML = this.lastDeleteMsg;
+        }
       }
     }
 
