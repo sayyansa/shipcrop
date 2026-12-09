@@ -1800,6 +1800,132 @@ class LabelDetector {
     box.targetWidth = 115;
     box.targetHeight = 163;
 
+    // TASK 2 (Ship, 2026-12-09): Healthmug "Small Cropped Label" format —
+    // sirf 3PL (non-ATS) A4 pages par. Label ke asal dotted border tak
+    // crop (neeche wala masked invoice hissa bilkul nahi), aur SKU ON ho
+    // to SKU+Qty Order ID ke right side wali khali patti mein print hoga.
+    // Setting Settings panel se aati hai (localStorage seedha padho).
+    let hmFormatSetting = 'full';
+    let hmSkuSetting = true;
+    try {
+      hmFormatSetting = localStorage.getItem('shipcrop_hm_format') === 'small' ? 'small' : 'full';
+      hmSkuSetting = localStorage.getItem('shipcrop_hm_sku') !== 'false';
+    } catch (e) {}
+    if (hmFormatSetting === 'small' && !isATS) {
+      // Border geometry page ke APNE text se nikalo — 3PL label ke do
+      // variant mile: (A) GST line border ke bilkul paas khatam hoti hai,
+      // (B) Order ID ke neeche GST ki ek extra row ke saath border aur
+      // neeche tak jata hai. Fixed constants variant B ka neeche wala
+      // hissa kaat dete the, isliye:
+      //  - Order ID value ka baseline = SKU zone ka anchor
+      //  - Label ka sabse neeche wala text (GST row) = border bottom
+      let valueBaseline = 627.4 * scaleY; // variant A fallback
+      for (const it of textItems) {
+        if (!it.transform || !it.str) continue;
+        if (/\bOD\d{10,}\b/.test(it.str) && it.transform[4] < 240 * scaleX) {
+          valueBaseline = it.transform[5];
+          break;
+        }
+      }
+      let lowestBaseline = null;
+      for (const it of textItems) {
+        if (!it.transform || !it.str || !it.str.trim()) continue;
+        const ix = it.transform[4];
+        const iy = it.transform[5];
+        if (ix >= 140 * scaleX && ix <= 460 * scaleX &&
+            iy < valueBaseline + 2 * scaleY && iy > valueBaseline - 32 * scaleY) {
+          if (lowestBaseline === null || iy < lowestBaseline) lowestBaseline = iy;
+        }
+      }
+      let borderLineY = 615.4 * scaleY; // variant A fallback
+      if (lowestBaseline !== null) {
+        const cand = lowestBaseline - 1.6 * scaleY;
+        if (cand > valueBaseline - 34 * scaleY && cand < valueBaseline - 4 * scaleY) {
+          borderLineY = cand;
+        }
+      }
+      // Asal dotted border: x 135.6–458.5 (dono variants mein same),
+      // upar 812.9, neeche borderLineY — chaaron taraf ~3pt padding
+      let bMinX = 132.5 * scaleX, bMaxX = 461.5 * scaleX;
+      let bMinY = borderLineY - 3.0 * scaleY, bMaxY = 816.0 * scaleY;
+      const smallEntries = (allSKUs || []).slice(0, 7);
+      const extraCount = (hmSkuSetting && smallEntries.length > 4) ? (smallEntries.length - 4) : 0;
+      // 4 se zyada SKU: zone mein 4 lines ke baad baaki lines ke liye
+      // border ke neeche ek patli safed patti (data kabhi lose nahi hoga)
+      const extH = extraCount > 0 ? (extraCount * 9.5 + 6.0) * scaleY : 0;
+      const borderBottomY = bMinY;
+      if (extH > 0) bMinY -= extH;
+
+      const smallBox = this.clampBox({
+        x: (bMinX - originX) / pWidth,
+        y: (pageTop - bMaxY) / pHeight,
+        width: (bMaxX - bMinX) / pWidth,
+        height: (bMaxY - bMinY) / pHeight
+      });
+      smallBox.pageWidth = pageWidth;
+      smallBox.pageHeight = pageHeight;
+      smallBox.courier = courier;
+      // Generator ko bolo: is page ko platform ke 115 × 163 size mein
+      // force-fit mat karo — natural border size hi output rakho
+      smallBox.forceAutoFit = true;
+      const swMm = Math.round((bMaxX - bMinX) * 25.4 / 72);
+      const shMm = Math.round((bMaxY - bMinY) * 25.4 / 72);
+      smallBox.targetSize = `${swMm} × ${shMm} mm`;
+      smallBox.targetWidth = swMm;
+      smallBox.targetHeight = shMm;
+
+      if (hmSkuSetting && smallEntries.length > 0) {
+        // Safety: SKU zone mein pehle se koi text to nahi? (rects Order ID
+        // value ke baseline ke hisaab se — upar ki lines: x 230–383,
+        // neeche ki lines: x 230–350 taaki GST line aur 'Ordered Through'
+        // se takrao na ho)
+        const zoneRects = [
+          { x0: 230 * scaleX, x1: 383 * scaleX, y0: valueBaseline - 3 * scaleY, y1: valueBaseline + 23 * scaleY },
+          { x0: 230 * scaleX, x1: 350 * scaleX, y0: valueBaseline - 16 * scaleY, y1: valueBaseline - 3 * scaleY }
+        ];
+        const intruder = textItems.some(it => {
+          if (!it.transform || !it.str || !it.str.trim()) return false;
+          const ix = it.transform[4];
+          const iy = it.transform[5];
+          return zoneRects.some(r => ix >= r.x0 && ix <= r.x1 && iy >= r.y0 && iy <= r.y1);
+        });
+        if (intruder) {
+          smallBox.skuPlacementWarning = 'SKU zone mein pehle se text hai — chhote label par SKU nahi chhapa.';
+          smallBox.skuPlacementSkipped = true;
+          smallBox.overlayText = null;
+        } else {
+          // Per-line baselines: Order ID value ke baseline se offsets —
+          // 1 SKU = value row ke bilkul paas; zyada SKU = strip mein
+          // upar-neeche phailti hain, border ke andar hi
+          const offsets = smallEntries.length === 1 ? [5.6]
+            : smallEntries.length === 2 ? [11.6, 0.6]
+            : smallEntries.length === 3 ? [14.6, 4.8, -5.0]
+            : [15.1, 6.9, -1.3, -9.5];
+          const baseLines = offsets.map(o => valueBaseline + o * scaleY);
+          smallBox.overlayText = {
+            type: 'healthmug_small',
+            courier,
+            sku: smallEntries[0].shortSku || smallEntries[0].sku || '',
+            qty: smallEntries[0].qty || '1',
+            entries: smallEntries,
+            // SKU zone (bottom-up points, page ke asal scale par)
+            zoneX: 233.0 * scaleX,
+            zoneBaselines: baseLines,
+            zoneTopBaseline: baseLines[0],
+            zoneRightTop: 376.0 * scaleX,
+            zoneRightLow: 346.0 * scaleX,
+            // Extension band (sirf extraCount > 0 par)
+            extCount: extraCount,
+            extBandTopY: borderBottomY,
+            extBandBottomY: bMinY,
+            boxMinX: bMinX,
+            boxMaxX: bMaxX
+          };
+        }
+      }
+      return smallBox;
+    }
+
     if (shouldAddOverlay) {
       const topSKU = allSKUs[0];
       const skuText = topSKU.shortSku || topSKU.sku;
@@ -3585,6 +3711,82 @@ class PDFEngine {
               color: rgb(0, 0, 0)
             });
           }
+        } else if (overlay.type === 'healthmug_small') {
+          // TASK 2: Small Cropped Label — SKU lines Order ID ke right side
+          // wali khali patti mein (label ke ANDAR, koi mask nahi kyunki
+          // crop sirf border tak hai). 4 se zyada SKU par baaki lines
+          // border ke neeche wali safed extension patti mein.
+          const rawEntries = overlay.entries && overlay.entries.length > 0
+            ? overlay.entries
+            : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
+          const fontBold = await getCachedFont();
+          const items = rawEntries.map(ent => {
+            let skuVal = (ent.shortSku || ent.sku || '').replace(/\s+/g, ' ').trim();
+            skuVal = skuVal.replace(/^\d+[\s.)-]+/, '').trim();
+            const mSku = skuVal.match(/\(SKU:\s*([^)]+)\)/i) || skuVal.match(/SKU\s*[:=-]\s*([^,\r\n)]+)/i);
+            if (mSku) skuVal = mSku[1].trim();
+            skuVal = skuVal.replace(/^SKU\s*[:=-]\s*/i, '').trim();
+            const qVal = (ent.qty || '1').toString().trim();
+            return { skuVal, qtyVal: qVal, fullLineText: `SKU: ${skuVal} | QTY: ${qVal}` };
+          }).filter(it => it.skuVal);
+          const N = items.length;
+          if (N > 0) {
+            const zoneX = overlay.zoneX || 233.0;
+            const topBaseline = overlay.zoneTopBaseline || 633.0;
+            const inZone = Math.min(N, 4);
+            const fontSize = N === 1 ? 8.5 : (N === 2 ? 8.0 : (N === 3 ? 7.5 : 6.8));
+            const rowH = N === 1 ? 11.0 : (N <= 3 ? 10.5 : 8.6);
+            const fitLine = (it, maxW, size) => {
+              let lineText = it.fullLineText;
+              if (fontBold.widthOfTextAtSize(lineText, size) <= maxW) return lineText;
+              let low = 1, high = it.skuVal.length, best = lineText;
+              while (low <= high) {
+                const mid = Math.floor((low + high) / 2);
+                const cand = `SKU: ${it.skuVal.slice(0, mid)}... | QTY: ${it.qtyVal}`;
+                if (fontBold.widthOfTextAtSize(cand, size) <= maxW) { best = cand; low = mid + 1; }
+                else high = mid - 1;
+              }
+              return best;
+            };
+            for (let i = 0; i < inZone; i++) {
+              const rightEdge = i < 2 ? (overlay.zoneRightTop || 376.0) : (overlay.zoneRightLow || 346.0);
+              const lineText = fitLine(items[i], rightEdge - zoneX, fontSize);
+              const baseY = (overlay.zoneBaselines && overlay.zoneBaselines[i]) || (topBaseline - i * rowH);
+              copiedPage.drawText(lineText, {
+                x: zoneX,
+                y: baseY,
+                size: fontSize,
+                font: fontBold,
+                color: rgb(0, 0, 0)
+              });
+            }
+            if (N > inZone && overlay.extCount > 0) {
+              // Extension band: pehle safed karo (neeche invoice header
+              // hota hai), phir baaki lines wahan likho
+              const bandTop = overlay.extBandTopY;
+              const bandBottom = overlay.extBandBottomY;
+              copiedPage.drawRectangle({
+                x: overlay.boxMinX,
+                y: bandBottom,
+                width: (overlay.boxMaxX - overlay.boxMinX),
+                height: bandTop - bandBottom,
+                color: rgb(1, 1, 1)
+              });
+              const extSize = 7.0;
+              const extRowH = 9.5;
+              for (let j = 0; j < N - inZone; j++) {
+                const it = items[inZone + j];
+                const lineText = fitLine(it, (overlay.boxMaxX - overlay.boxMinX) - 12.0, extSize);
+                copiedPage.drawText(lineText, {
+                  x: overlay.boxMinX + 6.0,
+                  y: bandTop - 9.0 - j * extRowH,
+                  size: extSize,
+                  font: fontBold,
+                  color: rgb(0, 0, 0)
+                });
+              }
+            }
+          }
         } else if (overlay.type === 'healthmug_3pl' || overlay.type === 'healthmug_dtdc') {
           // DTDC / Xpressbees / 3PL Label: Professional line-by-line placement & Copy-Paste Accuracy
           // Pristine white area below dotted line completely clears old invoice with zero residual text
@@ -3951,7 +4153,7 @@ class PDFEngine {
       // Auto-Fit / Meesho / Healthmug: Output the natural complete label with zero top/bottom white margins
       const isMeesho = item.platform?.id === 'meesho' || (item.courier && (item.courier.toLowerCase().includes('shadowfax') || item.courier.toLowerCase().includes('delhivery')) && item.box?.targetSize === '210 × 120 mm');
       const isHealthmugAuto = item.platform?.id === 'healthmug' && (!item.platform.customWidth || !item.platform.customHeight || item.platform.outputSize === 'auto');
-      const isAutoFit = isMeesho || isHealthmugAuto || !item.platform || item.platform.outputSize === 'auto' || (!item.platform.customWidth && !item.platform.customHeight);
+      const isAutoFit = isMeesho || isHealthmugAuto || box.forceAutoFit === true || !item.platform || item.platform.outputSize === 'auto' || (!item.platform.customWidth && !item.platform.customHeight);
 
       if (isAutoFit) {
         // Direct lossless vector page with exact CropBox and MediaBox
@@ -4407,6 +4609,75 @@ class PDFEngine {
             ctx.fillText(` | QTY: ${it.qtyVal}`, canvasQtyColX, lineY);
           } else {
             ctx.fillText(lineText, textCanvasX, lineY);
+          }
+        }
+        ctx.restore();
+      } else if (overlay.type === 'healthmug_small') {
+        // TASK 2: Small label preview — SKU lines Order ID ke paas wali
+        // khali patti mein (PDF renderer jaisi hi geometry)
+        ctx.save();
+        const rawEntries = overlay.entries && overlay.entries.length > 0
+          ? overlay.entries
+          : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
+        const entries = rawEntries.filter(ent => ((ent.shortSku || ent.sku || '') + '').trim().length > 0).slice(0, 7);
+        const N = entries.length;
+        if (N > 0) {
+          const items = entries.map(ent => {
+            let skuVal = (ent.shortSku || ent.sku || '').replace(/\s+/g, ' ').trim();
+            skuVal = skuVal.replace(/^\d+[\s.)-]+/, '').trim();
+            const mSku = skuVal.match(/\(SKU:\s*([^)]+)\)/i) || skuVal.match(/SKU\s*[:=-]\s*([^,\n)]+)/i);
+            if (mSku) skuVal = mSku[1].trim();
+            skuVal = skuVal.replace(/^SKU\s*[:=-]\s*/i, '').trim();
+            const qVal = (ent.qty || '1').toString().trim();
+            return { skuVal, qtyVal: qVal, fullLineText: `SKU: ${skuVal} | QTY: ${qVal}` };
+          }).filter(it => it.skuVal);
+          const drawN = items.length;
+          if (drawN > 0) {
+            const fontSizePt = drawN === 1 ? 8.5 : (drawN === 2 ? 8.0 : (drawN === 3 ? 7.5 : 6.8));
+            const rowHPt = drawN === 1 ? 11.0 : (drawN <= 3 ? 10.5 : 8.6);
+            const fPx = Math.max(7, Math.round(fontSizePt * scaleFactor));
+            ctx.font = `bold ${fPx}px Arial, sans-serif`;
+            ctx.fillStyle = '#000000';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            const zoneXPx = Math.round((((overlay.zoneX || 233.0) / pw) - box.x) * sw);
+            const inZone = Math.min(drawN, 4);
+            const fitPx = (it, maxWpx) => {
+              let lineText = it.fullLineText;
+              if (ctx.measureText(lineText).width <= maxWpx) return lineText;
+              let low = 1, high = it.skuVal.length, best = lineText;
+              while (low <= high) {
+                const mid = Math.floor((low + high) / 2);
+                const cand = `SKU: ${it.skuVal.slice(0, mid)}... | QTY: ${it.qtyVal}`;
+                if (ctx.measureText(cand).width <= maxWpx) { best = cand; low = mid + 1; }
+                else high = mid - 1;
+              }
+              return best;
+            };
+            for (let i = 0; i < inZone; i++) {
+              const rightPt = i < 2 ? (overlay.zoneRightTop || 376.0) : (overlay.zoneRightLow || 346.0);
+              const rightPx = Math.round(((rightPt / pw) - box.x) * sw);
+              const baselinePt = (overlay.zoneBaselines && overlay.zoneBaselines[i]) || ((overlay.zoneTopBaseline || 633.0) - i * rowHPt);
+              const lineY = Math.round((((ph - baselinePt) / ph) - box.y) * sh) - Math.round(fPx * 0.85);
+              ctx.fillText(fitPx(items[i], rightPx - zoneXPx), zoneXPx, lineY);
+            }
+            if (drawN > inZone && overlay.extCount > 0) {
+              // Extension band: safed patti + baaki lines
+              const bandX = Math.round((((overlay.boxMinX || 132.5) / pw) - box.x) * sw);
+              const bandW = Math.round(((overlay.boxMaxX - overlay.boxMinX) / pw) * sw);
+              const bandTopY = Math.round((((ph - (overlay.extBandTopY || 612.0)) / ph) - box.y) * sh);
+              const bandBotY = Math.round((((ph - (overlay.extBandBottomY || 612.0)) / ph) - box.y) * sh);
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(bandX, bandTopY, bandW, bandBotY - bandTopY);
+              ctx.fillStyle = '#000000';
+              const extFPx = Math.max(7, Math.round(7.0 * scaleFactor));
+              ctx.font = `bold ${extFPx}px Arial, sans-serif`;
+              for (let j = 0; j < drawN - inZone; j++) {
+                const it = items[inZone + j];
+                const lineY = bandTopY + Math.round((3 + j * 9.5) * scaleFactor);
+                ctx.fillText(fitPx(it, bandW - Math.round(12 * scaleFactor)), bandX + Math.round(6 * scaleFactor), lineY);
+              }
+            }
           }
         }
         ctx.restore();
@@ -7470,6 +7741,48 @@ class ShipCropApp {
       this.btnDownload.click();
     } else if (typeof this.downloadCroppedPDF === 'function') {
       this.downloadCroppedPDF();
+    }
+  }
+
+  // TASK 2: Settings panel mein Healthmug Label Format / SKU toggle
+  // badalne par khule hue Healthmug pages ke box nayi setting se dobara
+  // banao — user ko file phir se upload nahi karni padti
+  refreshHealthmugFormat() {
+    if (!this.pagesData || this.pagesData.length === 0) return;
+    let updated = 0;
+    this.pagesData.forEach(page => {
+      const isHM = page.platform?.id === 'healthmug' || this.selectedPlatformId === 'healthmug';
+      if (!isHM) return;
+      const textItems = page.textContent?.items || [];
+      if (!textItems.length) return;
+      const pw = page.originalWidth || 595.28;
+      const ph = page.originalHeight || 841.89;
+      const pv = page.view || [0, 0, pw, ph];
+      // SKU Editor se badli hui entries hi dobara bhejo taaki user ki
+      // edit kho na jaye; entries na hon to detector khud extract karega
+      let matched = [];
+      const cur = page.box?.overlayText?.entries;
+      if (cur && cur.length > 0) {
+        matched = cur.map(e => ({
+          sku: e.sku || e.shortSku || '',
+          shortSku: e.shortSku || e.sku || '',
+          qty: e.qty || '1',
+          productName: e.productName || ''
+        }));
+      }
+      const newBox = LabelDetector.cropHealthmug(textItems, pw, ph, pv, matched);
+      page.box = newBox;
+      if (page.detection) page.detection.box = newBox;
+      updated++;
+    });
+    if (updated > 0) {
+      // Preview dobara render karo (renderCurrentPage naam ka method
+      // exist hi nahi karta — asal raasta switchPage hai)
+      if (typeof this.switchPage === 'function') {
+        try { this.switchPage(this.currentPageIndex || 0); } catch (e) {}
+      }
+      if (typeof this.renderBatchThumbnails === 'function') this.renderBatchThumbnails();
+      if (typeof this.refreshInvoiceButton === 'function') this.refreshInvoiceButton();
     }
   }
 

@@ -364,6 +364,47 @@
   gap: 12px;
 }
 
+/* Healthmug Label Format radio options (TASK 2, 2026-12-09) */
+.panel-format-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel-format-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #1e293b;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.panel-format-option:hover {
+  border-color: #cbd5e1;
+}
+
+.panel-format-option input[type="radio"] {
+  accent-color: #2563eb;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.panel-format-option:has(input[type="radio"]:checked) {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
 .panel-switch-row:last-child {
   border-bottom: none;
 }

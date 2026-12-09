@@ -166,6 +166,40 @@ class ShipCropSidePanel {
       });
     });
 
+    // Healthmug Label Format + SKU controls (Ship, TASK 2, 2026-12-09) —
+    // format: 'full' (115 × 163, purana) ya 'small' (sirf dotted border);
+    // SKU toggle sirf Small format par lagu. Dono localStorage mein save;
+    // badalte hi khule hue Healthmug pages dobara ban jate hain.
+    const hmFormatRadios = document.querySelectorAll('input[name="panelHealthmugFormat"]');
+    if (hmFormatRadios.length > 0) {
+      let savedFormat = 'full';
+      try { savedFormat = localStorage.getItem('shipcrop_hm_format') === 'small' ? 'small' : 'full'; } catch (e) {}
+      hmFormatRadios.forEach(radio => {
+        radio.checked = radio.value === savedFormat;
+        radio.addEventListener('change', () => {
+          if (!radio.checked) return;
+          try { localStorage.setItem('shipcrop_hm_format', radio.value); } catch (e) {}
+          try {
+            if (window.shipCropApp && typeof window.shipCropApp.refreshHealthmugFormat === 'function') {
+              window.shipCropApp.refreshHealthmugFormat();
+            }
+          } catch (e) {}
+        });
+      });
+    }
+    const hmSkuSwitch = document.getElementById('panelSwitchHealthmugSku');
+    if (hmSkuSwitch) {
+      try { hmSkuSwitch.checked = localStorage.getItem('shipcrop_hm_sku') !== 'false'; } catch (e) {}
+      hmSkuSwitch.addEventListener('change', () => {
+        try { localStorage.setItem('shipcrop_hm_sku', hmSkuSwitch.checked ? 'true' : 'false'); } catch (e) {}
+        try {
+          if (window.shipCropApp && typeof window.shipCropApp.refreshHealthmugFormat === 'function') {
+            window.shipCropApp.refreshHealthmugFormat();
+          }
+        } catch (e) {}
+      });
+    }
+
     // High-DPI 300+ Rendering toggle
     if (this.switchHighDPI) {
       this.switchHighDPI.addEventListener('change', () => {
