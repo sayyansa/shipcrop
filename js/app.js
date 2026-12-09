@@ -2222,8 +2222,7 @@ class LabelDetector {
             }
             return w;
           }).join(' ');
-          it.sku = shortName;
-          it.shortSku = shortName;
+          it.shortSku = it.sku || '';
           it.productName = shortName;
         } else {
           if (mAsinSku) clean = clean.replace(/\|\s*B0[A-Z0-9]{8,10}.*$/, '').trim();
@@ -2232,8 +2231,7 @@ class LabelDetector {
           if (clean.endsWith('(')) clean = clean.slice(0, -1).trim();
           clean = clean.replace(/^\d+\s*[\.\-]?\s*/, '').trim();
           it.productName = clean;
-          if (!it.sku) it.sku = clean;
-          it.shortSku = it.sku;
+          it.shortSku = it.sku || '';
         }
       });
     }
@@ -2616,28 +2614,7 @@ class LabelDetector {
       }
     });
 
-    // 3. Check Description / Title in invoice if no "SKU:" found
-    if (items.length === 0) {
-      const descHdr = invoiceItems.find(it => /description|title|item\s+name/i.test(it.str.trim()));
-      if (descHdr) {
-        const descX = descHdr.transform[4];
-        const descRows = invoiceItems.filter(it => {
-          const y = it.transform[5];
-          const x = it.transform[4];
-          return y < descHdr.transform[5] - 10 && Math.abs(x - descX) < 50 && it.str.trim().length > 3 &&
-            !/hsn|total|tax|cgst|sgst|igst|amount|rate|discount|invoice|buyer|seller/i.test(it.str);
-        });
-        descRows.forEach(row => {
-          const skuVal = row.str.trim();
-          let itemQty = 1;
-          const qtyCandidates = invoiceItems.filter(q => Math.abs(q.transform[5] - row.transform[5]) < 12 && /^\d+$/.test(q.str.trim()));
-          if (qtyCandidates.length > 0) itemQty = parseInt(qtyCandidates[0].str.trim(), 10) || 1;
-          if (!items.find(x => x.sku.toLowerCase() === skuVal.toLowerCase())) {
-            items.push({ sku: skuVal, shortSku: skuVal, productName: skuVal, qty: itemQty });
-          }
-        });
-      }
-    }
+    // 3. (Removed) Description/Title se product name ko SKU banana band — label par sirf asli SKU code jayega
 
     // 4. Check Order Id or shipping label text if invoice has no SKUs:
     if (items.length === 0) {
@@ -3447,8 +3424,10 @@ class PDFEngine {
           const rawEntries = overlay.entries && overlay.entries.length > 0 
             ? overlay.entries 
             : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
-          const entries = rawEntries.slice(0, 4); // Comfortably holds at least 4 lines
+          // Label par sirf asli SKU code wali entries jayengi — product name kabhi nahi
+          const entries = rawEntries.filter(ent => ((ent.shortSku || ent.sku || '') + '').trim().length > 0).slice(0, 4);
           const N = entries.length;
+          if (N === 0) return;
           const fontBold = await getCachedFont();
 
           const scaleY = origHeight / 841.89;
@@ -3617,7 +3596,7 @@ class PDFEngine {
           }
 
           // Format entries: Checkbox followed by SKU: [ACTUAL SKU CODE] | QTY: [QUANTITY]
-          const items = entries.map((ent, idx) => {
+          let items = entries.map((ent, idx) => {
             let skuVal = (ent.shortSku || ent.sku || '').replace(/\s+/g, ' ').trim();
             skuVal = skuVal.replace(/^\d+[\s.)-]+/, '').trim();
             const mSku = skuVal.match(/\(SKU:\s*([^)]+)\)/i) || skuVal.match(/SKU\s*[:=-]\s*([^,\r\n)]+)/i);
@@ -3625,9 +3604,6 @@ class PDFEngine {
               skuVal = mSku[1].trim();
             }
             skuVal = skuVal.replace(/^SKU\s*[:=-]\s*/i, '').trim();
-            if (!skuVal) {
-              skuVal = 'NA';
-            }
             const qVal = (ent.qty || '1').toString().trim();
             const fullLine = `SKU: ${skuVal} | QTY: ${qVal}`;
             return {
@@ -3637,15 +3613,18 @@ class PDFEngine {
             };
           });
 
+          items = items.filter(it => it.skuVal);
+          const drawN = items.length;
+
           // Consistent Quantity Column Alignment across multiple products
           let qtyColX = null;
-          if (N > 1) {
+          if (drawN > 1) {
             const maxSkuW = Math.max(...items.map(it => fontBold.widthOfTextAtSize(`SKU: ${it.skuVal}`, fontSize)));
             const maxQtyW = Math.max(...items.map(it => fontBold.widthOfTextAtSize(` | QTY: ${it.qtyVal}`, fontSize)));
             qtyColX = Math.min(rightX - maxQtyW - 4.0, textX + maxSkuW + 10.0);
           }
 
-          for (let i = 0; i < N; i++) {
+          for (let i = 0; i < drawN; i++) {
             const it = items[i];
             const rowTextY = startY - (i * rowH);
             const rowCbY = (N === 1) ? (rowTextY + 1.0) : (rowTextY + (fontSize * 0.15));
@@ -3677,7 +3656,7 @@ class PDFEngine {
               color: rgb(1, 1, 1)
             });
 
-            if (N > 1 && qtyColX) {
+            if (drawN > 1 && qtyColX) {
               // Draw SKU with consistent quantity column
               copiedPage.drawText(`SKU: ${it.skuVal}`, {
                 x: textX,
@@ -3705,7 +3684,9 @@ class PDFEngine {
             }
           }
         } else if (overlay.type === 'amazon_sku') {
-          const entries = overlay.entries && overlay.entries.length > 0 ? overlay.entries : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
+          const rawAmzEntries = overlay.entries && overlay.entries.length > 0 ? overlay.entries : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
+          // Label par sirf SKU code jayega — product name kabhi nahi
+          const entries = rawAmzEntries.filter(ent => ((ent.sku || ent.shortSku || '') + '').trim().length > 0);
           const N = entries.length;
           const boxX = overlay.x || 35.0;
           const boxY = overlay.y || 460.0;
@@ -3713,7 +3694,7 @@ class PDFEngine {
           const boxH = overlay.boxH || (N === 1 ? 16.0 : (N === 2 ? 26.0 : Math.min(42.0, N * 11.5)));
 
           // Solid clean white background rectangle to replace any existing cryptic SKU text
-          copiedPage.drawRectangle({
+          if (N > 0) copiedPage.drawRectangle({
             x: boxX,
             y: boxY,
             width: boxW,
@@ -3723,16 +3704,9 @@ class PDFEngine {
 
           if (N === 1) {
             const ent = entries[0];
-            const pName = (ent.productName || '').trim();
-            const pSku = (ent.sku || '').trim();
-            let display = pName;
-            if (pSku && !pName.toLowerCase().includes(pSku.toLowerCase())) {
-              display = pName ? `${pName} (${pSku})` : pSku;
-            } else if (!pName && pSku) {
-              display = pSku;
-            }
-            if (display && display.trim()) {
-              const lineText = `${display} | QTY: ${ent.qty || 1}`;
+            const pSku = (ent.shortSku || ent.sku || '').trim();
+            if (pSku) {
+              const lineText = `SKU: ${pSku} | QTY: ${ent.qty || 1}`;
               let effFSize = 10.5;
               let textW = font.widthOfTextAtSize(lineText, effFSize);
               const maxTextW = boxW - 12.0;
@@ -3755,15 +3729,8 @@ class PDFEngine {
 
             for (let i = 0; i < N; i++) {
               const ent = entries[i];
-              const pName = (ent.productName || '').trim();
-              const pSku = (ent.sku || '').trim();
-              let display = pName;
-              if (pSku && !pName.toLowerCase().includes(pSku.toLowerCase())) {
-                display = pName ? `${pName} (${pSku})` : pSku;
-              } else if (!pName && pSku) {
-                display = pSku;
-              }
-              const lineText = `${i + 1}. ${display} | QTY: ${ent.qty || 1}`;
+              const pSku = (ent.shortSku || ent.sku || '').trim();
+              const lineText = `${i + 1}. SKU: ${pSku} | QTY: ${ent.qty || 1}`;
 
               let effFSize = baseFontSize;
               let textW = font.widthOfTextAtSize(lineText, effFSize);
@@ -4116,8 +4083,10 @@ class PDFEngine {
         const rawEntries = overlay.entries && overlay.entries.length > 0 
           ? overlay.entries 
           : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
-        const entries = rawEntries.slice(0, 4); // Comfortably holds at least 4 lines
+        // Label par sirf asli SKU code wali entries jayengi — product name kabhi nahi
+        const entries = rawEntries.filter(ent => ((ent.shortSku || ent.sku || '') + '').trim().length > 0).slice(0, 4);
         const N = entries.length;
+        if (N === 0) { ctx.restore(); return; }
 
         const scaleY = ph / 841.89;
         const scaleX = pw / 595.28;
@@ -4277,7 +4246,7 @@ class PDFEngine {
         ctx.textBaseline = 'top';
 
         // Format entries: Checkbox followed by SKU: [ACTUAL SKU CODE] | QTY: [QUANTITY]
-        const items = entries.map((ent, idx) => {
+        let items = entries.map((ent, idx) => {
           let skuVal = (ent.shortSku || ent.sku || '').replace(/\s+/g, ' ').trim();
           skuVal = skuVal.replace(/^\d+[\s.)-]+/, '').trim();
           const mSku = skuVal.match(/\(SKU:\s*([^)]+)\)/i) || skuVal.match(/SKU\s*[:=-]\s*([^,\r\n)]+)/i);
@@ -4285,9 +4254,6 @@ class PDFEngine {
             skuVal = mSku[1].trim();
           }
           skuVal = skuVal.replace(/^SKU\s*[:=-]\s*/i, '').trim();
-          if (!skuVal) {
-            skuVal = 'NA';
-          }
           const qVal = (ent.qty || '1').toString().trim();
           const fullLine = `SKU: ${skuVal} | QTY: ${qVal}`;
           return {
@@ -4297,15 +4263,18 @@ class PDFEngine {
           };
         });
 
+        items = items.filter(it => it.skuVal);
+        const drawN = items.length;
+
         // Consistent Quantity Column Alignment across multiple products
         let canvasQtyColX = null;
-        if (N > 1) {
+        if (drawN > 1) {
           const maxSkuW = Math.max(...items.map(it => ctx.measureText(`SKU: ${it.skuVal}`).width));
           const maxQtyW = Math.max(...items.map(it => ctx.measureText(` | QTY: ${it.qtyVal}`).width));
           canvasQtyColX = Math.min(rightX - maxQtyW - 4.0, textCanvasX + maxSkuW + 10.0);
         }
 
-        for (let i = 0; i < N; i++) {
+        for (let i = 0; i < drawN; i++) {
           const it = items[i];
           const lineY = (N === 1) ? (topY + Math.round(2.0 * scaleFactor)) : (topY + (i * rowH));
           const cbCanvasY = Math.round(lineY + (fSizePx * 0.1));
@@ -4335,7 +4304,7 @@ class PDFEngine {
 
           ctx.fillStyle = '#000000';
           ctx.textAlign = 'left';
-          if (N > 1 && canvasQtyColX) {
+          if (drawN > 1 && canvasQtyColX) {
             ctx.fillText(`SKU: ${it.skuVal}`, textCanvasX, lineY);
             ctx.fillText(` | QTY: ${it.qtyVal}`, canvasQtyColX, lineY);
           } else {
@@ -4345,7 +4314,9 @@ class PDFEngine {
         ctx.restore();
       } else if (overlay.type === 'amazon_sku') {
         ctx.save();
-        const entries = overlay.entries && overlay.entries.length > 0 ? overlay.entries : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
+        const rawAmzEntries = overlay.entries && overlay.entries.length > 0 ? overlay.entries : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
+        // Label par sirf SKU code jayega — product name kabhi nahi
+        const entries = rawAmzEntries.filter(ent => ((ent.sku || ent.shortSku || '') + '').trim().length > 0);
         const N = entries.length;
         const boxX = overlay.x || 35.0;
         const boxY = overlay.y || 460.0;
@@ -4357,22 +4328,17 @@ class PDFEngine {
         const bgW = Math.round((boxW / pw) * sw);
         const bgH = Math.round((boxH / ph) * sh);
 
-        // Seamless white background patch
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(bgX, bgY, bgW, bgH);
+        // Seamless white background patch (sirf tab jab SKU code draw hona hai)
+        if (N > 0) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(bgX, bgY, bgW, bgH);
+        }
 
         if (N === 1) {
           const ent = entries[0];
-          const pName = (ent.productName || '').trim();
-          const pSku = (ent.sku || '').trim();
-          let display = pName;
-          if (pSku && !pName.toLowerCase().includes(pSku.toLowerCase())) {
-            display = pName ? `${pName} (${pSku})` : pSku;
-          } else if (!pName && pSku) {
-            display = pSku;
-          }
-          if (display && display.trim()) {
-            const lineText = `${display} | QTY: ${ent.qty || 1}`;
+          const pSku = (ent.shortSku || ent.sku || '').trim();
+          if (pSku) {
+            const lineText = `SKU: ${pSku} | QTY: ${ent.qty || 1}`;
             let fSize = Math.max(10, Math.round(11.0 * scaleFactor));
             ctx.font = `bold ${fSize}px Arial, sans-serif`;
             let textW = ctx.measureText(lineText).width;
@@ -4393,15 +4359,8 @@ class PDFEngine {
 
           for (let i = 0; i < N; i++) {
             const ent = entries[i];
-            const pName = (ent.productName || '').trim();
-            const pSku = (ent.sku || '').trim();
-            let display = pName;
-            if (pSku && !pName.toLowerCase().includes(pSku.toLowerCase())) {
-              display = pName ? `${pName} (${pSku})` : pSku;
-            } else if (!pName && pSku) {
-              display = pSku;
-            }
-            const lineText = `${i + 1}. ${display} | QTY: ${ent.qty || 1}`;
+            const pSku = (ent.shortSku || ent.sku || '').trim();
+            const lineText = `${i + 1}. SKU: ${pSku} | QTY: ${ent.qty || 1}`;
             let fSize = baseFSize;
             ctx.font = `bold ${fSize}px Arial, sans-serif`;
             let textW = ctx.measureText(lineText).width;
@@ -7056,11 +7015,12 @@ class ShipCropApp {
     if (Array.isArray(ov.entries) && ov.entries.length > 0) {
       return ov.entries.map(e => ({
         sku: (e.shortSku || e.sku || '').toString(),
-        qty: (e.qty == null || e.qty === '') ? '1' : e.qty.toString()
+        qty: (e.qty == null || e.qty === '') ? '1' : e.qty.toString(),
+        productName: (e.productName || '').toString()
       }));
     }
-    if (ov.sku) {
-      return [{ sku: ov.sku.toString(), qty: (ov.qty == null || ov.qty === '') ? '1' : ov.qty.toString() }];
+    if (ov.sku || (ov.entries && ov.entries.length > 0)) {
+      return [{ sku: (ov.sku || '').toString(), qty: (ov.qty == null || ov.qty === '') ? '1' : ov.qty.toString(), productName: (ov.productName || '').toString() }];
     }
     return [];
   }
@@ -7124,6 +7084,8 @@ class ShipCropApp {
         '.sku-ed-page{font-size:.72rem;color:#1d4ed8;font-weight:700;}',
         '.sku-ed-hint{font-size:.72rem;color:#475569;margin-top:2px;}',
         '.sku-ed-main{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;}',
+        '.sku-ed-prod{font-size:10.5px;color:#64748b;margin:1px 0;}',
+        '.sku-ed-prod span{color:#94a3b8;}',
         '.sku-ed-row{display:flex;gap:6px;align-items:center;flex:1 1 auto;min-width:0;}',
         '.sku-ed-row label{font-size:.72rem;font-weight:700;color:#334155;}',
         '.sku-ed-name{flex:1;min-width:110px;max-width:300px;padding:6px 8px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:.82rem;background:#fff;}',
@@ -7183,17 +7145,20 @@ class ShipCropApp {
     }
 
     if (this._skuDraftPage !== this.currentPageIndex || !Array.isArray(this._skuDraft)) {
-      this._skuDraft = entries.map(e => ({ sku: e.sku, qty: e.qty }));
+      this._skuDraft = entries.map(e => ({ sku: e.sku, qty: e.qty, productName: e.productName || '' }));
       this._skuDraftPage = this.currentPageIndex;
     }
     const draft = this._skuDraft;
 
     let rowsHtml = '';
     draft.forEach((e, i) => {
+      if (e.productName && e.productName.trim() && e.productName.trim().toLowerCase() !== (e.sku || '').trim().toLowerCase()) {
+        rowsHtml += '<div class="sku-ed-prod">Product: ' + esc(e.productName) + ' <span>(sirf site par — label par nahi jayega)</span></div>';
+      }
       rowsHtml +=
         '<div class="sku-ed-row" data-idx="' + i + '">' +
         '<label>SKU</label>' +
-        '<input type="text" class="sku-ed-name" data-idx="' + i + '" value="' + esc(e.sku) + '" placeholder="SKU naam likho" autocomplete="off">' +
+        '<input type="text" class="sku-ed-name" data-idx="' + i + '" value="' + esc(e.sku) + '" placeholder="SKU code likho" autocomplete="off">' +
         '<label>Qty</label>' +
         '<input type="number" class="sku-ed-qty" data-idx="' + i + '" value="' + esc(e.qty) + '" min="1" step="1">' +
         '<button type="button" class="sku-ed-remove" data-idx="' + i + '" title="Ye SKU hata do">×</button>' +
@@ -7202,7 +7167,7 @@ class ShipCropApp {
 
     sec.style.display = 'block';
     sec.innerHTML = headHtml +
-      '<div class="sku-ed-hint">Is page ke SKU naam ya quantity mein galti hai to yahan theek karke <strong>Apply</strong> dabao — preview mein bhi naya SKU dikhega aur Download wali PDF mein bhi update ho jayega. Zyada se zyada 4 SKU ek page par.</div>' +
+      '<div class="sku-ed-hint">Is page ke SKU code ya quantity mein galti hai to yahan theek karke <strong>Apply</strong> dabao — label par sirf SKU code aur Qty jayega, product name nahi. Preview aur Download wali PDF dono mein update ho jayega. Zyada se zyada 4 SKU ek page par.</div>' +
       '<div class="sku-ed-main">' + rowsHtml +
       '<div class="sku-ed-actions">' +
       '<button type="button" class="sku-ed-apply" id="skuEdApplyBtn">Apply</button>' +
@@ -7270,9 +7235,13 @@ class ShipCropApp {
     const page = (this.pagesData && this.pagesData.length > 0) ? this.pagesData[this.currentPageIndex] : null;
     if (!page || !Array.isArray(this._skuDraft)) return;
     const newEntries = this._skuDraft
-      .map(e => ({ sku: (e.sku || '').trim(), qty: (e.qty == null || ('' + e.qty).trim() === '') ? '1' : ('' + e.qty).trim() }))
+      .map(e => ({ sku: (e.sku || '').trim(), qty: (e.qty == null || ('' + e.qty).trim() === '') ? '1' : ('' + e.qty).trim(), productName: (e.productName || '').trim() }))
       .filter(e => e.sku.length > 0)
-      .map(e => ({ sku: e.sku, shortSku: e.sku, qty: e.qty }));
+      .map(e => {
+        const o = { sku: e.sku, shortSku: e.sku, qty: e.qty };
+        if (e.productName) o.productName = e.productName;
+        return o;
+      });
 
     if (newEntries.length === 0) {
       if (page.box) page.box.overlayText = null;
@@ -7304,7 +7273,7 @@ class ShipCropApp {
     if (window.saveLayoutState) {
       try { window.saveLayoutState(this.pagesData); } catch (e) {}
     }
-    this._skuDraft = newEntries.map(e => ({ sku: e.sku, qty: e.qty }));
+    this._skuDraft = newEntries.map(e => ({ sku: e.sku, qty: e.qty, productName: e.productName || '' }));
     this.renderSkuEditor(newEntries.length === 0 ? 'removed' : 'applied');
   }
 
