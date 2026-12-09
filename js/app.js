@@ -6736,15 +6736,59 @@ class ShipCropApp {
           ? 'Amazon'
           : (courierRaw === 'Standard Courier' ? 'Standard' : courierRaw);
         thumbBtn.innerHTML = `
+          <span class="thumb-img-wrap"><img class="thumb-img" alt="Page ${page.pageNum} label photo"></span>
           <span class="thumb-label">Page ${page.pageNum}</span>
           <span class="thumb-badge">${courierShort}</span>
         `;
         thumbBtn.addEventListener('click', () => this.switchPage(idx));
         this.batchThumbnails.appendChild(thumbBtn);
       });
+      this.fillBatchThumbs();
     } else {
       this.batchNav.classList.add('hidden');
     }
+  }
+
+  // Har page ke thumbnail mein usi page ke label ki chhoti asli photo —
+  // taaki ek nazar mein pehchana jaye kaunsi page kis courier ki hai.
+  makeThumbDataUrl(page) {
+    try {
+      if (!page || !page.canvas || !page.box) return '';
+      const src = pdfEngine.constructor.getCroppedCanvas(page.canvas, page.box, page.rotation, page.platform);
+      if (!src || !src.width || !src.height) return '';
+      const maxW = 168;
+      const scale = Math.min(1, maxW / src.width);
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(src.width * scale));
+      c.height = Math.max(1, Math.round(src.height * scale));
+      const x = c.getContext('2d');
+      x.fillStyle = '#ffffff';
+      x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(src, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', 0.72);
+    } catch (e) { return ''; }
+  }
+
+  fillBatchThumbs(retry) {
+    if (!this.batchThumbnails || !this.pagesData) return;
+    const imgs = this.batchThumbnails.querySelectorAll('.batch-thumb-item .thumb-img');
+    if (!imgs.length) return;
+    let idx = 0;
+    let missing = false;
+    const step = () => {
+      const end = Math.min(this.pagesData.length, idx + 4);
+      for (; idx < end; idx++) {
+        const page = this.pagesData[idx];
+        const img = imgs[idx];
+        if (!img) continue;
+        if (!page._thumbUrl) page._thumbUrl = this.makeThumbDataUrl(page);
+        if (page._thumbUrl) { img.src = page._thumbUrl; }
+        else missing = true;
+      }
+      if (idx < this.pagesData.length) { setTimeout(step, 40); return; }
+      if (missing && !retry) setTimeout(() => this.fillBatchThumbs(true), 1500);
+    };
+    setTimeout(step, 50);
   }
 
   reSortPages() {
@@ -6919,6 +6963,23 @@ class ShipCropApp {
 
     const croppedCanvas = pdfEngine.constructor.getCroppedCanvas(cur.canvas, cur.box, cur.rotation, cur.platform);
     this.croppedPreviewImg.src = croppedCanvas.toDataURL('image/png', 1.0);
+
+    // Isi page ka thumbnail bhi isi render se taza kar do (SKU Apply ke baad bhi photo sahi rahe)
+    try {
+      const tImg = this.batchThumbnails ? this.batchThumbnails.querySelectorAll('.batch-thumb-item .thumb-img')[this.currentPageIndex] : null;
+      if (tImg && croppedCanvas.width) {
+        const tScale = Math.min(1, 168 / croppedCanvas.width);
+        const tc = document.createElement('canvas');
+        tc.width = Math.max(1, Math.round(croppedCanvas.width * tScale));
+        tc.height = Math.max(1, Math.round(croppedCanvas.height * tScale));
+        const tx = tc.getContext('2d');
+        tx.fillStyle = '#ffffff';
+        tx.fillRect(0, 0, tc.width, tc.height);
+        tx.drawImage(croppedCanvas, 0, 0, tc.width, tc.height);
+        cur._thumbUrl = tc.toDataURL('image/jpeg', 0.72);
+        tImg.src = cur._thumbUrl;
+      }
+    } catch (e) {}
 
     const isMeesho = (cur.platform?.id === 'meesho' || (cur.courier && cur.box?.targetSize === '210 × 120 mm'));
     const isHealthmug = (cur.platform?.id === 'healthmug');
