@@ -864,7 +864,8 @@ h2 {
 
 /* ---------- 24. Mobile App Home (Ship ki reference image jaisa) ---------- */
 .app-quick-tiles,
-.hero-app-tagline {
+.hero-app-tagline,
+.hero-mobile-visual {
   display: none;
 }
 
@@ -924,6 +925,14 @@ h2 {
     font-weight: 600;
     color: #54677f;
     margin-top: 7px;
+  }
+  .hero-mobile-visual {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    margin-top: 14px;
+    border: 1px solid #d8e7fc;
   }
   .hero-feature-inline {
     display: none !important;
