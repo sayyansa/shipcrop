@@ -5936,6 +5936,37 @@ class ShipCropApp {
     });
   }
 
+  // Login/logout (auth-changed) par chala jata hai: platform tabs/cards ki
+  // active haalat ko current selection se dobara sync karo. Ye method pehle
+  // exist hi nahi karta tha — har login par 'updateActivePlatformDisplay is
+  // not a function' TypeError aata tha (Ship ki report, 2026-12-09).
+  // NOTE: Ye sirf display sync hai — selection ya Settings & Activity ki
+  // koi bhi setting isse BADLEGI NAHI.
+  updateActivePlatformDisplay() {
+    const platformId = this.selectedPlatformId;
+    if (this.platformTabs) {
+      this.platformTabs.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.platform === platformId);
+      });
+    }
+    if (this.platformCards) {
+      this.platformCards.forEach(card => {
+        const isAct = (card.dataset.platform === platformId);
+        card.classList.toggle('active', isAct);
+        const actionSpan = card.querySelector('.btn-ecom-action');
+        if (actionSpan) {
+          const actionText = (card.dataset.platform === 'auto')
+            ? (isAct ? 'Active Mode' : 'Select Mode')
+            : (isAct ? 'Active Platform' : 'Select Platform');
+          actionSpan.innerHTML = `<span>${actionText}</span><span class="ecom-action-arrow">${isAct ? '✓' : '→'}</span>`;
+        }
+      });
+    }
+    if (this.platformSelect) {
+      this.platformSelect.value = platformId;
+    }
+  }
+
   selectPlatform(platformId, shouldReset = true) {
     if ((platformId === 'auto' || platformId === 'multi') && !ShipCropApp.isMultiPlatformAllowedUser()) {
       platformId = 'flipkart';
