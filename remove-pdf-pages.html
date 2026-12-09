@@ -87,7 +87,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="css/style.css?v=20261209_thumbs2.0.0">
-  <link rel="stylesheet" href="css/tools.css?v=20261209_multi7">
+  <link rel="stylesheet" href="css/tools.css?v=20261209_multi8">
   
   <!-- Vendor Libraries -->
   <script src="vendor/pdf-lib.min.js?v=20261127_v3.0.0"></script>
@@ -991,7 +991,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                   <span>Auto Detect</span>
                 </button>
+                <button type="button" class="crop-tool-pill-btn" id="btnCropTapMode" title="Page par do corner tap/click karke crop area banao">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"></circle></svg>
+                  <span>Tap Mode</span>
+                </button>
               </div>
+              <div class="crop-tap-hint" id="cropTapHint" style="display: none;"></div>
             </div>
 
             <!-- 3. ASPECT RATIO (FREE, 4×6, A4) -->
@@ -1046,6 +1051,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <span class="crop-range-badge" id="cropRangeCountBadge">0 pages</span>
               </div>
               <div class="crop-scope-hint-text" id="cropPageSelectionSummary">All pages will be cropped to these exact dimensions</div>
+            </div>
+
+            <!-- 5. OUTPUT — kai PDFs hon to har file alag ya ek merged -->
+            <div class="crop-sidebar-card">
+              <div class="crop-sidebar-title">
+                <div class="crop-title-with-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  <span>Output — Kai PDFs Hon To</span>
+                </div>
+              </div>
+              <div class="crop-scope-options-group">
+                <label class="crop-scope-pill-label">
+                  <input type="radio" name="cropOutputMode" value="merged" id="cropOutputMergedMode" checked>
+                  <span class="crop-scope-pill-text">Ek Merged PDF</span>
+                </label>
+                <label class="crop-scope-pill-label">
+                  <input type="radio" name="cropOutputMode" value="perfile" id="cropOutputPerFileMode">
+                  <span class="crop-scope-pill-text">Har PDF Alag (ZIP)</span>
+                </label>
+              </div>
+              <div class="crop-scope-hint-text" id="cropOutputHint">Sab files ke pages ek hi PDF mein milenge.</div>
             </div>
 
           </div>
@@ -2113,7 +2139,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Main Tools Logic Script -->
   <script src="js/tool-lock.js?v=20261127_v3.0.0"></script>
   <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
-  <script src="js/tools.js?v=20261209_multi7"></script>
+  <script src="js/tools.js?v=20261209_multi8"></script>
   <script>
     function applyToolsPageSettings(settings) {
       if (!settings) return;

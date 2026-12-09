@@ -1786,6 +1786,32 @@
         this.rotateCurrentPage();
       });
 
+      // Tap Mode (Ship, 2026-12-09): cursor click / mobile tap se 2 corner
+      // select karke crop box banta hai — handles ghaseetna zaroori nahi.
+      this.tapMode = false;
+      this.tapPoints = [];
+      this.btnTapMode = document.getElementById('btnCropTapMode');
+      this.tapHint = document.getElementById('cropTapHint');
+      this.btnTapMode?.addEventListener('click', () => this.toggleTapMode());
+      this.canvasWrapper?.addEventListener('pointerdown', (e) => this.handleTapPoint(e), true);
+
+      // Output mode (Ship, 2026-12-09): kai PDFs hon to har file ki alag
+      // cropped PDF (ZIP mein) ya sab ek merged PDF — user ka option.
+      this.outputMode = 'merged';
+      this.outputMergedModeRadio = document.getElementById('cropOutputMergedMode');
+      this.outputPerFileRadio = document.getElementById('cropOutputPerFileMode');
+      this.outputHint = document.getElementById('cropOutputHint');
+      const applyOutputMode = (m) => {
+        this.outputMode = m;
+        if (this.outputHint) {
+          this.outputHint.textContent = m === 'perfile'
+            ? 'Har file ki apni cropped PDF banegi — sab ek ZIP mein milengi.'
+            : 'Sab files ke pages ek hi PDF mein milenge.';
+        }
+      };
+      this.outputMergedModeRadio?.addEventListener('change', () => { if (this.outputMergedModeRadio.checked) applyOutputMode('merged'); });
+      this.outputPerFileRadio?.addEventListener('change', () => { if (this.outputPerFileRadio.checked) applyOutputMode('perfile'); });
+
       // 3. Fine-Tune Position & Unit Switcher
       Object.entries(this.unitButtons).forEach(([unitKey, btn]) => {
         btn?.addEventListener('click', () => {
@@ -2047,6 +2073,75 @@
       }
       this.updateScopeDisplay();
       this.saveSettings();
+    }
+
+    toggleTapMode() {
+      this.tapMode = !this.tapMode;
+      this.tapPoints = [];
+      this.clearTapDots();
+      if (this.btnTapMode) {
+        this.btnTapMode.classList.toggle('primary-tint', this.tapMode);
+        this.btnTapMode.style.background = this.tapMode ? '#2563eb' : '';
+        this.btnTapMode.style.color = this.tapMode ? '#fff' : '';
+      }
+      if (this.tapHint) {
+        this.tapHint.style.display = this.tapMode ? 'block' : 'none';
+        if (this.tapHint) this.tapHint.textContent = 'Tap Mode ON — page par pehla corner tap/click karo, phir dusra corner. Box un do points ke beech ban jayega.';
+      }
+    }
+
+    clearTapDots() {
+      if (this.canvasWrapper) {
+        this.canvasWrapper.querySelectorAll('.crop-tap-dot').forEach(d => d.remove());
+      }
+    }
+
+    handleTapPoint(e) {
+      if (!this.tapMode || !this.baseCanvas || this.baseCanvas.width === 0) return;
+      // Tap mode mein drag shuru na ho — event yahin roko
+      e.preventDefault();
+      e.stopPropagation();
+
+      const rect = this.baseCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+
+      this.tapPoints.push({ x: nx, y: ny });
+
+      // Tap point par nishan (dot) dikhao
+      if (this.canvasWrapper) {
+        const dot = document.createElement('div');
+        dot.className = 'crop-tap-dot';
+        dot.style.left = (nx * 100) + '%';
+        dot.style.top = (ny * 100) + '%';
+        this.canvasWrapper.appendChild(dot);
+      }
+
+      if (this.tapPoints.length < 2) {
+        if (this.tapHint) this.tapHint.textContent = 'Pehla corner set ✓ — ab dusra corner tap/click karo.';
+        return;
+      }
+
+      const [p1, p2] = this.tapPoints;
+      const x = Math.min(p1.x, p2.x);
+      const y = Math.min(p1.y, p2.y);
+      const w = Math.abs(p2.x - p1.x);
+      const h = Math.abs(p2.y - p1.y);
+      this.tapPoints = [];
+      this.clearTapDots();
+
+      if (w < 0.02 || h < 0.02) {
+        if (this.tapHint) this.tapHint.textContent = 'Box bahut chhota ban raha tha — dobara do alag corner tap karo.';
+        return;
+      }
+
+      this.cropBox = { x, y, w, h };
+      this.enforceRatioIfNeeded();
+      this.updateSelectionBoxFromNormalized();
+      this.syncCropBoxToInputs();
+      this.saveSettings();
+      if (this.tapHint) this.tapHint.textContent = 'Crop box ban gaya ✓ — aur badalna ho to phir do corner tap karo, ya Tap Mode band karke handles se adjust karo.';
     }
 
     rotateCurrentPage() {
@@ -3129,6 +3224,8 @@
 
       try {
         const isSeparate = this.outputFormat === 'separate';
+        const isPerFile = (this.outputMode === 'perfile') && !isSeparate;
+        const perFileResults = [];
         const zip = isSeparate ? new JSZip() : null;
         const masterMergedDoc = !isSeparate ? await PDFLib.PDFDocument.create() : null;
 
@@ -3157,6 +3254,8 @@
           const { item, pageIndices } = job;
           const srcDoc = await PDFLib.PDFDocument.load(item.rawBytes.slice(), { ignoreEncryption: true });
           const baseName = (item.file?.name || 'document').replace(/\.pdf$/i, '');
+          let perFileDoc = null;
+          if (isPerFile) perFileDoc = await PDFLib.PDFDocument.create();
 
           for (const pageIdx of pageIndices) {
             completedPages++;
@@ -3226,6 +3325,18 @@
               singleDoc.addPage(copied);
               const singleBytes = await singleDoc.save();
               zip.file(`${baseName}_p${pageIdx + 1}_cropped.pdf`, singleBytes);
+            } else if (isPerFile) {
+              // Har file ki apni cropped PDF — usi file ke saare selected pages ek saath
+              const [copied] = await perFileDoc.copyPages(srcDoc, [pageIdx]);
+              copied.setMediaBox(safeX, safeY, safeW, safeH);
+              copied.setCropBox(safeX, safeY, safeW, safeH);
+              try { copied.setBleedBox(safeX, safeY, safeW, safeH); } catch(e) {}
+              try { copied.setTrimBox(safeX, safeY, safeW, safeH); } catch(e) {}
+              try { copied.setArtBox(safeX, safeY, safeW, safeH); } catch(e) {}
+              if (item.rotation) {
+                copied.setRotation(PDFLib.degrees(totalRotation));
+              }
+              perFileDoc.addPage(copied);
             } else {
               // Add to master merged doc
               const [copied] = await masterMergedDoc.copyPages(srcDoc, [pageIdx]);
@@ -3240,12 +3351,43 @@
               masterMergedDoc.addPage(copied);
             }
           }
+
+          if (isPerFile && perFileDoc) {
+            const fileBytes = await perFileDoc.save();
+            if (fileBytes && fileBytes.byteLength >= 100) {
+              perFileResults.push({ name: `${baseName}_cropped.pdf`, bytes: fileBytes });
+            }
+          }
         }
 
         this.setStatus('Finalizing package & download...', 95);
         await new Promise(r => setTimeout(r, 0));
 
-        if (isSeparate) {
+        if (isPerFile) {
+          if (perFileResults.length === 0) {
+            throw new Error('No cropped files were produced.');
+          }
+          if (perFileResults.length === 1) {
+            triggerDownload(perFileResults[0].bytes, perFileResults[0].name);
+          } else if (window.JSZip) {
+            const z = new JSZip();
+            const seenNames = {};
+            perFileResults.forEach(r => {
+              let n = r.name;
+              if (seenNames[n]) {
+                seenNames[n]++;
+                n = r.name.replace(/\.pdf$/i, '') + '_' + seenNames[n] + '.pdf';
+              } else {
+                seenNames[n] = 1;
+              }
+              z.file(n, r.bytes);
+            });
+            const zipBytes = await z.generateAsync({ type: 'uint8array' });
+            triggerDownload(zipBytes, 'shipcrop_cropped_pdfs.zip');
+          } else {
+            perFileResults.forEach(r => triggerDownload(r.bytes, r.name));
+          }
+        } else if (isSeparate) {
           const zipBytes = await zip.generateAsync({ type: 'uint8array' });
           if (!zipBytes || zipBytes.byteLength < 50) {
             throw new Error('ZIP generation produced empty file.');

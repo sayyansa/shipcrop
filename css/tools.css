@@ -7779,3 +7779,7 @@
    tag label/barcode ke upar aa jata tha. */
 .crop-page-indicator { display: inline-flex; align-items: baseline; gap: 5px; }
 #cropInfoTag { display: none !important; }
+
+/* Tap Mode dots + hint (Ship, 2026-12-09) */
+.crop-tap-dot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #2563eb; border: 2.5px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,.45); z-index: 30; pointer-events: none; }
+.crop-tap-hint { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 8px 10px; }
