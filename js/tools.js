@@ -2054,6 +2054,15 @@
       if (this.files[this.activeFileIndex]) {
         this.files[this.activeFileIndex].rotation = this.pageRotation;
       }
+      // Crop box bhi page ke saath ghumao (90° CW): warna box screen par wahi
+      // reh jata hai aur uska size badal jata hai — box content ke saath chale.
+      if (this.cropBox) {
+        const { x, y, w, h } = this.cropBox;
+        this.cropBox = { x: 1 - (y + h), y: x, w: h, h: w };
+        if (this.files[this.activeFileIndex]) {
+          this.files[this.activeFileIndex].cropBox = { ...this.cropBox };
+        }
+      }
       this.renderActivePage();
     }
 
