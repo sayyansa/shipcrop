@@ -3448,7 +3448,7 @@ class PDFEngine {
 
           const tableBottomY = overlay.tableBottomY || (491.0 * scaleY);
           const carrierTopY = overlay.carrierTopY || (442.0 * scaleY);
-          const safeTopY = tableBottomY - (0.5 * scaleY);
+          const safeTopY = tableBottomY - (2.0 * scaleY);
           const safeBottomY = carrierTopY + (2.0 * scaleY);
 
           const leftX = overlay.x || (151.0 * scaleX);
@@ -3471,22 +3471,24 @@ class PDFEngine {
             }
           }
 
-          const cbSize = Math.min(7.0, Math.max(5.6, fontSize * 0.85));
           const startY = safeTopY - (fontSize * 0.75);
 
-          // Clear white backing strictly in plain white area behind active rows
+          // Clear white backing strictly in plain white area behind active rows.
+          // Backing item box ki black border ko KABHI nahi kategi — uski top hamesha
+          // border se kam se kam 1.5 pt neeche rakhi hai (Ship, 2026-12-09: border erase ho rahi thi)
           const activeH = (N === 1) ? (fontSize + 2.5) : ((N - 1) * rowSpacing + fontSize + 2.5);
+          const backY = Math.max(safeBottomY, startY - (N - 1) * rowSpacing - 1.5);
+          const backTop = Math.min(backY + Math.min(availH, activeH), tableBottomY - (1.5 * scaleY));
           copiedPage.drawRectangle({
             x: leftX - 1.0,
-            y: Math.max(safeBottomY, startY - (N - 1) * rowSpacing - 1.5),
+            y: backY,
             width: (rightX - leftX) + 2.0,
-            height: Math.min(availH, activeH),
+            height: Math.max(0, backTop - backY),
             color: rgb(1, 1, 1)
           });
 
-          // Checkbox and text layout
-          const cbX = leftX;
-          const textX = cbX + cbSize + 3.5;
+          // Text layout — left wala chhota checkbox box hata diya (Ship, 2026-12-09)
+          const textX = leftX;
           const maxAllowedW = rightX - textX;
 
           const items = entries.map(ent => {
@@ -3511,7 +3513,6 @@ class PDFEngine {
           for (let i = 0; i < N; i++) {
             const it = items[i];
             const rowTextY = startY - (i * rowSpacing);
-            const rowCbY = rowTextY - (cbSize * 0.15);
 
             let lineText = it.fullLineText;
             if (fontBold.widthOfTextAtSize(lineText, fontSize) > maxAllowedW) {
@@ -3528,17 +3529,6 @@ class PDFEngine {
               }
               lineText = best;
             }
-
-            // Draw Checkbox Square
-            copiedPage.drawRectangle({
-              x: cbX,
-              y: rowCbY,
-              width: cbSize,
-              height: cbSize,
-              borderColor: rgb(0.2, 0.2, 0.2),
-              borderWidth: 0.8,
-              color: rgb(1, 1, 1)
-            });
 
             // Draw Text
             copiedPage.drawText(lineText, {
@@ -3588,9 +3578,7 @@ class PDFEngine {
           });
 
           // Dynamic compact equal spacing for unlimited multiple products
-          const cbSize = (N === 1) ? 7.0 : Math.min(7.0, Math.max(4.8, ((availH - 6.0) / N) * 0.65));
-          const cbX = leftX;
-          const textX = cbX + cbSize + 5.0;
+          const textX = leftX;
           const maxAllowedW = rightX - textX;
 
           let rowH, fontSize, startY;
@@ -3644,7 +3632,6 @@ class PDFEngine {
           for (let i = 0; i < drawN; i++) {
             const it = items[i];
             const rowTextY = startY - (i * rowH);
-            const rowCbY = (N === 1) ? (rowTextY + 1.0) : (rowTextY + (fontSize * 0.15));
 
             let lineText = it.fullLineText;
             if (fontBold.widthOfTextAtSize(lineText, fontSize) > maxAllowedW) {
@@ -3661,17 +3648,6 @@ class PDFEngine {
               }
               lineText = best;
             }
-
-            // Draw Checkbox Square
-            copiedPage.drawRectangle({
-              x: cbX,
-              y: rowCbY,
-              width: cbSize,
-              height: cbSize,
-              borderColor: rgb(0.2, 0.2, 0.2),
-              borderWidth: 1.0,
-              color: rgb(1, 1, 1)
-            });
 
             if (drawN > 1 && qtyColX) {
               // Draw SKU with consistent quantity column
@@ -4110,7 +4086,7 @@ class PDFEngine {
 
         const tableBottomPt = overlay.tableBottomY || (491.0 * scaleY);
         const carrierTopPt = overlay.carrierTopY || (442.0 * scaleY);
-        const safeTopPt = tableBottomPt - (0.5 * scaleY);
+        const safeTopPt = tableBottomPt - (2.0 * scaleY);
         const safeBottomPt = carrierTopPt + (2.0 * scaleY);
 
         const safeTopCanvasY = Math.round(((ph - safeTopPt) / ph - box.y) * sh);
@@ -4139,9 +4115,7 @@ class PDFEngine {
         }
 
         const fSizePx = Math.max(8, Math.round(fSizePt * scaleFactor));
-        const cbSizePt = Math.min(7.0, Math.max(5.6, fSizePt * 0.85));
-        const cbCanvasSize = Math.max(4, Math.round(cbSizePt * scaleFactor));
-        const textCanvasX = leftCanvasX + cbCanvasSize + Math.round(3.5 * scaleFactor);
+        const textCanvasX = leftCanvasX;
         const maxAllowedW = rightCanvasX - textCanvasX;
 
         // Clean white backing strictly behind active rows
@@ -4176,7 +4150,6 @@ class PDFEngine {
         for (let i = 0; i < N; i++) {
           const it = items[i];
           const lineY = safeTopCanvasY + Math.round(i * rowSpacingPx);
-          const cbCanvasY = lineY + Math.max(0, Math.round((fSizePx - cbCanvasSize) / 2));
 
           let lineText = it.fullLineText;
           if (ctx.measureText(lineText).width > maxAllowedW) {
@@ -4194,14 +4167,7 @@ class PDFEngine {
             lineText = best;
           }
 
-          // Draw Checkbox Square
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(leftCanvasX, cbCanvasY, cbCanvasSize, cbCanvasSize);
-          ctx.strokeStyle = '#333333';
-          ctx.lineWidth = 1.0;
-          ctx.strokeRect(leftCanvasX, cbCanvasY, cbCanvasSize, cbCanvasSize);
-
-          // Draw Text
+          // Draw Text — left wala chhota checkbox box hata diya (Ship, 2026-12-09)
           ctx.fillStyle = '#000000';
           ctx.textAlign = 'left';
           ctx.fillText(lineText, textCanvasX, lineY);
@@ -4256,9 +4222,7 @@ class PDFEngine {
         }
 
         const fSizePx = Math.max(6, Math.round(fSizePt * scaleFactor));
-        const cbSizePt = (N === 1) ? 8.5 : Math.min(8.5, Math.max(5.5, (((availH - 8.0) / N) / scaleFactor) * 0.65));
-        const cbCanvasSize = Math.max(6, Math.round(cbSizePt * scaleFactor));
-        const textCanvasX = leftX + cbCanvasSize + Math.round(6.0 * scaleFactor);
+        const textCanvasX = leftX;
         const maxAllowedW = rightX - textCanvasX;
 
         ctx.font = `bold ${fSizePx}px Arial, sans-serif`;
@@ -4297,7 +4261,6 @@ class PDFEngine {
         for (let i = 0; i < drawN; i++) {
           const it = items[i];
           const lineY = (N === 1) ? (topY + Math.round(2.0 * scaleFactor)) : (topY + (i * rowH));
-          const cbCanvasY = Math.round(lineY + (fSizePx * 0.1));
 
           let lineText = it.fullLineText;
           if (ctx.measureText(lineText).width > maxAllowedW) {
@@ -4314,13 +4277,6 @@ class PDFEngine {
             }
             lineText = best;
           }
-
-          // Draw Checkbox Square
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(leftX, cbCanvasY, cbCanvasSize, cbCanvasSize);
-          ctx.strokeStyle = '#333333';
-          ctx.lineWidth = 1.0;
-          ctx.strokeRect(leftX, cbCanvasY, cbCanvasSize, cbCanvasSize);
 
           ctx.fillStyle = '#000000';
           ctx.textAlign = 'left';
