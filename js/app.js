@@ -7646,8 +7646,19 @@ class ShipCropApp {
       const mergeOn = this.optMergeFiles ? this.optMergeFiles.checked : (localStorage.getItem("shipcrop_opt_merge_files") !== "false");
       const distinctBuffers = [...new Set(this.pagesData.map(p => p.rawBuffer).filter(Boolean))];
       // TEMP DEBUG (2026-12-09): Merge OFF par ZIP kyun nahi banta — asal wajah
+      // (alert automation mein auto-dismiss ho jata hai, isliye values ek
+      // visible div mein daal rahe hain jo retention screen par dikhega)
       try {
-        alert(`MERGE-DEBUG | mergeOn=${mergeOn} | optEl=${this.optMergeFiles ? ('checked=' + this.optMergeFiles.checked + ', connected=' + this.optMergeFiles.isConnected) : 'null'} | saved=${localStorage.getItem('shipcrop_opt_merge_files')} | distinctBuffers=${distinctBuffers.length} | pages=${this.pagesData.length} | JSZip=${typeof JSZip}`);
+        const dbgInfo = `MERGE-DEBUG | mergeOn=${mergeOn} | optEl=${this.optMergeFiles ? ('checked=' + this.optMergeFiles.checked + ', connected=' + this.optMergeFiles.isConnected) : 'null'} | saved=${localStorage.getItem('shipcrop_opt_merge_files')} | distinctBuffers=${distinctBuffers.length} | pages=${this.pagesData.length} | JSZip=${typeof JSZip} | bufSizes=${this.pagesData.map(p => (p.rawBuffer ? p.rawBuffer.byteLength : 'none')).join(',')} | files=${this.pagesData.map(p => p.sourceFileName || '?').join(',')}`;
+        window.__mergeDebugInfo = dbgInfo;
+        const dbgDiv = document.createElement('div');
+        dbgDiv.id = 'mergeDebugBox';
+        dbgDiv.style.cssText = 'margin:16px auto;max-width:700px;padding:12px;background:#fef3c7;border:2px solid #f59e0b;border-radius:8px;font-size:13px;color:#92400e;word-break:break-all;';
+        dbgDiv.textContent = dbgInfo;
+        setTimeout(() => {
+          const host = document.getElementById('retentionSection') || document.body;
+          host.appendChild(dbgDiv);
+        }, 300);
       } catch (dbgErr) {}
 
       // Determine proper filename
