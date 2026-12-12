@@ -177,22 +177,11 @@
       }
     }
 
-    function toggleDropdown(e) {
-      if (window.innerWidth <= 768) return; // handled by mobile drawer
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-      const isOpen = dropdownItem.classList.contains('is-open') || dropdownItem.classList.contains('open');
-      if (isOpen) {
-        closeDropdown();
-      } else {
-        openDropdown();
-      }
-    }
-
-    // Click toggle on trigger
-    trigger.addEventListener('click', toggleDropdown);
+    // Click on PDF Tools navigates to tools.html (Ship 2026-12-13);
+    // the mega dropdown opens on hover only.
+    trigger.addEventListener('click', function () {
+      closeDropdown();
+    });
 
     // Mouseenter / Mouseleave with grace period
     dropdownItem.addEventListener('mouseenter', function () {
