@@ -23,6 +23,7 @@
     const toolsLink = document.getElementById('navToolsDropdown') || document.querySelector('.site-header .nav-links a[href*="tools"]');
     const shipLink = document.querySelector('.site-header .nav-links .nav-ecommerce-highlight, .site-header .nav-links a[href*="ecommerceSection"]');
     const trackingLink = document.querySelector('.site-header .nav-links a[href*="tracking"]');
+    const orderflowLink = document.querySelector('.site-header .nav-links > li > a[href="orderflow.html"]');
     const contactLink = document.querySelector('.site-header .nav-links a[href*="contact"]');
 
     if (key === 'home' && homeLink) {
@@ -33,6 +34,8 @@
       shipLink.classList.add('active', 'nav-pill-active');
     } else if (key === 'tracking' && trackingLink) {
       trackingLink.classList.add('active', 'nav-pill-active');
+    } else if (key === 'orderflow' && orderflowLink) {
+      orderflowLink.classList.add('active', 'nav-pill-active');
     } else if (key === 'contact' && contactLink) {
       contactLink.classList.add('active', 'nav-pill-active');
     }
@@ -55,10 +58,8 @@
 
     if (key === 'home' && mobHome) mobHome.classList.add('active-page');
     else if (key === 'tracking' && mobTrack) mobTrack.classList.add('active-page');
-    else if (key === 'tools') {
-      if (file === 'orderflow' && mobOF) mobOF.classList.add('active-page');
-      else if (mobTools) mobTools.classList.add('active-page');
-    } else if (key === 'shipping' && mobShip) mobShip.classList.add('active-page');
+    else if (key === 'orderflow' && mobOF) mobOF.classList.add('active-page');
+    else if (key === 'tools' && mobTools) mobTools.classList.add('active-page'); else if (key === 'shipping' && mobShip) mobShip.classList.add('active-page');
     else if (key === 'contact' && mobContact) mobContact.classList.add('active-page');
   }
 
@@ -82,6 +83,8 @@
       }
     } else if (file === 'tracking') {
       activeKey = 'tracking';
+    } else if (file === 'orderflow') {
+      activeKey = 'orderflow';
     } else if (
       file.includes('amazon') ||
       file.includes('flipkart') ||
@@ -93,7 +96,6 @@
       activeKey = 'shipping';
     } else if (
       file === 'tools' ||
-      file === 'orderflow' ||
       file.includes('merge') ||
       file.includes('split') ||
       file.includes('compress') ||
