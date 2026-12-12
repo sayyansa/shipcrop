@@ -1,0 +1,90 @@
+/* ShipCrop — ShipMozo Order Tracking (Ship 2026-12-13: sirf ShipMozo tracking, proper functional) */
+.smz-wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; }
+.smz-hero { text-align: center; padding: 34px 0 8px; }
+.smz-badge { display: inline-block; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-size: .74rem; font-weight: 800; letter-spacing: .04em; padding: 5px 12px; border-radius: 999px; text-transform: uppercase; }
+.smz-hero h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 800; color: #0f172a; margin: 14px 0 8px; letter-spacing: -0.02em; }
+.smz-hero h1 .smz-blue { color: #2563eb; }
+.smz-hero p { color: #475569; font-size: .98rem; max-width: 560px; margin: 0 auto; line-height: 1.55; }
+
+.smz-card { background: #fff; border: 1.5px solid #dbeafe; border-radius: 16px; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08); padding: 22px; margin: 26px 0 14px; }
+.smz-form { display: flex; gap: 10px; }
+.smz-input { flex: 1 1 auto; min-width: 0; padding: 14px 16px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 1rem; font-weight: 600; letter-spacing: .02em; color: #0f172a; background: #f8fafc; outline: none; transition: border-color .15s, background .15s; }
+.smz-input:focus { border-color: #2563eb; background: #fff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+.smz-btn { flex: 0 0 auto; background: #2563eb; color: #fff; border: none; padding: 14px 28px; border-radius: 12px; font-size: 1rem; font-weight: 800; cursor: pointer; min-height: 52px; transition: background .15s; }
+.smz-btn:hover { background: #1d4ed8; }
+.smz-btn:disabled { background: #93c5fd; cursor: wait; }
+.smz-hint { font-size: .8rem; color: #64748b; margin-top: 10px; text-align: center; }
+.smz-recent { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.smz-recent span { font-size: .78rem; font-weight: 700; color: #64748b; }
+.smz-chip { background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; font-size: .8rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.smz-chip:hover { background: #dbeafe; }
+
+.smz-loading { text-align: center; padding: 34px 16px; color: #334155; font-weight: 700; }
+.smz-spinner { width: 38px; height: 38px; margin: 0 auto 14px; border-radius: 50%; border: 4px solid #dbeafe; border-top-color: #2563eb; animation: smz-spin .8s linear infinite; }
+@keyframes smz-spin { to { transform: rotate(360deg); } }
+
+.smz-result { background: #fff; border: 1.5px solid #dbeafe; border-radius: 16px; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08); padding: 22px; margin: 14px 0; }
+.smz-result-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start; }
+.smz-status { display: inline-block; font-size: .82rem; font-weight: 800; padding: 7px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: .03em; }
+.smz-status.green { background: #dcfce7; color: #166534; }
+.smz-status.blue { background: #dbeafe; color: #1e40af; }
+.smz-status.indigo { background: #e0e7ff; color: #3730a3; }
+.smz-status.orange { background: #ffedd5; color: #9a3412; }
+.smz-status.red { background: #fee2e2; color: #991b1b; }
+.smz-status.grey { background: #e2e8f0; color: #334155; }
+.smz-awb { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-top: 10px; word-break: break-all; }
+.smz-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 6px; }
+.smz-meta div { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; }
+.smz-meta small { display: block; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #64748b; margin-bottom: 4px; }
+.smz-meta strong { font-size: .92rem; color: #0f172a; word-break: break-word; }
+
+.smz-steps { display: flex; margin: 24px 0 6px; }
+.smz-step { flex: 1; text-align: center; position: relative; padding-top: 22px; font-size: .7rem; font-weight: 700; color: #94a3b8; line-height: 1.3; }
+.smz-step::before { content: ""; position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 13px; height: 13px; border-radius: 50%; background: #e2e8f0; border: 2px solid #fff; box-shadow: 0 0 0 2px #e2e8f0; z-index: 1; }
+.smz-step::after { content: ""; position: absolute; top: 10px; left: -50%; width: 100%; height: 3px; background: #e2e8f0; }
+.smz-step:first-child::after { display: none; }
+.smz-step.done { color: #166534; }
+.smz-step.done::before { background: #16a34a; box-shadow: 0 0 0 2px #bbf7d0; }
+.smz-step.done::after { background: #16a34a; }
+.smz-step.now { color: #1d4ed8; }
+.smz-step.now::before { background: #2563eb; box-shadow: 0 0 0 4px #bfdbfe; }
+.smz-step.now::after { background: #16a34a; }
+
+.smz-timeline { margin: 20px 0 4px; border-top: 1px solid #e2e8f0; padding-top: 18px; }
+.smz-timeline h3 { font-size: .95rem; font-weight: 800; color: #0f172a; margin: 0 0 14px; }
+.smz-scan { position: relative; padding: 0 0 18px 26px; }
+.smz-scan::before { content: ""; position: absolute; left: 6px; top: 16px; bottom: -2px; width: 2px; background: #e2e8f0; }
+.smz-scan:last-child::before { display: none; }
+.smz-scan::after { content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #cbd5e1; border: 2.5px solid #fff; box-shadow: 0 0 0 2px #e2e8f0; }
+.smz-scan.latest::after { background: #2563eb; box-shadow: 0 0 0 3px #bfdbfe; }
+.smz-scan-status { font-weight: 800; color: #0f172a; font-size: .92rem; line-height: 1.4; }
+.smz-scan-loc { color: #475569; font-size: .85rem; margin-top: 2px; }
+.smz-scan-time { color: #94a3b8; font-size: .78rem; font-weight: 600; margin-top: 2px; }
+
+.smz-official { display: inline-block; margin-top: 16px; background: #fff; border: 1.5px solid #2563eb; color: #2563eb; font-weight: 800; font-size: .88rem; padding: 11px 20px; border-radius: 11px; text-decoration: none; }
+.smz-official:hover { background: #eff6ff; }
+
+.smz-error { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 16px; padding: 22px; margin: 14px 0; text-align: center; }
+.smz-error h3 { color: #9a3412; font-size: 1.02rem; margin: 0 0 8px; }
+.smz-error p { color: #7c2d12; font-size: .9rem; line-height: 1.55; margin: 0 auto; max-width: 480px; }
+
+.smz-how { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 30px 0 8px; }
+.smz-how div { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; }
+.smz-how b { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; background: #2563eb; color: #fff; border-radius: 50%; font-size: .85rem; margin-bottom: 10px; }
+.smz-how h3 { font-size: .95rem; font-weight: 800; color: #0f172a; margin: 0 0 6px; }
+.smz-how p { font-size: .86rem; color: #475569; line-height: 1.55; margin: 0; }
+
+.smz-faq { margin: 36px 0 10px; }
+.smz-faq h2 { font-size: 1.35rem; font-weight: 800; color: #0f172a; margin: 0 0 16px; }
+.smz-faq details { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px 18px; margin-bottom: 10px; }
+.smz-faq summary { font-weight: 800; color: #0f172a; cursor: pointer; font-size: .94rem; }
+.smz-faq details p { color: #475569; font-size: .89rem; line-height: 1.6; margin: 10px 0 2px; }
+
+@media (max-width: 640px) {
+  .smz-card, .smz-result { padding: 16px; border-radius: 14px; }
+  .smz-form { flex-direction: column; }
+  .smz-btn { width: 100%; }
+  .smz-input { font-size: 16px; }
+  .smz-step { font-size: .62rem; }
+  .smz-hero { padding-top: 22px; }
+}

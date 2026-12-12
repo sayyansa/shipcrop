@@ -157,15 +157,29 @@ function shipcrop_query_shipmozo_live($awb) {
     }
 
     $url = "https://webparex.in/public/api/customer/btp/track-order?tracking_number=" . urlencode($cleanAwb);
-    $ch = curl_init($url);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 10);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-    curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0 Safari/537.36');
-    curl_setopt($ch, CURLOPT_HTTPHEADER, ['Accept: application/json, text/plain, */*']);
-    $resp = curl_exec($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
+    $resp = null;
+    $httpCode = 0;
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0 Safari/537.36');
+        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Accept: application/json, text/plain, */*']);
+        $resp = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+    } else {
+        $ctx = stream_context_create(['http' => [
+            'timeout' => 10,
+            'ignore_errors' => true,
+            'header' => "Accept: application/json, text/plain, */*\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0 Safari/537.36\r\n"
+        ]]);
+        $resp = @file_get_contents($url, false, $ctx);
+        if ($resp !== false && !empty($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
+            $httpCode = intval($m[1]);
+        }
+    }
 
     if ($httpCode === 200 && $resp) {
         $json = json_decode($resp, true);
@@ -198,8 +212,16 @@ function shipcrop_query_shipmozo_live($awb) {
             }
 
             $scans = [];
-            if (!empty($item['scans']) && is_array($item['scans'])) {
-                foreach ($item['scans'] as $s) {
+            $rawScans = [];
+            if (!empty($item['scan']) && is_array($item['scan'])) {
+                $rawScans = $item['scan'];
+            } elseif (!empty($item['scans']) && is_array($item['scans'])) {
+                $rawScans = $item['scans'];
+            } elseif (!empty($item['brief_details']) && is_array($item['brief_details'])) {
+                $rawScans = array_reverse($item['brief_details']);
+            }
+            if (!empty($rawScans)) {
+                foreach ($rawScans as $s) {
                     $scans[] = [
                         'date' => $s['date'] ?? '',
                         'time' => $s['time'] ?? '',
@@ -218,6 +240,9 @@ function shipcrop_query_shipmozo_live($awb) {
                 'platform' => 'Shipmozo',
                 'orderId' => $orderId,
                 'status' => $status,
+                'rawStatus' => $item['current_status'] ?? '',
+                'orderCancelled' => $isCancelled,
+                'expectedDeliveryDate' => $item['expected_delivery_date'] ?? '',
                 'isLive' => true,
                 'scans' => $scans,
                 'trackingUrl' => "https://panel.shipmozo.com/track-order?awb=" . urlencode($cleanAwb),
