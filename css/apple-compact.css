@@ -26,14 +26,15 @@ body {
   font-size: 14.5px;
   line-height: 1.5;
   color: var(--sc-text);
-  /* Background design (Ship 2026-12-12): white zyada, halki neeli roshni upar + bareek dot pattern */
+  /* Blue & white theme background (Ship 2026-12-13): safed base, upar neeli roshni ki lehar + neele dots */
   background-color: #ffffff;
   background-image:
-    radial-gradient(640px 340px at 10% -80px, rgba(37, 99, 235, 0.08), rgba(37, 99, 235, 0) 65%),
-    radial-gradient(580px 320px at 90% -60px, rgba(14, 165, 233, 0.07), rgba(14, 165, 233, 0) 65%),
-    radial-gradient(rgba(15, 23, 42, 0.06) 1px, rgba(15, 23, 42, 0) 1.4px);
-  background-size: auto, auto, 22px 22px;
-  background-repeat: no-repeat, no-repeat, repeat;
+    radial-gradient(720px 380px at 8% -100px, rgba(37, 99, 235, 0.16), rgba(37, 99, 235, 0) 65%),
+    radial-gradient(660px 360px at 92% -80px, rgba(14, 165, 233, 0.14), rgba(14, 165, 233, 0) 65%),
+    linear-gradient(180deg, rgba(219, 234, 254, 0.55) 0, rgba(239, 246, 255, 0.25) 340px, rgba(255, 255, 255, 0) 620px),
+    radial-gradient(rgba(37, 99, 235, 0.10) 1.2px, rgba(37, 99, 235, 0) 1.6px);
+  background-size: auto, auto, auto, 22px 22px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
   padding-top: 56px; /* compact header (56px) ka offset — purana 72px tha */
   overflow-x: clip;
 }
