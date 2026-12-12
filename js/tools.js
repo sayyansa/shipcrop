@@ -187,10 +187,6 @@
       this.hubCards.forEach((card) => {
         card.addEventListener('click', (e) => {
           const tool = card.getAttribute('data-tool');
-          if (tool === 'tracking') {
-            // Direct navigation to Tracking Center portal
-            return;
-          }
           e.preventDefault();
           if (tool) {
             this.switchTab(tool, true);
@@ -250,10 +246,6 @@
         initialTool = 'orderflow';
       }
 
-      if (initialTool === 'tracking') {
-        window.location.href = 'tracking.html';
-        return;
-      }
       if (initialTool === 'pdf-to-img') initialTool = 'pdf2img';
       if (initialTool === 'img-to-pdf') initialTool = 'img2pdf';
       if (!this.panels[initialTool] && initialTool !== 'overview') {

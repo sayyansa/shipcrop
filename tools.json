@@ -1,15 +1,5 @@
 [
   {
-    "id": "tracking",
-    "name": "Tracking Center",
-    "badge": "TR",
-    "badgeBg": "#EFF6FF",
-    "badgeColor": "#2563EB",
-    "description": "Track Shiprocket & Shipmozo shipments with AWB extraction",
-    "route": "tracking.html",
-    "status": "active"
-  },
-  {
     "id": "orderflow",
     "name": "OrderFlow",
     "badge": "OF",
