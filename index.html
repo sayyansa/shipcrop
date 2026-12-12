@@ -79,6 +79,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://shipcrop.com/#organization",
+        "name": "ShipCrop",
+        "url": "https://shipcrop.com/",
+        "logo": "https://shipcrop.com/assets/shipcrop-logo.jpg",
+        "email": "support@shipcrop.com",
+        "description": "ShipCrop is a free in-browser shipping label PDF cropper and 4x6 thermal label formatter for Indian e-commerce sellers on Amazon, Flipkart, Meesho, and Healthmug.",
+        "founder": {
+          "@type": "Person",
+          "@id": "https://shipcrop.com/#founder",
+          "name": "Sayyan",
+          "alternateName": "Sayyan SA",
+          "jobTitle": "Founder",
+          "description": "Indian e-commerce seller, AI developer and web designer. Founder of ShipCrop.",
+          "url": "https://sayyan.in/",
+          "sameAs": [
+            "https://www.instagram.com/sayyan.in/",
+            "https://sayyan.in/",
+            "https://github.com/sayyansa"
+          ]
+        },
+        "sameAs": [
+          "https://www.instagram.com/shipcrop/"
+        ]
+      },
+      {
         "@type": "HowTo",
         "@id": "https://shipcrop.com/#howto",
         "name": "How to Crop Shipping Labels to 4x6 Thermal Format Online",
@@ -121,6 +147,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         "@type": "SoftwareApplication",
         "@id": "https://shipcrop.com/#webapp",
         "name": "ShipCrop",
+        "author": { "@id": "https://shipcrop.com/#organization" },
         "url": "https://shipcrop.com/",
         "description": "Free in-browser shipping label PDF cropper and 4&times;6 thermal label formatter for Amazon, Flipkart, Meesho, and Healthmug.",
         "applicationCategory": "BusinessApplication",
@@ -146,6 +173,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         "@id": "https://shipcrop.com/#website",
         "url": "https://shipcrop.com/",
         "name": "ShipCrop",
+        "publisher": { "@id": "https://shipcrop.com/#organization" },
         "description": "Free Shipping Label PDF Cropper & 4&times;6 Thermal Label Formatter for E-Commerce Sellers"
       },
       {
@@ -1962,7 +1990,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 ShipCrop.com. All rights reserved.</div>
+        <div>&copy; 2026 ShipCrop.com. All rights reserved. Founded by Sayyan.</div>
         <div class="footer-contact-actions" style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
           <a href="mailto:support@shipcrop.com" class="footer-contact-link" title="Email ShipCrop Support" style="display: inline-flex; align-items: center; gap: 7px; color: #475569; text-decoration: none; font-size: 13.5px; font-weight: 600;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
