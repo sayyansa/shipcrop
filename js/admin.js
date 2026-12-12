@@ -2140,7 +2140,7 @@ async function deleteFile(filename) {
 async function copyFileUrl(url) {
   try {
     await navigator.clipboard.writeText(url);
-    showToast('Link Copied! Ab ise Site Settings ya website par paste kar sakte hain.', 'success');
+    showToast('Link copied! You can now paste it in Site Settings or anywhere on the website.', 'success');
   } catch {
     showToast('Could not copy URL — please copy manually: ' + url, 'warning');
   }

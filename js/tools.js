@@ -1805,8 +1805,8 @@
         this.outputMode = m;
         if (this.outputHint) {
           this.outputHint.textContent = m === 'perfile'
-            ? 'Har file ki apni cropped PDF banegi — sab ek ZIP mein milengi.'
-            : 'Sab files ke pages ek hi PDF mein milenge.';
+            ? 'Each file will get its own cropped PDF, and all of them will be downloaded together in one ZIP file.'
+            : 'All pages from all files will be combined into a single PDF.';
         }
       };
       this.outputMergedModeRadio?.addEventListener('change', () => { if (this.outputMergedModeRadio.checked) applyOutputMode('merged'); });
@@ -2086,7 +2086,7 @@
       }
       if (this.tapHint) {
         this.tapHint.style.display = this.tapMode ? 'block' : 'none';
-        if (this.tapHint) this.tapHint.textContent = 'Tap Mode ON — page par pehla corner tap/click karo, phir dusra corner. Box un do points ke beech ban jayega.';
+        if (this.tapHint) this.tapHint.textContent = 'Tap Mode is ON — tap or click the first corner on the page, then the second corner. The crop box will be created between those two points.';
       }
     }
 
@@ -2119,7 +2119,7 @@
       }
 
       if (this.tapPoints.length < 2) {
-        if (this.tapHint) this.tapHint.textContent = 'Pehla corner set ✓ — ab dusra corner tap/click karo.';
+        if (this.tapHint) this.tapHint.textContent = 'First corner set ✓ — now tap or click the second corner.';
         return;
       }
 
@@ -2132,7 +2132,7 @@
       this.clearTapDots();
 
       if (w < 0.02 || h < 0.02) {
-        if (this.tapHint) this.tapHint.textContent = 'Box bahut chhota ban raha tha — dobara do alag corner tap karo.';
+        if (this.tapHint) this.tapHint.textContent = 'That box was too small — please tap two corners that are further apart.';
         return;
       }
 
@@ -2141,7 +2141,7 @@
       this.updateSelectionBoxFromNormalized();
       this.syncCropBoxToInputs();
       this.saveSettings();
-      if (this.tapHint) this.tapHint.textContent = 'Crop box ban gaya ✓ — aur badalna ho to phir do corner tap karo, ya Tap Mode band karke handles se adjust karo.';
+      if (this.tapHint) this.tapHint.textContent = 'Crop box created ✓ — to change it, tap two corners again, or turn off Tap Mode and adjust it with the handles.';
     }
 
     rotateCurrentPage() {
@@ -3958,7 +3958,7 @@
         }
         // Banner ka text yahan save karo — finally mein updateThumbnailsSelection
         // use chhupa deta hai, isliye wahan dobara dikhana padega
-        this.lastDeleteMsg = `✅ <strong>${removedCount} page${removedCount > 1 ? 's' : ''} deleted.</strong> ${this.totalPages} page${this.totalPages > 1 ? 's' : ''} remain — aur delete karna ho to pages select karke phir Delete dabao, ya neeche <strong>Download PDF</strong> dabakar file le lo.`;
+        this.lastDeleteMsg = `✅ <strong>${removedCount} page${removedCount > 1 ? 's' : ''} deleted.</strong> ${this.totalPages} page${this.totalPages > 1 ? 's' : ''} remain. To delete more, select the pages and press Delete again, or press <strong>Download PDF</strong> below to save your file.`;
       } catch (err) {
         console.error('Page delete error:', err);
         alert('Error deleting pages: ' + err.message);

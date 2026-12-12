@@ -1890,7 +1890,7 @@ class LabelDetector {
           return zoneRects.some(r => ix >= r.x0 && ix <= r.x1 && iy >= r.y0 && iy <= r.y1);
         });
         if (intruder) {
-          smallBox.skuPlacementWarning = 'SKU zone mein pehle se text hai — chhote label par SKU nahi chhapa.';
+          smallBox.skuPlacementWarning = 'The SKU area already has text on it, so the SKU was not printed on the small label.';
           smallBox.skuPlacementSkipped = true;
           smallBox.overlayText = null;
         } else {
@@ -7689,7 +7689,7 @@ class ShipCropApp {
     if (!entries) {
       sec.style.display = 'block';
       sec.innerHTML = headHtml +
-        '<div class="sku-ed-note">Is page par ShipCrop khud SKU line nahi lagata — SKU is label par pehle se printed hai, isliye yahan se usey badla nahi ja sakta. Ye editor sirf un pages ke liye hai jahan SKU line ShipCrop auto-fill karta hai (Healthmug / Amazon ATS).</div>';
+        '<div class="sku-ed-note">ShipCrop does not add the SKU line on this page — the SKU is already printed on this label, so it cannot be changed here. This editor only works on pages where ShipCrop fills in the SKU line automatically (Healthmug / Amazon ATS).</div>';
       this._skuDraft = null;
       this._skuDraftPage = this.currentPageIndex;
       return;
@@ -7706,28 +7706,28 @@ class ShipCropApp {
       if (e.productName && e.productName.trim() && e.productName.trim().toLowerCase() !== (e.sku || '').trim().toLowerCase()) {
         rowsHtml += '<div class="sku-ed-row sku-ed-prodrow">' +
           '<label>Product Name</label>' +
-          '<input type="text" class="sku-ed-prodname" value="' + esc(e.productName) + '" readonly tabindex="-1" title="Ye sirf jaankari ke liye hai — label par nahi jayega">' +
+          '<input type="text" class="sku-ed-prodname" value="' + esc(e.productName) + '" readonly tabindex="-1" title="For your information only — this will not be printed on the label">' +
           '</div>';
       }
       rowsHtml +=
         '<div class="sku-ed-row" data-idx="' + i + '">' +
         '<label>SKU</label>' +
-        '<input type="text" class="sku-ed-name" data-idx="' + i + '" value="' + esc(e.sku) + '" placeholder="SKU code likho" autocomplete="off">' +
+        '<input type="text" class="sku-ed-name" data-idx="' + i + '" value="' + esc(e.sku) + '" placeholder="Enter SKU code" autocomplete="off">' +
         '<label>Qty</label>' +
         '<input type="number" class="sku-ed-qty" data-idx="' + i + '" value="' + esc(e.qty) + '" min="1" step="1">' +
-        '<button type="button" class="sku-ed-remove" data-idx="' + i + '" title="Ye SKU hata do">×</button>' +
+        '<button type="button" class="sku-ed-remove" data-idx="' + i + '" title="Remove this SKU">×</button>' +
         '</div>';
     });
 
     sec.style.display = 'block';
     sec.innerHTML = headHtml +
-      '<div class="sku-ed-hint">Is page ke SKU code ya quantity mein galti hai to yahan theek karke <strong>Apply</strong> dabao — label par sirf SKU code aur Qty jayega, product name nahi. Preview aur Download wali PDF dono mein update ho jayega. Zyada se zyada 7 SKU ek page par.</div>' +
+      '<div class="sku-ed-hint">If the SKU code or quantity on this page is wrong, correct it here and press <strong>Apply</strong>. Only the SKU code and quantity will be printed on the label, not the product name. Both the preview and the downloaded PDF will be updated. You can add up to 7 SKUs on one page.</div>' +
       '<div class="sku-ed-main">' + rowsHtml +
       '<div class="sku-ed-actions">' +
       '<button type="button" class="sku-ed-apply" id="skuEdApplyBtn">Apply</button>' +
       (draft.length < 7 ? '<button type="button" class="sku-ed-add" id="skuEdAddBtn">+ Add SKU</button>' : '') +
-      (feedback === 'applied' ? '<span class="sku-ed-success">✓ Apply ho gaya — preview aur Download PDF dono mein naya SKU/Qty dikhega.</span>' : '') +
-      (feedback === 'removed' ? '<span class="sku-ed-success">✓ Is page se SKU line hata di gayi hai.</span>' : '') +
+      (feedback === 'applied' ? '<span class="sku-ed-success">✓ Applied — the new SKU and quantity will now appear in both the preview and the downloaded PDF.</span>' : '') +
+      (feedback === 'removed' ? '<span class="sku-ed-success">✓ The SKU line has been removed from this page.</span>' : '') +
       '</div></div>';
 
     sec.querySelectorAll('.sku-ed-name').forEach(inp => {
@@ -7995,12 +7995,12 @@ class ShipCropApp {
     try {
       const entries = (this._invoiceEntries && this._invoiceEntries.length) ? this._invoiceEntries : this.collectInvoiceEntries();
       if (!entries.length) {
-        alert('Is batch mein koi invoice page nahi mila.');
+        alert('No invoice pages were found in this batch.');
         return;
       }
       btns.forEach(b => { b.disabled = true; });
       const bytes = await pdfEngine.buildInvoicePdfBytes(entries);
-      if (!bytes) throw new Error('Invoice PDF nahi ban payi.');
+      if (!bytes) throw new Error('The invoice PDF could not be created.');
       const blob = new Blob([bytes], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

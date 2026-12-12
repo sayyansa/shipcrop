@@ -792,7 +792,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="tool-title-text">
             <h2>Crop PDF</h2>
-            <p>Box ko drag karke area select karo, phir cropped PDF download karo.</p>
+            <p>Drag the box to select the area, then download the cropped PDF.</p>
           </div>
         </div>
 
@@ -992,7 +992,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                   <span>Auto Detect</span>
                 </button>
-                <button type="button" class="crop-tool-pill-btn" id="btnCropTapMode" title="Page par do corner tap/click karke crop area banao">
+                <button type="button" class="crop-tool-pill-btn" id="btnCropTapMode" title="Tap or click two corners on the page to create the crop area">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"></circle></svg>
                   <span>Tap Mode</span>
                 </button>
@@ -1065,14 +1065,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="crop-scope-options-group">
                 <label class="crop-scope-pill-label">
                   <input type="radio" name="cropOutputMode" value="merged" id="cropOutputMergedMode" checked>
-                  <span class="crop-scope-pill-text">Ek Merged PDF</span>
+                  <span class="crop-scope-pill-text">One Merged PDF</span>
                 </label>
                 <label class="crop-scope-pill-label">
                   <input type="radio" name="cropOutputMode" value="perfile" id="cropOutputPerFileMode">
-                  <span class="crop-scope-pill-text">Har PDF Alag (ZIP)</span>
+                  <span class="crop-scope-pill-text">Separate PDFs (ZIP)</span>
                 </label>
               </div>
-              <div class="crop-scope-hint-text" id="cropOutputHint">Sab files ke pages ek hi PDF mein milenge.</div>
+              <div class="crop-scope-hint-text" id="cropOutputHint">All pages from all files will be combined into a single PDF.</div>
             </div>
 
           </div>
@@ -2140,7 +2140,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Main Tools Logic Script -->
   <script src="js/tool-lock.js?v=20261127_v3.0.0"></script>
   <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
-  <script src="js/tools.js?v=20261209_multi8"></script>
+  <script src="js/tools.js?v=20261212_multi9"></script>
   <script>
     function applyToolsPageSettings(settings) {
       if (!settings) return;
