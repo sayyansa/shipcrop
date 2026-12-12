@@ -2920,3 +2920,7 @@ html:not(.tc-locked) .tc-access-gate-overlay {
     font-size: 9.5px !important;
   }
 }
+
+/* ShipMozo-only note (Ship 2026-12-13) */
+.tc-smz-note { background: #fffbeb; border: 1.5px solid #fcd34d; color: #78350f; border-radius: 12px; padding: 13px 16px; font-size: .88rem; line-height: 1.55; margin: 0 auto 18px; max-width: 860px; text-align: left; }
+.tc-smz-note strong { color: #92400e; }

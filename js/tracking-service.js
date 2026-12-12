@@ -804,6 +804,11 @@
         return 'Out for Delivery';
       }
 
+      // 7b. Pickup Pending (In Transit se pehle, warna PICKUP match ho jata hai)
+      if (s.includes('PICKUP_PENDING') || s.includes('PICKUP PENDING')) {
+        return 'Pending';
+      }
+
       // 8. In Transit / Shipped / Manifested / Hub movements / Facility scans
       if (
         s.includes('TRANSIT') || s.includes('SHIPPED') || s.includes('DISPATCH') ||
