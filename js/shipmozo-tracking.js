@@ -196,7 +196,7 @@
           } catch (e) {}
         } else {
           showError('Tracking number not found',
-            'ShipMozo has no record for "' + awb + '". This tracker works only for ShipMozo shipments — AWB numbers from Meesho, Shiprocket or other platforms will not work here. If this is a ShipMozo AWB, please re-check the number on your label; a newly booked order may take a few hours to appear.',
+            'ShipMozo has no record for "' + awb + '". This tracker works only for ShipMozo shipments — AWB numbers from any other platform will not work here. If this is a ShipMozo AWB, please re-check the number on your label; a newly booked order may take a few hours to appear.',
             awb);
         }
       })
@@ -217,7 +217,7 @@
               });
             } else if (data && data.status === 'Tracking Not Available') {
               showError('Tracking number not found',
-                'ShipMozo has no record for "' + awb + '". This tracker works only for ShipMozo shipments — AWB numbers from Meesho, Shiprocket or other platforms will not work here. If this is a ShipMozo AWB, please re-check the number on your label; a newly booked order may take a few hours to appear.',
+                'ShipMozo has no record for "' + awb + '". This tracker works only for ShipMozo shipments — AWB numbers from any other platform will not work here. If this is a ShipMozo AWB, please re-check the number on your label; a newly booked order may take a few hours to appear.',
                 awb);
             } else {
               throw new Error('no data');
