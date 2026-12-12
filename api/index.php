@@ -2578,25 +2578,74 @@ switch ($endpoint) {
 
     case 'auth/google':
         if ($method === 'POST') {
-            $email = trim(strval($body['email'] ?? ''));
-            $name = trim(strval($body['name'] ?? ''));
-            $credential = strval($body['credential'] ?? ($body['idToken'] ?? ''));
+            // SECURITY: email/name sirf Google se verify karke lo. Request body
+            // mein bheja gaya email kabhi trust mat karo — warna koi bhi kisi
+            // ke bhi email se bina password login kar lega.
+            $idToken = strval($body['idToken'] ?? ($body['credential'] ?? ''));
+            $accessToken = strval($body['accessToken'] ?? '');
 
-            // If credential JWT provided, decode payload
-            if (!$email && $credential && strpos($credential, '.') !== false) {
-                $parts = explode('.', $credential);
-                if (count($parts) >= 2) {
-                    $decoded = json_decode(base64_decode(str_replace(['-', '_'], ['+', '/'], $parts[1])), true);
-                    if ($decoded && isset($decoded['email'])) {
-                        $email = $decoded['email'];
-                        $name = $decoded['name'] ?? $name;
+            // Expected Google Client ID: admin settings se, warna built-in
+            // default (Client ID public hota hai, secret nahi).
+            $googleClientId = '1072486792010-mknk97on41il8qif92bicqctnesn833g.apps.googleusercontent.com';
+            try {
+                $pubSettings = ShipCropDB::getSettings('published') ?? readJson($settingsFile, []);
+                $fromSettings = trim(strval($pubSettings['customerDashboard']['googleClientId'] ?? ''));
+                if ($fromSettings !== '') $googleClientId = $fromSettings;
+            } catch (Throwable $e) {}
+
+            if ($googleClientId === '' || strpos($googleClientId, 'PLACEHOLDER') !== false) {
+                http_response_code(503);
+                echo json_encode(['success' => false, 'error' => 'Google sign-in is not configured yet.']);
+                exit();
+            }
+
+            $httpGetJson = function ($url, $headers = []) {
+                $ctx = stream_context_create(['http' => [
+                    'method' => 'GET',
+                    'header' => implode("\r\n", array_merge(['Accept: application/json'], $headers)),
+                    'timeout' => 8,
+                    'ignore_errors' => true,
+                ]]);
+                $raw = @file_get_contents($url, false, $ctx);
+                if ($raw === false) return null;
+                $data = json_decode($raw, true);
+                return is_array($data) ? $data : null;
+            };
+
+            $email = '';
+            $name = '';
+            $verified = false;
+
+            if ($idToken !== '') {
+                // ID token Google se verify karo (signature, audience, expiry)
+                $info = $httpGetJson('https://oauth2.googleapis.com/tokeninfo?id_token=' . urlencode($idToken));
+                if ($info
+                    && ($info['aud'] ?? '') === $googleClientId
+                    && in_array($info['iss'] ?? '', ['accounts.google.com', 'https://accounts.google.com'], true)
+                    && intval($info['exp'] ?? 0) > time()
+                    && filter_var($info['email_verified'] ?? false, FILTER_VALIDATE_BOOLEAN)
+                    && !empty($info['email'])) {
+                    $email = strtolower(trim($info['email']));
+                    $name = trim(strval($info['name'] ?? ''));
+                    $verified = true;
+                }
+            } elseif ($accessToken !== '') {
+                // Access token pehle audience check (token hamari hi app ke liye
+                // issue hua ho), phir userinfo se verified email lo
+                $tokenInfo = $httpGetJson('https://oauth2.googleapis.com/tokeninfo?access_token=' . urlencode($accessToken));
+                if ($tokenInfo && ($tokenInfo['aud'] ?? '') === $googleClientId) {
+                    $userInfo = $httpGetJson('https://www.googleapis.com/oauth2/v3/userinfo', ['Authorization: Bearer ' . $accessToken]);
+                    if ($userInfo && !empty($userInfo['email']) && filter_var($userInfo['email_verified'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+                        $email = strtolower(trim($userInfo['email']));
+                        $name = trim(strval($userInfo['name'] ?? ''));
+                        $verified = true;
                     }
                 }
             }
 
-            if (!$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                http_response_code(400);
-                echo json_encode(['success' => false, 'error' => 'A valid Google email address is required.']);
+            if (!$verified || !$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                http_response_code(401);
+                echo json_encode(['success' => false, 'error' => 'Google sign-in could not be verified. Please try again.']);
                 exit();
             }
 

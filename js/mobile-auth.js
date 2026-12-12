@@ -132,7 +132,9 @@
         loginSignup: true,
         pdfHistory: true,
         desktopDashboard: true,
-        googleClientId: ''
+        // Built-in Google Client ID (public identifier, secret nahi).
+        // Admin panel settings mein doosra ID dala ho to woh use hoga.
+        googleClientId: '1072486792010-mknk97on41il8qif92bicqctnesn833g.apps.googleusercontent.com'
       };
       this.googleTokenClient = null;
       this.cachedHistory = [];
@@ -281,7 +283,13 @@
               localStorage.setItem('shipcrop_site_settings', JSON.stringify(data));
             } catch (e) {}
             if (data.customerDashboard) {
+              const defaultGoogleClientId = this.customerSettings.googleClientId;
               this.customerSettings = Object.assign({}, this.customerSettings, data.customerDashboard);
+              // Settings mein Client ID khaali ho to built-in default rakho,
+              // warna Google button "not configured" dikhata rahega.
+              if (!this.customerSettings.googleClientId && defaultGoogleClientId) {
+                this.customerSettings.googleClientId = defaultGoogleClientId;
+              }
               this.applyAdminSettingsUI();
               this.initGoogleIdentityServices();
             }
