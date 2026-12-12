@@ -32,14 +32,17 @@
   function statusInfo(raw, cancelled) {
     var s = (raw || '').toUpperCase();
     if (cancelled || s.indexOf('CANCEL') !== -1) return { label: 'Cancelled', color: 'red', step: -1 };
-    if (s.indexOf('DELIVERED') !== -1) return { label: 'Delivered', color: 'green', step: 4 };
-    if (s.indexOf('OUT FOR DELIVERY') !== -1 || s.indexOf('OUT_FOR_DELIVERY') !== -1) return { label: 'Out for Delivery', color: 'blue', step: 3 };
+    if (s.indexOf('RTO_DELIVERED') !== -1 || s.indexOf('RTO DELIVERED') !== -1) return { label: 'RTO Delivered', color: 'orange', step: 2 };
     if (s.indexOf('RTO') !== -1 || s.indexOf('RETURN') !== -1) return { label: 'RTO / Returning', color: 'orange', step: 2 };
+    if (s.indexOf('DELIVERED') !== -1 && s.indexOf('UNDELIVERED') === -1) return { label: 'Delivered', color: 'green', step: 4 };
+    if (s.indexOf('OUT FOR DELIVERY') !== -1 || s.indexOf('OUT_FOR_DELIVERY') !== -1) return { label: 'Out for Delivery', color: 'blue', step: 3 };
     if (s.indexOf('UNDELIVERED') !== -1 || s.indexOf('FAILED') !== -1 || s.indexOf('EXCEPTION') !== -1 || s.indexOf('NDR') !== -1)
       return { label: 'Delivery Attempt Failed', color: 'orange', step: 3 };
     if (s.indexOf('IN TRANSIT') !== -1 || s.indexOf('IN_TRANSIT') !== -1 || s.indexOf('SHIPPED') !== -1 ||
         s.indexOf('DISPATCH') !== -1 || s.indexOf('REACHED') !== -1 || s.indexOf('HUB') !== -1)
       return { label: 'In Transit', color: 'indigo', step: 2 };
+    if (s.indexOf('PICKUP_PENDING') !== -1 || s.indexOf('PICKUP PENDING') !== -1)
+      return { label: 'Pickup Pending', color: 'grey', step: 0 };
     if (s.indexOf('PICKED') !== -1 || s.indexOf('PICKUP') !== -1 || s.indexOf('PICK_UP') !== -1)
       return { label: 'Picked Up', color: 'indigo', step: 1 };
     if (s.indexOf('BOOKED') !== -1 || s.indexOf('CREATED') !== -1 || s.indexOf('MANIFEST') !== -1 ||
