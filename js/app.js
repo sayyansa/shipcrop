@@ -7637,12 +7637,12 @@ class ShipCropApp {
         '.sku-ed-page{font-size:.72rem;color:#1d4ed8;font-weight:700;}',
         '.sku-ed-hint{font-size:.72rem;color:#475569;margin-top:2px;}',
         '.sku-ed-main{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;}',
-        '.sku-ed-prodrow{margin-bottom:2px;}',
-        '.sku-ed-prodname{flex:1 1 auto;min-width:0;padding:5px 8px;border:1px dashed #cbd5e1;border-radius:6px;background:#f1f5f9;color:#475569;font-size:.78rem;}',
-        '.sku-ed-row{display:flex;gap:6px;align-items:center;flex:1 1 auto;min-width:0;}',
-        '.sku-ed-row label{font-size:.72rem;font-weight:700;color:#334155;}',
-        '.sku-ed-name{flex:1;min-width:110px;max-width:300px;padding:6px 8px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:.82rem;background:#fff;}',
-        '.sku-ed-qty{width:62px;padding:6px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:.82rem;background:#fff;}',
+        '.sku-ed-prodrow{flex:1 1 100%;display:flex;flex-direction:column;gap:3px;align-items:stretch;margin-bottom:2px;}',
+        '.sku-ed-prodname{padding:6px 9px;border:1px dashed #cbd5e1;border-radius:6px;background:#f1f5f9;color:#334155;font-size:.8rem;line-height:1.4;word-break:break-word;white-space:normal;}',
+        '.sku-ed-row{display:flex;gap:6px;align-items:center;flex:1 1 100%;min-width:0;}',
+        '.sku-ed-row label{font-size:.72rem;font-weight:700;color:#334155;white-space:nowrap;}',
+        '.sku-ed-name{flex:1 1 auto;min-width:0;padding:7px 9px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:.8rem;line-height:1.35;background:#fff;resize:none;overflow:hidden;font-family:inherit;word-break:break-word;}.sku-ed-prodrow label{text-align:left !important;align-self:flex-start;}.sku-ed-prodname{width:100%;box-sizing:border-box;text-align:left;}',
+        '.sku-ed-qty{width:54px;flex:0 0 54px;padding:7px 6px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:.8rem;background:#fff;text-align:center;}',
         '.sku-ed-remove{background:#fff;border:1.5px solid #fca5a5;color:#dc2626;width:28px;height:28px;border-radius:7px;font-weight:800;cursor:pointer;line-height:1;flex:0 0 auto;}',
         '.sku-ed-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}',
         '.sku-ed-apply{background:#2563eb;color:#fff;border:none;padding:7px 18px;border-radius:7px;font-weight:700;font-size:.82rem;cursor:pointer;min-height:34px;}',
@@ -7652,7 +7652,7 @@ class ShipCropApp {
         '.sku-ed-download:hover{background:#15803d;}',
         '.sku-ed-note{font-size:.8rem;color:#475569;margin-top:6px;line-height:1.5;}',
         '.sku-ed-success{color:#15803d;font-weight:700;font-size:.8rem;}',
-        '@media (max-width:768px){.sku-ed-section{padding:8px;}.sku-ed-row{flex:1 1 100%;}.sku-ed-name{flex:1 1 auto;min-width:0;max-width:none;}.sku-ed-qty{width:56px;flex:0 0 56px;}.sku-ed-actions{flex:1 1 100%;}.sku-ed-apply,.sku-ed-add{min-height:38px;flex:1;}.sku-ed-success{flex:1 1 100%;}}'
+        '@media (max-width:768px){.sku-ed-section{padding:8px;}.sku-ed-prodname{font-size:.78rem;}.sku-ed-name{font-size:14px;padding:8px 9px;}.sku-ed-qty{width:50px;flex:0 0 50px;font-size:14px;padding:8px 4px;}.sku-ed-remove{width:34px;height:34px;}.sku-ed-actions{flex:1 1 100%;}.sku-ed-apply,.sku-ed-add{min-height:40px;flex:1;}.sku-ed-success{flex:1 1 100%;}}'
       ].join('\n');
       document.head.appendChild(st);
     }
@@ -7706,13 +7706,13 @@ class ShipCropApp {
       if (e.productName && e.productName.trim() && e.productName.trim().toLowerCase() !== (e.sku || '').trim().toLowerCase()) {
         rowsHtml += '<div class="sku-ed-row sku-ed-prodrow">' +
           '<label>Product Name</label>' +
-          '<input type="text" class="sku-ed-prodname" value="' + esc(e.productName) + '" readonly tabindex="-1" title="For your information only — this will not be printed on the label">' +
+          '<div class="sku-ed-prodname" title="For your information only — this will not be printed on the label">' + esc(e.productName) + '</div>' +
           '</div>';
       }
       rowsHtml +=
         '<div class="sku-ed-row" data-idx="' + i + '">' +
         '<label>SKU</label>' +
-        '<input type="text" class="sku-ed-name" data-idx="' + i + '" value="' + esc(e.sku) + '" placeholder="Enter SKU code" autocomplete="off">' +
+        '<textarea class="sku-ed-name" data-idx="' + i + '" rows="1" placeholder="Enter SKU code" autocomplete="off" title="' + esc(e.sku) + '">' + esc(e.sku) + '</textarea>' +
         '<label>Qty</label>' +
         '<input type="number" class="sku-ed-qty" data-idx="' + i + '" value="' + esc(e.qty) + '" min="1" step="1">' +
         '<button type="button" class="sku-ed-remove" data-idx="' + i + '" title="Remove this SKU">×</button>' +
@@ -7731,10 +7731,15 @@ class ShipCropApp {
       '</div></div>';
 
     sec.querySelectorAll('.sku-ed-name').forEach(inp => {
+      const grow = () => { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 76) + 'px'; };
+      grow();
       inp.addEventListener('input', () => {
+        if (inp.value.includes('\n')) inp.value = inp.value.replace(/\s*\n\s*/g, ' ');
+        grow();
         const i = parseInt(inp.getAttribute('data-idx'), 10);
         if (this._skuDraft && this._skuDraft[i]) this._skuDraft[i].sku = inp.value;
       });
+      inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); } });
     });
     sec.querySelectorAll('.sku-ed-qty').forEach(inp => {
       inp.addEventListener('input', () => {
