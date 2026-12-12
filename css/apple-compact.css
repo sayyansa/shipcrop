@@ -26,6 +26,14 @@ body {
   font-size: 14.5px;
   line-height: 1.5;
   color: var(--sc-text);
+  /* Background design (Ship 2026-12-12): white zyada, halki neeli roshni upar + bareek dot pattern */
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(640px 340px at 10% -80px, rgba(37, 99, 235, 0.08), rgba(37, 99, 235, 0) 65%),
+    radial-gradient(580px 320px at 90% -60px, rgba(14, 165, 233, 0.07), rgba(14, 165, 233, 0) 65%),
+    radial-gradient(rgba(15, 23, 42, 0.06) 1px, rgba(15, 23, 42, 0) 1.4px);
+  background-size: auto, auto, 22px 22px;
+  background-repeat: no-repeat, no-repeat, repeat;
   padding-top: 56px; /* compact header (56px) ka offset — purana 72px tha */
   overflow-x: clip;
 }
