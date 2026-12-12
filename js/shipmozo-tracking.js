@@ -125,16 +125,18 @@
 
     var timeline = '';
     if (scans.length) {
-      timeline = '<div class="smz-timeline"><h3>Tracking History</h3>' + scans.map(function (sc, i) {
+      timeline = '<div class="smz-timeline"><h3>Tracking History (' + scans.length + ' updates)</h3>' + scans.map(function (sc, i) {
         var st = (sc.status || sc.remark || sc.activity || 'Update').toString().replace(/_/g, ' ');
         var loc = sc.location || sc.city || '';
         var when = [sc.date, sc.time].filter(Boolean).join(', ');
-        return '<div class="smz-scan' + (i === 0 ? ' latest' : '') + '">' +
+        return '<div class="smz-scan' + (i === 0 ? ' latest' : '') + (i >= 10 ? ' hidden-scan' : '') + '">' +
           '<div class="smz-scan-status">' + esc(st) + '</div>' +
           (loc ? '<div class="smz-scan-loc">📍 ' + esc(loc) + '</div>' : '') +
           (when ? '<div class="smz-scan-time">' + esc(when) + '</div>' : '') +
           '</div>';
-      }).join('') + '</div>';
+      }).join('') +
+        (scans.length > 10 ? '<button type="button" class="smz-showall" id="smzShowAll">Show all ' + scans.length + ' updates</button>' : '') +
+        '</div>';
     }
 
     out.innerHTML =
@@ -148,6 +150,13 @@
         timeline +
         '<a class="smz-official" href="' + officialUrl(awb) + '" target="_blank" rel="noopener">View on ShipMozo Official Page ↗</a>' +
       '</div>';
+    var showAll = document.getElementById('smzShowAll');
+    if (showAll) {
+      showAll.addEventListener('click', function () {
+        out.querySelectorAll('.hidden-scan').forEach(function (el) { el.classList.remove('hidden-scan'); });
+        showAll.remove();
+      });
+    }
     out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
@@ -187,7 +196,7 @@
           } catch (e) {}
         } else {
           showError('Tracking number not found',
-            'ShipMozo has no record for "' + awb + '". Please re-check the AWB number on your label — if the order was just booked, tracking may take a few hours to appear.',
+            'ShipMozo has no record for "' + awb + '". This tracker works only for ShipMozo shipments — AWB numbers from Meesho, Shiprocket or other platforms will not work here. If this is a ShipMozo AWB, please re-check the number on your label; a newly booked order may take a few hours to appear.',
             awb);
         }
       })
@@ -208,7 +217,7 @@
               });
             } else if (data && data.status === 'Tracking Not Available') {
               showError('Tracking number not found',
-                'ShipMozo has no record for "' + awb + '". Please re-check the AWB number on your label — if the order was just booked, tracking may take a few hours to appear.',
+                'ShipMozo has no record for "' + awb + '". This tracker works only for ShipMozo shipments — AWB numbers from Meesho, Shiprocket or other platforms will not work here. If this is a ShipMozo AWB, please re-check the number on your label; a newly booked order may take a few hours to appear.',
                 awb);
             } else {
               throw new Error('no data');

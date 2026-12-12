@@ -88,3 +88,9 @@
   .smz-step { font-size: .62rem; }
   .smz-hero { padding-top: 22px; }
 }
+
+.smz-alert { background: #fffbeb; border: 1.5px solid #fcd34d; color: #78350f; border-radius: 12px; padding: 13px 16px; font-size: .88rem; line-height: 1.55; margin: 20px 0 0; text-align: left; }
+.smz-alert strong { color: #92400e; }
+.smz-showall { display: block; width: 100%; margin-top: 6px; background: #eff6ff; border: 1.5px solid #bfdbfe; color: #1d4ed8; font-weight: 800; font-size: .86rem; padding: 11px; border-radius: 11px; cursor: pointer; }
+.smz-showall:hover { background: #dbeafe; }
+.smz-scan.hidden-scan { display: none; }
