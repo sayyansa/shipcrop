@@ -4066,3 +4066,8 @@ img.sc-login-logo,
   #section-analytics .sc-card-body { padding: 6px 12px 12px !important; font-size: 12px; }
   .sc-stat-card { aspect-ratio: 1 / 0.82; display: flex; flex-direction: column; justify-content: center; }
 }
+@media (max-width: 767px) {
+  #section-analytics .sc-two-col { grid-template-columns: 1fr !important; gap: 12px !important; }
+  #section-analytics .sc-card-title { font-size: 16px !important; }
+  #section-analytics .sc-card-body { font-size: 14px; padding: 8px 16px 16px !important; }
+}
