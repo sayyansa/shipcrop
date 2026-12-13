@@ -1776,6 +1776,7 @@ async function checkAdminChatsBadge() {
 }
 
 function updateAdminChatsBadge(count) {
+  if (window.ShipCropAdminNotify) window.ShipCropAdminNotify(count || 0);
   const badge = document.getElementById('chatsNavUnreadBadge');
   if (!badge) return;
   const num = parseInt(count, 10) || 0;
@@ -2697,3 +2698,23 @@ document.addEventListener('click', async (e) => {
     if (status) status.textContent = 'Backup failed. Please try again.';
   }
 });
+
+
+// Browser notification: naya support message aane par popup (Ship ki request)
+let _lastUnreadChats = null;
+function shipCropAdminNotify(totalUnread) {
+  try {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+    if (_lastUnreadChats !== null && totalUnread > _lastUnreadChats &&
+        'Notification' in window && Notification.permission === 'granted') {
+      new Notification('ShipCrop Support — Naya Message', {
+        body: 'Ek user ne support chat mein message bheja hai. Admin panel kholkar reply karo.',
+        icon: 'assets/shipcrop-icon.png'
+      });
+    }
+    _lastUnreadChats = totalUnread;
+  } catch (e) {}
+}
+window.ShipCropAdminNotify = shipCropAdminNotify;
