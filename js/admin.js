@@ -1711,12 +1711,15 @@ async function loadSupportChats(isSilent = false) {
 
 function startAdminChatsPolling() {
   if (adminChatsPollTimer) clearInterval(adminChatsPollTimer);
+  let _msgTick = 0;
+  checkNewMessagesBadge();
   adminChatsPollTimer = setInterval(() => {
     if (currentSection === 'support-chats') {
       pollAdminChats();
     } else {
       checkAdminChatsBadge();
     }
+    if (++_msgTick % 5 === 0) checkNewMessagesBadge();
   }, 3000); // 3 seconds live poll per requirement
 }
 
@@ -2736,21 +2739,64 @@ document.addEventListener('click', async (e) => {
 });
 
 
-// Browser notification: naya support message aane par popup (Ship ki request)
-let _lastUnreadChats = null;
-function shipCropAdminNotify(totalUnread) {
+// Browser notification: naya message/support chat aane par popup (Ship ki request)
+function shipCropShowNotification(title, body) {
   try {
-    if ('Notification' in window && Notification.permission === 'default') {
+    if (!('Notification' in window)) return;
+    if (Notification.permission === 'default') {
       Notification.requestPermission();
+      return;
     }
-    if (_lastUnreadChats !== null && totalUnread > _lastUnreadChats &&
-        'Notification' in window && Notification.permission === 'granted') {
-      new Notification('ShipCrop Support — Naya Message', {
-        body: 'Ek user ne support chat mein message bheja hai. Admin panel kholkar reply karo.',
-        icon: 'assets/shipcrop-icon.png'
-      });
+    if (Notification.permission === 'granted') {
+      const n = new Notification(title, { body: body, icon: 'assets/shipcrop-icon.png' });
+      n.onclick = () => { window.focus(); n.close(); };
     }
-    _lastUnreadChats = totalUnread;
   } catch (e) {}
 }
+// Permission ke liye pehle click par poochho (browser ka rule hai)
+document.addEventListener('click', function _askNotifOnce() {
+  try {
+    if ('Notification' in window && Notification.permission === 'default' && adminToken) {
+      Notification.requestPermission();
+    }
+  } catch (e) {}
+  document.removeEventListener('click', _askNotifOnce);
+});
+
+let _lastUnreadChats = null;
+function shipCropAdminNotify(totalUnread) {
+  if (_lastUnreadChats !== null && totalUnread > _lastUnreadChats) {
+    shipCropShowNotification(
+      'ShipCrop Support — Naya Message',
+      'Ek user ne support chat mein message bheja hai. Admin panel kholkar reply karo.'
+    );
+  }
+  _lastUnreadChats = totalUnread;
+}
 window.ShipCropAdminNotify = shipCropAdminNotify;
+
+// Contact Messages: naya message aane par notification + badge
+let _lastUnreadMessages = null;
+async function checkNewMessagesBadge() {
+  if (!adminToken) return;
+  try {
+    const data = await apiCall('/api/messages');
+    const msgs = (data && data.messages) || [];
+    const unread = msgs.filter(m => !m.read && !m.resolved);
+    const count = unread.length;
+    const badge = document.getElementById('unreadBadge');
+    if (badge) {
+      badge.textContent = count > 99 ? '99+' : count;
+      badge.style.display = count > 0 ? '' : 'none';
+    }
+    if (_lastUnreadMessages !== null && count > _lastUnreadMessages && unread.length) {
+      const latest = unread[0];
+      shipCropShowNotification(
+        'ShipCrop — Naya Message',
+        (latest.name || 'Koi user') + ': ' + (latest.topic || latest.subject || 'Contact message aaya hai')
+      );
+      if (currentSection === 'messages') loadMessages();
+    }
+    _lastUnreadMessages = count;
+  } catch (e) {}
+}
