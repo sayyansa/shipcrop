@@ -456,6 +456,7 @@ function openSidebar() {
   }
   if (overlay) overlay.classList.add('active');
   if (hamburger) hamburger.classList.add('open');
+  document.body.classList.add('sc-drawer-open');
 }
 
 function closeSidebar() {
@@ -468,6 +469,7 @@ function closeSidebar() {
   }
   if (overlay) overlay.classList.remove('active');
   if (hamburger) hamburger.classList.remove('open');
+  document.body.classList.remove('sc-drawer-open');
 }
 
 // ============================================================================
