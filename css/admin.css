@@ -4300,3 +4300,33 @@ img.sc-login-logo,
 @media (max-width: 767px) {
   .sc-filter-tabs .sc-tab { text-align: center; }
 }
+
+/* Messages: aaya hua message khulne par bhi mobile comfortable (Ship 2026-12-14) */
+@media (max-width: 767px) {
+  .sc-message-thread { border-radius: 18px; overflow: hidden; }
+  .sc-message-header { padding: 16px !important; }
+  .sc-message-body { padding: 16px !important; }
+  .sc-message-text {
+    font-size: 15.5px !important; line-height: 1.65 !important;
+    word-break: break-word; overflow-wrap: anywhere;
+  }
+  .sc-message-actions {
+    display: grid !important; grid-template-columns: 1fr 1fr;
+    gap: 10px !important; margin-top: 14px !important;
+  }
+  .sc-message-actions .sc-btn { width: 100%; min-height: 48px; font-size: 14.5px; }
+  .sc-empty-state {
+    font-size: 15px; line-height: 1.6;
+    padding: 36px 20px !important; text-align: center;
+  }
+  #replyModal .sc-modal-footer { display: flex; gap: 10px; }
+  #replyModal .sc-modal-footer .sc-btn { flex: 1; min-height: 50px; }
+  #replyModal textarea { min-height: 140px; }
+}
+@media (max-width: 767px) {
+  /* Thread ek column mein: header upar, khula message neeche poori chaudi */
+  .sc-message-thread {
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 0 !important;
+  }
+}

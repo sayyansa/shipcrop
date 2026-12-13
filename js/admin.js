@@ -1505,7 +1505,7 @@ function renderMessages() {
           </div>
         </div>
         <div class="sc-message-body" id="msgbody-${escapeHtml(msg._id || msg.id || '')}" style="display:none;padding:12px 16px;border-top:1px solid #f1f5f9;">
-          <p style="margin:0 0 12px;line-height:1.6;">${escapeHtml(msg.message || msg.body || '')}</p>
+          <p class="sc-message-text" style="margin:0 0 12px;line-height:1.6;">${escapeHtml(msg.message || msg.body || '')}</p>
           ${(msg.replies && msg.replies.length) ? `
             <div style="margin:12px 0;padding:12px;background:#f8fafc;border-radius:8px;">
               <strong style="font-size:12px;color:#64748b;">REPLIES</strong>
@@ -1517,7 +1517,7 @@ function renderMessages() {
               `).join('')}
             </div>
           ` : ''}
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <div class="sc-message-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
             <button class="sc-btn sc-btn-sm sc-btn-primary" onclick="openReplyModal('${escapeHtml(msg._id || msg.id || '')}')">Reply</button>
             ${!msg.read ? `<button class="sc-btn sc-btn-sm sc-btn-secondary" onclick="markMessageRead('${escapeHtml(msg._id || msg.id || '')}')">Mark Read</button>` : ''}
             ${!msg.resolved ? `<button class="sc-btn sc-btn-sm sc-btn-success" onclick="resolveMessage('${escapeHtml(msg._id || msg.id || '')}')">Resolve</button>` : ''}
