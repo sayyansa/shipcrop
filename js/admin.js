@@ -1342,8 +1342,8 @@ function renderToolsGrid() {
   grid.innerHTML = toolsData.map((tool, i) => {
     const color = toolColors[tool.id] || toolColors[tool.key] || '#64748b';
     return `
-      <div class="sc-card" style="padding:20px;">
-        <div style="display:flex;align-items:flex-start;gap:14px;">
+      <div class="sc-card sc-tool-card" style="padding:20px;">
+        <div class="sc-tool-inner" style="display:flex;align-items:flex-start;gap:14px;">
           <div style="width:48px;height:48px;border-radius:10px;background:${color};display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;flex-shrink:0;">
             ${getToolIcon(tool.id || tool.key)}
           </div>
@@ -1355,7 +1355,7 @@ function renderToolsGrid() {
                 <span class="sc-toggle-slider"></span>
               </label>
             </div>
-            <div style="color:#64748b;font-size:13px;margin-top:4px;">${escapeHtml(tool.description || '')}</div>
+            <div class="sc-tool-desc" style="color:#64748b;font-size:13px;margin-top:4px;">${escapeHtml(tool.description || '')}</div>
             ${tool.route ? `<a href="${escapeHtml(tool.route)}" target="_blank" style="font-size:12px;color:#2563eb;margin-top:6px;display:inline-block;">${escapeHtml(tool.route)}</a>` : ''}
             <div style="margin-top:8px;">
               <span class="sc-badge ${tool.enabled !== false ? 'sc-badge-active' : 'sc-badge-disabled'}">${tool.enabled !== false ? 'Active' : 'Disabled'}</span>
