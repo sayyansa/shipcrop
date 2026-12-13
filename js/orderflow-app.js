@@ -2122,7 +2122,7 @@ class OrderFlowApp {
       const totalPages = pagesList.length;
       pagesList.forEach((p, idx) => {
         p.drawLine({ start: { x: MARGIN, y: MARGIN - 6 }, end: { x: PAGE_WIDTH - MARGIN, y: MARGIN - 6 }, thickness: 0.7, color: BORDER });
-        p.drawText('ShipCrop.com  |  Founded by Sayyan Siddi Ahmeda', {
+        p.drawText('ShipCrop.com  |  Founded by Sayyan', {
           x: MARGIN, y: MARGIN - 18, size: 7.5, font: fontRegular, color: GREY
         });
         const pageText = `Page ${idx + 1} of ${totalPages}`;
