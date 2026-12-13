@@ -952,27 +952,6 @@
               </div>
 
               <!-- Privacy Assurance Banner -->
-              <div class="dash-privacy-card">
-                <div class="privacy-card-header">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                  <strong>100% In-Browser Privacy Protection</strong>
-                </div>
-                <p>ShipCrop processes all shipping labels directly in your browser. PDF documents are retained in a temporary 15-minute buffer on this device and are permanently expired thereafter.</p>
-              </div>
-
-              <!-- Pro Membership Features -->
-              <div class="acc-features-card">
-                <div class="acc-feat-title">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
-                  <span>Active Pro Member Features</span>
-                </div>
-                <ul class="acc-features-list">
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Unlimited Thermal Shipping Label Cropping</li>
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Flipkart, Amazon, Meesho, XpressBees &amp; DTDC auto-formatting</li>
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> SKU &amp; Quantity auto-detection on label export</li>
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Fast multi-label merge &amp; direct download</li>
-                </ul>
-              </div>
               <div class="acc-logout-row" style="margin-top:14px;">
                 <button type="button" class="btn-logout-full" id="btnOverviewLogout">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
