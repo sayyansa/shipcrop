@@ -1131,3 +1131,7 @@ h2 {
   .site-footer .footer-bottom { display: none; }
   .site-footer.footer-open .footer-bottom { display: flex; }
 }
+/* Footer sirf homepage mobile par (Ship) */
+@media (max-width: 767px) {
+  body:not(.page-home) .site-footer { display: none; }
+}
