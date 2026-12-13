@@ -457,6 +457,12 @@ function openSidebar() {
   if (overlay) overlay.classList.add('active');
   if (hamburger) hamburger.classList.add('open');
   document.body.classList.add('sc-drawer-open');
+  if (!window._scDrawerLock) { window._scDrawerLock = true;
+    document.addEventListener('touchmove', function(e) {
+      if (!document.body.classList.contains('sc-drawer-open')) return;
+      if (!e.target.closest('.sc-sidebar-nav')) e.preventDefault();
+    }, { passive: false });
+  }
 }
 
 function closeSidebar() {

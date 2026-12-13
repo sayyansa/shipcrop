@@ -4709,3 +4709,10 @@ img.sc-login-logo,
   }
   body.sc-drawer-open .sc-content { overflow-y: hidden !important; }
 }
+
+/* Menu khula: right side chhoone se peeche scroll bilkul nahi */
+@media (max-width: 767px) {
+  .sc-sidebar-overlay.active { touch-action: none !important; overscroll-behavior: none; }
+  .sc-sidebar { touch-action: pan-y; }
+  body.sc-drawer-open .sc-main, body.sc-drawer-open .sc-content { touch-action: none !important; }
+}
