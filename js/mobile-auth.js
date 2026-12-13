@@ -973,6 +973,12 @@
                   <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Fast multi-label merge &amp; direct download</li>
                 </ul>
               </div>
+              <div class="acc-logout-row" style="margin-top:14px;">
+                <button type="button" class="btn-logout-full" id="btnOverviewLogout">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                  <span>Logout</span>
+                </button>
+              </div>
             </div>
 
             <!-- SUBPANEL 2: PDF HISTORY -->
@@ -1123,6 +1129,9 @@
         if (e.target === modalEl) this.closeAuthModal();
       });
 
+      modalEl.addEventListener('click', (e) => {
+        if (e.target.closest('#btnOverviewLogout')) this.handleLogout();
+      });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
           this.closeAuthModal();
