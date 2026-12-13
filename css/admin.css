@@ -3954,3 +3954,20 @@ img.sc-login-logo,
   .sc-nav-item { font-size: 14px !important; padding: 11px 12px !important; }
   .sc-card { padding: 14px !important; }
 }
+
+/* Mobile comfortable (Ship ki request 2026-12-13) */
+@media (max-width: 767px) {
+  .sc-login-card { width: calc(100vw - 32px) !important; max-width: 420px; padding: 28px 22px !important; }
+  .sc-login-card .sc-btn, .sc-login-card button[type="submit"] { width: 100% !important; min-height: 52px; font-size: 16px; border-radius: 14px; }
+  .sc-input, input.sc-input, select.sc-input, textarea.sc-input { font-size: 16px !important; min-height: 50px; border-radius: 12px; }
+  .sc-btn { min-height: 46px; padding: 10px 16px; font-size: 14px; border-radius: 12px; }
+  .sc-nav-item { min-height: 50px; font-size: 15px; }
+  .sc-sidebar { width: min(84vw, 320px) !important; }
+  .sc-content { padding: 14px 12px 90px !important; }
+  .sc-card { border-radius: 16px; }
+  .sc-card-body { padding: 16px 14px !important; }
+  .sc-table { font-size: 13px; }
+  .sc-topbar { padding: 10px 12px !important; }
+  .sc-form-group { margin-bottom: 16px; }
+  .sc-label { font-size: 14px; margin-bottom: 7px; }
+}
