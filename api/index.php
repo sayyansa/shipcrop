@@ -1308,6 +1308,20 @@ switch ($endpoint) {
         }
         break;
 
+    case 'admin/backup':
+        if ($method === 'GET') {
+            requireAdminAuth($sessionsFile);
+            $backup = ['generatedAt' => gmdate('Y-m-d\TH:i:s\Z'), 'files' => []];
+            foreach (glob($dataDir . '/*.json') ?: [] as $file) {
+                $name = basename($file);
+                if (in_array($name, ['admin_sessions.json', 'admin_attempts.json', 'chat_rate_limits.json'], true)) continue;
+                $backup['files'][$name] = readJson($file, null);
+            }
+            echo json_encode(['success' => true, 'backup' => $backup]);
+            exit();
+        }
+        break;
+
     case 'admin/change-password':
         if ($method === 'POST') {
             $session = requireAdminAuth($sessionsFile);

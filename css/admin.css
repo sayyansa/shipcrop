@@ -3940,3 +3940,17 @@ img.sc-login-logo,
   color: #ffffff !important;
   border: 1px solid rgba(255, 255, 255, 0.3) !important;
 }
+
+/* Apple theme: simple, chhota size, mobile comfortable */
+.sc-app, .sc-login-page {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif !important;
+}
+.sc-nav-item { font-size: 13.5px !important; padding: 9px 12px !important; }
+.sc-card-title { font-size: 15px !important; }
+.sc-card { padding: 18px !important; }
+.sc-btn { font-size: 13.5px !important; border-radius: 10px !important; }
+.sc-input { font-size: 14px !important; border-radius: 10px !important; }
+@media (max-width: 860px) {
+  .sc-nav-item { font-size: 14px !important; padding: 11px 12px !important; }
+  .sc-card { padding: 14px !important; }
+}

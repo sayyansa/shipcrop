@@ -2677,3 +2677,23 @@ function getChecked(id) {
   const el = document.getElementById(id);
   return el ? el.checked : false;
 }
+
+
+// Data backup download (Security section)
+document.addEventListener('click', async (e) => {
+  if (!e.target.closest('#btnDownloadBackup')) return;
+  const status = document.getElementById('backupStatus');
+  try {
+    if (status) status.textContent = 'Preparing backup...';
+    const data = await apiCall('/api/admin/backup');
+    const blob = new Blob([JSON.stringify(data.backup || data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'shipcrop-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    if (status) status.textContent = 'Backup downloaded.';
+  } catch (err) {
+    if (status) status.textContent = 'Backup failed. Please try again.';
+  }
+});
