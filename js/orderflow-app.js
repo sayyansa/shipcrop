@@ -1959,249 +1959,180 @@ class OrderFlowApp {
       const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
       const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
+      // ShipCrop logo (na mile to bina logo ke bhi PDF ban jaye)
+      let logoImg = null;
+      try {
+        const logoBytes = await fetch('assets/shipcrop-icon.png').then(r => r.ok ? r.arrayBuffer() : null);
+        if (logoBytes) logoImg = await pdfDoc.embedPng(logoBytes);
+      } catch (e) { /* logo optional */ }
+
       const PAGE_WIDTH = 595.28;
       const PAGE_HEIGHT = 841.89;
-      const MARGIN = 36;
+      const MARGIN = 40;
       const CONTENT_WIDTH = PAGE_WIDTH - (MARGIN * 2);
+      const BLUE = rgb(0 / 255, 102 / 255, 255 / 255);
+      const DARK = rgb(15 / 255, 23 / 255, 42 / 255);
+      const GREY = rgb(100 / 255, 116 / 255, 139 / 255);
+      const LIGHT = rgb(248 / 255, 250 / 255, 252 / 255);
+      const BORDER = rgb(226 / 255, 232 / 255, 240 / 255);
+      const courierFilter = this.summaryCourierFilter || 'All';
 
       const pagesList = [];
       let currentPage = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
       pagesList.push(currentPage);
       let y = PAGE_HEIGHT - MARGIN;
 
-      // Header top badge
-      currentPage.drawRectangle({
-        x: MARGIN,
-        y: y - 22,
-        width: 72,
-        height: 22,
-        color: rgb(0 / 255, 102 / 255, 255 / 255)
-      });
-      currentPage.drawText('OrderFlow', {
-        x: MARGIN + 8,
-        y: y - 16,
-        size: 11,
-        font: fontBold,
-        color: rgb(1, 1, 1)
-      });
+      const clean = (t) => String(t || '').replace(/[^\x20-\x7E]/g, '').trim();
+      const fit = (t, max) => { t = clean(t); return t.length > max ? t.slice(0, max - 3) + '...' : t; };
 
-      currentPage.drawText('Courier & Order Summary Manifest', {
-        x: MARGIN + 82,
-        y: y - 16,
-        size: 14,
-        font: fontBold,
-        color: rgb(15 / 255, 23 / 255, 42 / 255)
-      });
+      // ===== Header: logo + ShipCrop pehchan =====
+      if (logoImg) {
+        currentPage.drawImage(logoImg, { x: MARGIN, y: y - 40, width: 40, height: 40 });
+      }
+      const titleX = MARGIN + (logoImg ? 50 : 0);
+      currentPage.drawText('ShipCrop', { x: titleX, y: y - 18, size: 19, font: fontBold, color: DARK });
+      currentPage.drawText('OrderFlow  |  Courier & Order Summary', { x: titleX, y: y - 33, size: 9.5, font: fontRegular, color: GREY });
 
-      y -= 34;
+      const dateText = summary.generatedAt;
+      const dateW = fontRegular.widthOfTextAtSize(dateText, 8.5);
+      currentPage.drawText(dateText, { x: PAGE_WIDTH - MARGIN - dateW, y: y - 18, size: 8.5, font: fontRegular, color: GREY });
+      const siteText = 'shipcrop.com';
+      const siteW = fontBold.widthOfTextAtSize(siteText, 9);
+      currentPage.drawText(siteText, { x: PAGE_WIDTH - MARGIN - siteW, y: y - 33, size: 9, font: fontBold, color: BLUE });
 
-      currentPage.drawText(`Generated: ${summary.generatedAt} | Live Verified PDF Extraction Data`, {
-        x: MARGIN,
-        y: y,
-        size: 8.5,
-        font: fontRegular,
-        color: rgb(100 / 255, 116 / 255, 139 / 255)
-      });
+      y -= 52;
+      currentPage.drawRectangle({ x: MARGIN, y: y - 2.5, width: CONTENT_WIDTH, height: 2.5, color: BLUE });
+      y -= 16;
 
-      y -= 14;
+      if (courierFilter !== 'All') {
+        currentPage.drawText(`Courier: ${clean(courierFilter)} only`, { x: MARGIN, y, size: 10, font: fontBold, color: BLUE });
+        y -= 16;
+      }
 
-      currentPage.drawLine({
-        start: { x: MARGIN, y },
-        end: { x: PAGE_WIDTH - MARGIN, y },
-        thickness: 1,
-        color: rgb(226 / 255, 232 / 255, 240 / 255)
-      });
-
-      y -= 14;
-
-      // 4 Metric Cards
+      // ===== KPI cards =====
       const cardWidth = (CONTENT_WIDTH - 24) / 4;
-      const cardHeight = 44;
+      const cardHeight = 46;
       const statsList = [
         { label: 'TOTAL ORDERS', val: String(summary.totalOrders) },
         { label: 'PRODUCTS', val: String(summary.uniqueProducts) },
         { label: 'TOTAL ITEMS', val: String(summary.totalItems) },
         { label: 'COURIERS', val: String(summary.couriers.length) }
       ];
-
       statsList.forEach((st, idx) => {
         const cx = MARGIN + idx * (cardWidth + 8);
         currentPage.drawRectangle({
-          x: cx,
-          y: y - cardHeight,
-          width: cardWidth,
-          height: cardHeight,
-          color: rgb(248 / 255, 250 / 255, 252 / 255),
-          borderColor: rgb(226 / 255, 232 / 255, 240 / 255),
-          borderWidth: 1
+          x: cx, y: y - cardHeight, width: cardWidth, height: cardHeight,
+          color: LIGHT, borderColor: BORDER, borderWidth: 1
         });
-
-        currentPage.drawText(st.label, {
-          x: cx + 10,
-          y: y - 14,
-          size: 7,
-          font: fontBold,
-          color: rgb(100 / 255, 116 / 255, 139 / 255)
-        });
-
-        currentPage.drawText(st.val, {
-          x: cx + 10,
-          y: y - 34,
-          size: 15,
-          font: fontBold,
-          color: rgb(0 / 255, 102 / 255, 255 / 255)
-        });
+        currentPage.drawRectangle({ x: cx, y: y - 3, width: cardWidth, height: 3, color: BLUE });
+        currentPage.drawText(st.label, { x: cx + 10, y: y - 16, size: 7, font: fontBold, color: GREY });
+        currentPage.drawText(st.val, { x: cx + 10, y: y - 37, size: 16, font: fontBold, color: DARK });
       });
+      y -= (cardHeight + 22);
 
-      y -= (cardHeight + 18);
-
-      // Section 1: Courier Summary
-      currentPage.drawText('1. Courier Summary Breakdown', {
-        x: MARGIN,
-        y: y,
-        size: 10.5,
-        font: fontBold,
-        color: rgb(30 / 255, 41 / 255, 59 / 255)
-      });
-      y -= 14;
-
-      currentPage.drawRectangle({
-        x: MARGIN,
-        y: y - 16,
-        width: CONTENT_WIDTH,
-        height: 16,
-        color: rgb(241 / 255, 245 / 255, 249 / 255)
-      });
-      currentPage.drawText('COURIER NAME', { x: MARGIN + 8, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-      currentPage.drawText('ORDERS', { x: MARGIN + 210, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-      currentPage.drawText('TOTAL ITEMS (UNITS)', { x: MARGIN + 300, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-      currentPage.drawText('SHARE %', { x: MARGIN + 430, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-      y -= 16;
-
-      summary.couriers.forEach(c => {
-        const share = ((c.ordersCount / summary.totalOrders) * 100).toFixed(1) + '%';
-        currentPage.drawRectangle({
-          x: MARGIN,
-          y: y - 18,
-          width: CONTENT_WIDTH,
-          height: 18,
-          color: rgb(1, 1, 1),
-          borderColor: rgb(241 / 255, 245 / 255, 249 / 255),
-          borderWidth: 0.5
-        });
-        currentPage.drawText(c.name, { x: MARGIN + 8, y: y - 13, size: 8, font: fontBold, color: rgb(15 / 255, 23 / 255, 42 / 255) });
-        currentPage.drawText(String(c.ordersCount), { x: MARGIN + 210, y: y - 13, size: 8, font: fontRegular, color: rgb(15 / 255, 23 / 255, 42 / 255) });
-        currentPage.drawText(`${c.totalQty} Units`, { x: MARGIN + 300, y: y - 13, size: 8, font: fontBold, color: rgb(0 / 255, 102 / 255, 255 / 255) });
-        currentPage.drawText(share, { x: MARGIN + 430, y: y - 13, size: 8, font: fontRegular, color: rgb(100 / 255, 116 / 255, 139 / 255) });
-        y -= 18;
-      });
-
-      y -= 16;
-
-      // Section 2: Product Breakdown
-      currentPage.drawText('2. Product Manifest & Exact Total Quantities (Summed across matching orders)', {
-        x: MARGIN,
-        y: y,
-        size: 10.5,
-        font: fontBold,
-        color: rgb(30 / 255, 41 / 255, 59 / 255)
-      });
-      y -= 14;
-
-      const drawProdHeader = () => {
-        currentPage.drawRectangle({
-          x: MARGIN,
-          y: y - 16,
-          width: CONTENT_WIDTH,
-          height: 16,
-          color: rgb(241 / 255, 245 / 255, 249 / 255)
-        });
-        currentPage.drawText('#', { x: MARGIN + 6, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-        currentPage.drawText('PRODUCT NAME', { x: MARGIN + 26, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-        currentPage.drawText('SKU', { x: MARGIN + 216, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-        currentPage.drawText('PACK', { x: MARGIN + 306, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-        currentPage.drawText('ORDERS', { x: MARGIN + 361, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-        currentPage.drawText('TOTAL QTY', { x: MARGIN + 406, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-        currentPage.drawText('ORDER IDS', { x: MARGIN + 472, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-        y -= 16;
+      const sectionTitle = (text) => {
+        currentPage.drawText(text, { x: MARGIN, y, size: 11, font: fontBold, color: DARK });
+        y -= 8;
+        currentPage.drawLine({ start: { x: MARGIN, y }, end: { x: PAGE_WIDTH - MARGIN, y }, thickness: 0.7, color: BORDER });
+        y -= 6;
       };
 
-      drawProdHeader();
+      const tableHeader = (cols) => {
+        currentPage.drawRectangle({ x: MARGIN, y: y - 18, width: CONTENT_WIDTH, height: 18, color: rgb(239 / 255, 246 / 255, 255 / 255) });
+        cols.forEach(c => {
+          currentPage.drawText(c.label, { x: MARGIN + c.x, y: y - 13, size: 7.5, font: fontBold, color: rgb(30 / 255, 64 / 255, 175 / 255) });
+        });
+        y -= 18;
+      };
 
-      summary.products.forEach((p, idx) => {
-        if (y < MARGIN + 26) {
+      const newPageIfNeeded = (need) => {
+        if (y < MARGIN + need) {
           currentPage = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
           pagesList.push(currentPage);
           y = PAGE_HEIGHT - MARGIN;
-          currentPage.drawText('OrderFlow - Product Manifest Summary (Continued)', {
-            x: MARGIN,
-            y: y,
-            size: 8.5,
-            font: fontBold,
-            color: rgb(100 / 255, 116 / 255, 139 / 255)
+          if (logoImg) currentPage.drawImage(logoImg, { x: MARGIN, y: y - 24, width: 24, height: 24 });
+          currentPage.drawText('ShipCrop OrderFlow - Summary (Continued)', {
+            x: MARGIN + (logoImg ? 32 : 0), y: y - 16, size: 10, font: fontBold, color: DARK
           });
-          y -= 16;
-          drawProdHeader();
+          y -= 38;
+          return true;
         }
+        return false;
+      };
 
-        const isEven = idx % 2 === 0;
+      // ===== Section 1: Courier Summary (Order ID nahi) =====
+      sectionTitle('Courier Summary');
+      const courierCols = [
+        { label: 'COURIER', x: 10 },
+        { label: 'ORDERS', x: 240 },
+        { label: 'TOTAL ITEMS', x: 320 },
+        { label: 'SHARE', x: 430 }
+      ];
+      tableHeader(courierCols);
+      summary.couriers.forEach((c, idx) => {
+        if (newPageIfNeeded(30)) tableHeader(courierCols);
+        const share = summary.totalOrders > 0 ? ((c.ordersCount / summary.totalOrders) * 100).toFixed(1) + '%' : '0%';
         currentPage.drawRectangle({
-          x: MARGIN,
-          y: y - 19,
-          width: CONTENT_WIDTH,
-          height: 19,
-          color: isEven ? rgb(1, 1, 1) : rgb(248 / 255, 250 / 255, 252 / 255),
-          borderColor: rgb(241 / 255, 245 / 255, 249 / 255),
-          borderWidth: 0.5
+          x: MARGIN, y: y - 21, width: CONTENT_WIDTH, height: 21,
+          color: idx % 2 === 0 ? rgb(1, 1, 1) : LIGHT, borderColor: BORDER, borderWidth: 0.5
         });
-
-        currentPage.drawText(String(idx + 1), { x: MARGIN + 6, y: y - 13, size: 7.5, font: fontRegular, color: rgb(100 / 255, 116 / 255, 139 / 255) });
-
-        let pName = p.name || p.displayName;
-        if (pName.length > 36) pName = pName.slice(0, 34) + '...';
-        currentPage.drawText(pName, { x: MARGIN + 26, y: y - 13, size: 8, font: fontBold, color: rgb(15 / 255, 23 / 255, 42 / 255) });
-
-        let pSku = p.sku || '-';
-        if (pSku.length > 18) pSku = pSku.slice(0, 16) + '...';
-        currentPage.drawText(pSku, { x: MARGIN + 216, y: y - 13, size: 7.5, font: fontBold, color: rgb(29 / 255, 78 / 255, 216 / 255) });
-
-        currentPage.drawText(p.packLabel || 'Single', { x: MARGIN + 306, y: y - 13, size: 7.5, font: p.packSize > 1 ? fontBold : fontRegular, color: p.packSize > 1 ? rgb(146 / 255, 64 / 255, 14 / 255) : rgb(100 / 255, 116 / 255, 139 / 255) });
-
-        currentPage.drawText(String(p.ordersCount), { x: MARGIN + 361, y: y - 13, size: 8, font: fontRegular, color: rgb(15 / 255, 23 / 255, 42 / 255) });
-
-        currentPage.drawRectangle({
-          x: MARGIN + 404,
-          y: y - 16,
-          width: 48,
-          height: 13,
-          color: rgb(239 / 255, 246 / 255, 255 / 255),
-          borderColor: rgb(191 / 255, 219 / 255, 254 / 255),
-          borderWidth: 0.5
-        });
-        currentPage.drawText(`${p.totalQty} Units`, { x: MARGIN + 408, y: y - 12.5, size: 7.5, font: fontBold, color: rgb(29 / 255, 78 / 255, 216 / 255) });
-
-        let oList = p.orderIds.join(', ');
-        if (oList.length > 14) oList = oList.slice(0, 12) + '...';
-        currentPage.drawText(oList, { x: MARGIN + 472, y: y - 13, size: 7, font: fontRegular, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-
-        y -= 19;
+        currentPage.drawText(fit(c.name, 34), { x: MARGIN + 10, y: y - 14.5, size: 9, font: fontBold, color: DARK });
+        currentPage.drawText(String(c.ordersCount), { x: MARGIN + 240, y: y - 14.5, size: 9, font: fontRegular, color: DARK });
+        currentPage.drawText(`${c.totalQty} Units`, { x: MARGIN + 320, y: y - 14.5, size: 9, font: fontBold, color: BLUE });
+        currentPage.drawText(share, { x: MARGIN + 430, y: y - 14.5, size: 9, font: fontRegular, color: GREY });
+        y -= 21;
       });
 
-      // Page Footers
+      y -= 20;
+
+      // ===== Section 2: Product Manifest (Order ID nahi) =====
+      newPageIfNeeded(80);
+      sectionTitle(`Product Manifest  (${summary.products.length} Products | ${summary.totalItems} Total Units)`);
+      const prodCols = [
+        { label: '#', x: 8 },
+        { label: 'PRODUCT NAME', x: 30 },
+        { label: 'SKU', x: 262 },
+        { label: 'PACK', x: 352 },
+        { label: 'ORDERS', x: 412 },
+        { label: 'TOTAL QTY', x: 462 }
+      ];
+      tableHeader(prodCols);
+      summary.products.forEach((p, idx) => {
+        if (newPageIfNeeded(30)) tableHeader(prodCols);
+        currentPage.drawRectangle({
+          x: MARGIN, y: y - 21, width: CONTENT_WIDTH, height: 21,
+          color: idx % 2 === 0 ? rgb(1, 1, 1) : LIGHT, borderColor: BORDER, borderWidth: 0.5
+        });
+        currentPage.drawText(String(idx + 1), { x: MARGIN + 8, y: y - 14.5, size: 8, font: fontRegular, color: GREY });
+        currentPage.drawText(fit(p.name || p.displayName, 40), { x: MARGIN + 30, y: y - 14.5, size: 8.5, font: fontBold, color: DARK });
+        currentPage.drawText(fit(p.sku || '-', 16), { x: MARGIN + 262, y: y - 14.5, size: 8, font: fontBold, color: rgb(29 / 255, 78 / 255, 216 / 255) });
+        const isPack = p.packSize > 1 || p.packLabel === 'Combo';
+        currentPage.drawText(clean(p.packLabel || 'Single'), {
+          x: MARGIN + 352, y: y - 14.5, size: 8,
+          font: isPack ? fontBold : fontRegular,
+          color: isPack ? rgb(146 / 255, 64 / 255, 14 / 255) : GREY
+        });
+        currentPage.drawText(String(p.ordersCount), { x: MARGIN + 412, y: y - 14.5, size: 8.5, font: fontRegular, color: DARK });
+        currentPage.drawText(`${p.totalQty} Units`, { x: MARGIN + 462, y: y - 14.5, size: 8.5, font: fontBold, color: BLUE });
+        y -= 21;
+      });
+
+      // ===== Footer har page par =====
       const totalPages = pagesList.length;
       pagesList.forEach((p, idx) => {
-        p.drawText(`Page ${idx + 1} of ${totalPages}  |  Generated by ShipCrop OrderFlow`, {
-          x: MARGIN,
-          y: MARGIN - 18,
-          size: 7.5,
-          font: fontRegular,
-          color: rgb(148 / 255, 163 / 255, 184 / 255)
+        p.drawLine({ start: { x: MARGIN, y: MARGIN - 6 }, end: { x: PAGE_WIDTH - MARGIN, y: MARGIN - 6 }, thickness: 0.7, color: BORDER });
+        p.drawText('ShipCrop.com  |  Founded by Sayyan Siddi Ahmeda', {
+          x: MARGIN, y: MARGIN - 18, size: 7.5, font: fontRegular, color: GREY
         });
+        const pageText = `Page ${idx + 1} of ${totalPages}`;
+        const pw = fontRegular.widthOfTextAtSize(pageText, 7.5);
+        p.drawText(pageText, { x: PAGE_WIDTH - MARGIN - pw, y: MARGIN - 18, size: 7.5, font: fontRegular, color: GREY });
       });
 
       const pdfBytes = await pdfDoc.save();
       const blob = new Blob([pdfBytes], { type: 'application/pdf' });
-      this._triggerBlobDownload(blob, `OrderFlow_Summary_${Date.now()}.pdf`);
+      const suffix = courierFilter !== 'All' ? `_${clean(courierFilter).replace(/\s+/g, '-')}` : '';
+      this._triggerBlobDownload(blob, `ShipCrop_OrderFlow_Summary${suffix}.pdf`);
 
     } catch (err) {
       console.error('Failed to generate Summary PDF:', err);
