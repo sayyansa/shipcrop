@@ -1118,3 +1118,8 @@ h2 {
   .footer-credit { padding: 10px 0 6px !important; font-size: 12.5px; margin: 0 !important; }
   .footer-bottom { padding-top: 12px !important; gap: 10px; }
 }
+@media (max-width: 767px) {
+  body { padding-bottom: 62px !important; }
+  .site-footer { padding-bottom: 4px !important; margin-bottom: 0 !important; }
+  .footer-credit { padding: 8px 0 4px !important; }
+}
