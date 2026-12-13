@@ -1827,7 +1827,6 @@ class OrderFlowApp {
           <td style="text-align: center;"><span class="summary-orders-pill">${c.ordersCount}</span></td>
           <td style="text-align: center;"><span class="summary-qty-pill">${c.totalQty} Units</span></td>
           <td style="text-align: center; color: #64748b; font-weight: 600;">${sharePct}</td>
-          <td><div class="summary-order-ids-list">${this.escapeHtml(c.orderIds.slice(0, 10).join(', '))}${c.orderIds.length > 10 ? ` <em>(+${c.orderIds.length - 10} more)</em>` : ''}</div></td>
         </tr>
       `;
     });
@@ -1845,7 +1844,6 @@ class OrderFlowApp {
           <td style="text-align: center;">${packBadge}</td>
           <td style="text-align: center;"><span class="summary-orders-pill">${p.ordersCount}</span></td>
           <td style="text-align: center;"><span class="summary-qty-pill">${p.totalQty} Units</span></td>
-          <td><div class="summary-order-ids-list">${this.escapeHtml(p.orderIds.slice(0, 8).join(', '))}${p.orderIds.length > 8 ? ` <em>(+${p.orderIds.length - 8} more)</em>` : ''}</div></td>
         </tr>
       `;
     });
@@ -1896,7 +1894,6 @@ class OrderFlowApp {
                 <th style="text-align: center;">Orders</th>
                 <th style="text-align: center;">Total Items</th>
                 <th style="text-align: center;">Share %</th>
-                <th>Order IDs</th>
               </tr>
             </thead>
             <tbody>
@@ -1918,12 +1915,11 @@ class OrderFlowApp {
             <thead>
               <tr>
                 <th style="width: 36px; text-align: center;">#</th>
-                <th style="width: 27%;">Product Name</th>
-                <th style="width: 17%;">SKU</th>
-                <th style="width: 92px; text-align: center;">Pack</th>
-                <th style="width: 68px; text-align: center;">Orders</th>
-                <th style="width: 96px; text-align: center;">Total Quantity (Sum)</th>
-                <th>Matching Order IDs</th>
+                <th style="width: 42%;">Product Name</th>
+                <th style="width: 22%;">SKU</th>
+                <th style="width: 100px; text-align: center;">Pack</th>
+                <th style="width: 76px; text-align: center;">Orders</th>
+                <th style="width: 110px; text-align: center;">Total Quantity (Sum)</th>
               </tr>
             </thead>
             <tbody>
@@ -2193,7 +2189,7 @@ class OrderFlowApp {
   }
 
   copySummaryText() {
-    const summary = this.getSummaryData();
+    const summary = this.getSummaryData(this.getSummaryOrders());
     if (summary.totalOrders === 0) return;
 
     let text = `ORDERFLOW COURIER & PRODUCT SUMMARY MANIFEST\n`;
@@ -2210,8 +2206,7 @@ class OrderFlowApp {
 
     text += `2. PRODUCT BREAKDOWN (EXACT TOTAL QUANTITIES SUMMED):\n`;
     summary.products.forEach((p, idx) => {
-      text += `   ${idx + 1}. ${p.displayName} => Total Qty: ${p.totalQty} Units across ${p.ordersCount} order(s)\n`;
-      text += `      Order IDs: ${p.orderIds.join(', ')}\n`;
+      text += `   ${idx + 1}. ${p.name || p.displayName} [SKU: ${p.sku || '-'} | ${p.packLabel || 'Single'}] => Total Qty: ${p.totalQty} Units across ${p.ordersCount} order(s)\n`;
     });
 
     navigator.clipboard.writeText(text).then(() => {
