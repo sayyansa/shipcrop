@@ -1127,3 +1127,7 @@ h2 {
   body { padding-bottom: 54px !important; }
   .footer-credit { padding-bottom: 2px !important; }
 }
+@media (max-width: 767px) {
+  .site-footer .footer-bottom { display: none; }
+  .site-footer.footer-open .footer-bottom { display: flex; }
+}
