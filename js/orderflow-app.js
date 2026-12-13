@@ -1758,8 +1758,9 @@ class OrderFlowApp {
       }
     });
 
-    const products = Array.from(productMap.values()).sort((a, b) => b.totalQty - a.totalQty || a.displayName.localeCompare(b.displayName));
-    const couriers = Array.from(courierMap.values()).sort((a, b) => b.ordersCount - a.ordersCount || a.name.localeCompare(b.name));
+    // Line-wise quantity order: sabse zyada quantity sabse upar (courier + product dono)
+    const products = Array.from(productMap.values()).sort((a, b) => b.totalQty - a.totalQty || b.ordersCount - a.ordersCount || a.displayName.localeCompare(b.displayName));
+    const couriers = Array.from(courierMap.values()).sort((a, b) => b.totalQty - a.totalQty || b.ordersCount - a.ordersCount || a.name.localeCompare(b.name));
 
     return {
       totalOrders,
