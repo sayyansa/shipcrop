@@ -4727,3 +4727,15 @@ img.sc-login-logo,
   }
   .sc-toggle-list .sc-toggle-row > span { font-size: 15px; font-weight: 600; }
 }
+
+/* Settings band dabbe: click par khule, scroll chhota (Ship 2026-12-14) */
+@media (max-width: 767px) {
+  #section-settings .sc-card-header { cursor: pointer; }
+  #section-settings .sc-card-header::after {
+    content: '▾'; margin-left: auto; font-size: 18px; color: #64748b;
+    transition: transform .2s;
+  }
+  #section-settings .sc-card.sc-collapsed .sc-card-body { display: none !important; }
+  #section-settings .sc-card.sc-collapsed .sc-card-header::after { transform: rotate(-90deg); }
+  #section-settings .sc-card { margin-bottom: 10px !important; }
+}

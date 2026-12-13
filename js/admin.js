@@ -53,6 +53,14 @@ function getApiBaseUrl() {
 // DOM READY
 // ============================================================================
 document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.innerWidth > 767) return;
+  document.querySelectorAll('#section-settings .sc-card').forEach(function(card, i) {
+    if (i > 0) card.classList.add('sc-collapsed');
+    const head = card.querySelector('.sc-card-header');
+    if (head) head.addEventListener('click', function() { card.classList.toggle('sc-collapsed'); });
+  });
+});
 
 async function init() {
   adminToken = localStorage.getItem('sc_admin_token');
