@@ -4042,3 +4042,17 @@ img.sc-login-logo,
   .sc-stat-grid { grid-template-columns: repeat(3, 1fr) !important; }
   .sc-card { border-radius: 20px !important; }
 }
+
+/* Mobile fit fix: upar blue patti band, table poori fit (Ship) */
+@media (max-width: 767px) {
+  body::before, body::after { display: none !important; }
+  .sc-app { padding-top: 0 !important; }
+  .sc-table { table-layout: fixed; width: 100%; font-size: 12.5px !important; }
+  .sc-table th, .sc-table td { padding: 10px 6px !important; word-break: break-word; overflow-wrap: anywhere; white-space: normal !important; }
+  .sc-table th { font-size: 10.5px !important; letter-spacing: .02em; }
+  .sc-card-body { overflow-x: hidden; }
+}
+@media (max-width: 767px) {
+  html, body { background: #f2f2f7 !important; background-image: none !important; }
+  .sc-main, .sc-app { background: #f2f2f7 !important; background-image: none !important; }
+}
