@@ -2395,8 +2395,12 @@ function renderRecentEvents(events) {
         } else if (ev.type === 'tool_click') {
           icon = '🛠️';
           text = `Clicked PDF tool: <strong style="color:var(--primary);">${escapeHtml(ev.tool || '')}</strong>`;
+        } else if (ev.action) {
+          icon = '⚡';
+          const toolName = (ev.tool || ev.platform || '').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+          text = `<strong style="color:var(--primary);">${escapeHtml(toolName)}</strong> — ${escapeHtml(ev.action)}${ev.count ? ' (' + ev.count + ')' : ''}${ev.courier ? ' · ' + escapeHtml(ev.courier) : ''}`;
         } else {
-          text = escapeHtml(JSON.stringify(ev));
+          text = 'New activity on ShipCrop';
         }
         return `
           <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg-main, #f8fafc);border-radius:6px;font-size:12.5px;border:1px solid var(--border);">
