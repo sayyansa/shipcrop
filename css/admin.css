@@ -4587,3 +4587,14 @@ img.sc-login-logo,
   .sc-admin-chats-reply-input::placeholder { font-size: 15px; color: #8696a0; }
   .sc-admin-chats-reply-input { font-size: 15.5px !important; }
 }
+
+/* Scroll bug fix: overflow-x hidden scroll rok raha tha (Ship 2026-12-14) */
+@media (max-width: 767px) {
+  html, body {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    height: auto !important;
+    touch-action: pan-y;
+  }
+  .sc-main, .sc-content { overflow-x: clip !important; overflow-y: visible !important; }
+}
