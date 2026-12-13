@@ -1113,3 +1113,8 @@ h2 {
   .footer-contact-link { background: #f1f5f9; padding: 9px 14px; border-radius: 999px; }
   .footer-credit { text-align: center; padding: 14px 0 22px; font-size: 13px; color: #94a3b8; }
 }
+@media (max-width: 767px) {
+  .site-footer { padding-bottom: 8px !important; }
+  .footer-credit { padding: 10px 0 6px !important; font-size: 12.5px; margin: 0 !important; }
+  .footer-bottom { padding-top: 12px !important; gap: 10px; }
+}
