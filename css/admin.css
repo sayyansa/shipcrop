@@ -4580,3 +4580,10 @@ img.sc-login-logo,
     overflow-y: auto;
   }
 }
+@media (max-width: 767px) {
+  html, body { overscroll-behavior-y: none; }
+  .sc-topbar { transform: none !important; will-change: auto; }
+  .sc-topbar img { flex-shrink: 0 !important; }
+  .sc-admin-chats-reply-input::placeholder { font-size: 15px; color: #8696a0; }
+  .sc-admin-chats-reply-input { font-size: 15.5px !important; }
+}
