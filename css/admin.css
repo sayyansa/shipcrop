@@ -4071,3 +4071,232 @@ img.sc-login-logo,
   #section-analytics .sc-card-title { font-size: 16px !important; }
   #section-analytics .sc-card-body { font-size: 14px; padding: 8px 16px 16px !important; }
 }
+
+/* Mobile app-card tables (Ship 2026-12-14): table side-scroll band, har row ek saaf card.
+   Purana min-width:600px hi naam kaat raha tha (Amazon -> "azon"). */
+@media (max-width: 767px) {
+  .sc-table-wrap, #section-customers .sc-card-body > div[style*="overflow-x"] {
+    overflow-x: visible !important;
+  }
+  .sc-table {
+    display: block;
+    min-width: 0 !important;
+    width: 100% !important;
+    table-layout: auto;
+    font-size: 14px !important;
+  }
+  .sc-table thead { display: none !important; }
+  .sc-table tbody { display: block; }
+  .sc-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+    row-gap: 4px;
+    background: #f2f2f7;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .sc-table tbody tr:last-child { margin-bottom: 2px; }
+  .sc-table td {
+    display: block;
+    padding: 2px 0 !important;
+    border: none !important;
+    white-space: normal !important;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .sc-table td::before {
+    color: #8e8e93;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  /* Platforms: naam + status upar, detail neeche, button barabar */
+  #section-platforms .sc-card-header {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px;
+  }
+  #section-platforms .sc-card-header .sc-btn { width: 100%; }
+  #section-platforms .sc-table td:nth-child(1) {
+    grid-column: 1; grid-row: 1;
+    font-size: 17px; align-self: center;
+  }
+  #section-platforms .sc-table td:nth-child(5) {
+    grid-column: 2; grid-row: 1;
+    text-align: right; align-self: center;
+  }
+  #section-platforms .sc-table td:nth-child(2),
+  #section-platforms .sc-table td:nth-child(3),
+  #section-platforms .sc-table td:nth-child(4) { grid-column: 1 / -1; }
+  #section-platforms .sc-table td:nth-child(2)::before { content: "Output Size: "; }
+  #section-platforms .sc-table td:nth-child(3)::before { content: "Crop Mode: "; }
+  #section-platforms .sc-table td:nth-child(4)::before { content: "Keywords: "; }
+  #section-platforms .sc-table td:nth-child(6),
+  #section-platforms .sc-table td:nth-child(7) { padding-top: 8px !important; }
+  #section-platforms .sc-table td:nth-child(6) .sc-btn,
+  #section-platforms .sc-table td:nth-child(7) .sc-btn {
+    width: 100%; min-height: 44px; border-radius: 12px !important;
+  }
+
+  /* Customers: naam upar poori chaudi, baaki label ke saath */
+  #customersTable td:nth-child(1) {
+    grid-column: 1 / -1;
+    font-size: 16px; font-weight: 700;
+  }
+  #customersTable td:nth-child(2),
+  #customersTable td:nth-child(3),
+  #customersTable td:nth-child(4),
+  #customersTable td:nth-child(5),
+  #customersTable td:nth-child(6),
+  #customersTable td:nth-child(7),
+  #customersTable td:nth-child(8) { grid-column: 1 / -1; }
+  #customersTable td:nth-child(2)::before { content: "Contact: "; }
+  #customersTable td:nth-child(3)::before { content: "Auth: "; }
+  #customersTable td:nth-child(4)::before { content: "Joined: "; }
+  #customersTable td:nth-child(5)::before { content: "Last Login: "; }
+  #customersTable td:nth-child(6)::before { content: "Total Logins: "; }
+  #customersTable td:nth-child(7)::before { content: "Processed PDFs: "; }
+  #customersTable td:nth-child(8)::before { content: "Status: "; }
+}
+
+/* ============================================================
+   ADMIN MOBILE APP COMFORT — sab 11 page (Ship 2026-12-14)
+   Har page: bada saaf text, ungli-bhar button, kuch kata nahi,
+   side-scroll nahi. Yehi layout kal ko app banane par bhi chalega.
+   ============================================================ */
+@media (max-width: 767px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-size: 15.5px; line-height: 1.55; }
+  .sc-content {
+    padding: 14px 14px calc(40px + env(safe-area-inset-bottom)) !important;
+  }
+  .sc-topbar {
+    padding-top: calc(10px + env(safe-area-inset-top)) !important;
+  }
+  .sc-page-title, #pageTitle {
+    font-size: 19px !important; font-weight: 700;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sc-sidebar { width: min(84vw, 320px) !important; }
+  .sc-nav-item { min-height: 52px; font-size: 15.5px; }
+
+  /* Card header: title upar, button neeche barabar chaudi ke */
+  .sc-card-header {
+    flex-wrap: wrap; gap: 10px;
+  }
+  .sc-card-header .sc-topbar-actions,
+  .sc-card-header > div:last-child:not(:only-child) {
+    display: flex; gap: 8px; flex: 1 1 100%;
+  }
+  .sc-card-header .sc-topbar-actions .sc-btn,
+  .sc-card-header > div:last-child:not(:only-child) .sc-btn {
+    flex: 1; min-height: 46px;
+  }
+  .sc-card-title { font-size: 16.5px !important; line-height: 1.35; }
+  .sc-card-body { font-size: 15px; }
+
+  /* Sab button ungli se aaram se dabne wale */
+  .sc-btn { min-height: 48px; font-size: 15px; padding: 10px 16px; }
+  .sc-btn-sm { min-height: 44px; font-size: 14px; }
+  .sc-btn-full { width: 100%; }
+
+  /* Sab input/select/textarea: bade, 16px (zoom nahi hoga) */
+  .sc-app input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .sc-app select,
+  .sc-app textarea,
+  .sc-modal input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .sc-modal select,
+  .sc-modal textarea {
+    width: 100% !important;
+    max-width: 100%;
+    min-height: 50px;
+    font-size: 16px !important;
+    padding: 12px 14px !important;
+    border-radius: 14px !important;
+    box-sizing: border-box;
+  }
+  .sc-app textarea, .sc-modal textarea { min-height: 96px; line-height: 1.5; }
+  .sc-label { font-size: 14.5px; margin-bottom: 6px; }
+  .sc-form-row, .sc-two-col { grid-template-columns: 1fr !important; gap: 14px !important; }
+  .sc-form-full { grid-column: 1 / -1; }
+  .sc-margins-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .sc-checkbox-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .sc-checkbox-item {
+    display: flex; align-items: center; gap: 10px;
+    min-height: 48px; padding: 10px 14px;
+    background: #f2f2f7; border-radius: 14px; font-size: 15px;
+  }
+  .sc-checkbox-item input[type="checkbox"] { width: 22px; height: 22px; flex-shrink: 0; }
+  .sc-tags-input { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Messages: search poori chaudi, filter chip ek line mein scroll */
+  .sc-filter-bar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+  .sc-search-box {
+    display: flex; align-items: center; gap: 8px;
+    background: #f2f2f7; border-radius: 14px; padding: 0 14px;
+  }
+  .sc-search-box input {
+    border: none !important; background: transparent !important;
+    box-shadow: none !important; padding-left: 0 !important;
+  }
+  .sc-filter-tabs {
+    display: flex; gap: 8px; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .sc-filter-tabs::-webkit-scrollbar { display: none; }
+  .sc-filter-tabs .sc-tab {
+    flex: 0 0 auto; min-height: 42px; padding: 8px 18px;
+    border: none; border-radius: 999px;
+    background: #f2f2f7; color: #3a3a3c;
+    font-size: 14.5px; font-weight: 600;
+  }
+  .sc-filter-tabs .sc-tab.active { background: #0071e3; color: #fff; }
+  .sc-message-thread { border-radius: 16px; margin-bottom: 12px; }
+  .sc-message-header { padding: 14px 16px; min-height: 56px; }
+
+  /* Support chat list: badi tap wali row */
+  .sc-admin-chat-item { padding: 14px 16px !important; min-height: 64px; }
+  .sc-admin-chat-item-name { font-size: 15.5px; }
+  .sc-admin-chat-item-preview { font-size: 13.5px; line-height: 1.45; }
+
+  /* Files / tools grid */
+  .sc-files-grid { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+  .sc-file-name { font-size: 13.5px; word-break: break-word; }
+  .sc-tools-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+
+  /* Modal: neeche se aane wali app sheet jaisi */
+  .sc-modal {
+    width: 100% !important; max-width: 100% !important;
+    max-height: 92dvh; overflow-y: auto;
+    border-radius: 24px 24px 0 0 !important;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sc-modal .sc-btn { flex: 1; }
+
+  /* Kuch bhi screen se bahar nahi */
+  .sc-section, .sc-card, .sc-card-body { max-width: 100%; }
+  .sc-card-body img, .sc-section img { max-width: 100%; height: auto; }
+  .sc-badge { font-size: 12.5px; padding: 4px 10px; white-space: nowrap; }
+}
+@media (max-width: 767px) {
+  /* Filter chip chaaro ek line mein poori fit, kata hua nahi */
+  .sc-filter-tabs { overflow-x: visible; }
+  .sc-filter-tabs .sc-tab { flex: 1; padding: 8px 6px; font-size: 13.5px; }
+  /* Message row: naam/email upar, subject+badge neeche left se */
+  .sc-message-header { display: flex; flex-direction: column; gap: 6px; }
+  .sc-message-header > div:last-child {
+    text-align: left !important; margin-left: 18px !important;
+  }
+  .sc-message-header > div:last-child > div:last-child {
+    justify-content: flex-start !important;
+  }
+}
+@media (max-width: 767px) {
+  .sc-filter-tabs .sc-tab { text-align: center; }
+}
