@@ -2800,3 +2800,76 @@ async function checkNewMessagesBadge() {
     _lastUnreadMessages = count;
   } catch (e) {}
 }
+
+// ============================================================================
+// ADMIN APP SHORTCUT + PUSH NOTIFICATION (Ship ki request)
+// Phone par app icon install hoga, message aane par notification aayega —
+// app band ho tab bhi (Web Push).
+// ============================================================================
+let _deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  _deferredInstallPrompt = e;
+});
+
+function _b64UrlToUint8(base64) {
+  const padding = '='.repeat((4 - (base64.length % 4)) % 4);
+  const raw = atob((base64 + padding).replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
+}
+
+async function shipCropEnablePush() {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+    showToast('Is browser mein push notification support nahi hai. Chrome use karo.', 'error');
+    return false;
+  }
+  const reg = await navigator.serviceWorker.register('sw-admin.js');
+  await navigator.serviceWorker.ready;
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') {
+    showToast('Notification ke liye Allow dabana padega.', 'error');
+    return false;
+  }
+  const keyRes = await apiCall('/api/admin/push-key');
+  if (!keyRes || !keyRes.publicKey) throw new Error('Push key nahi mili');
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) {
+    sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: _b64UrlToUint8(keyRes.publicKey)
+    });
+  }
+  await apiCall('/api/admin/push-subscribe', {
+    method: 'POST',
+    body: JSON.stringify({ subscription: sub.toJSON() })
+  });
+  return true;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('btnInstallAdminApp');
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    try {
+      if (!location.hostname.endsWith('shipcrop.com')) {
+        showToast('App asli website shipcrop.com/admin.html se install hoga. Wahan login karke ye button dabao.', 'error');
+        return;
+      }
+      // 1) Notification on karo (push)
+      const pushOk = await shipCropEnablePush();
+      // 2) App install prompt
+      if (_deferredInstallPrompt) {
+        _deferredInstallPrompt.prompt();
+        await _deferredInstallPrompt.userChoice;
+        _deferredInstallPrompt = null;
+        showToast(pushOk ? 'Ho gaya! App install + notification dono on hain. Ab message aane par phone par notification aayega.' : 'App install ho gaya.', 'success');
+      } else if (window.matchMedia('(display-mode: standalone)').matches) {
+        showToast('App pehle se install hai. Notification on ho gaya hai.', 'success');
+      } else {
+        showToast('Notification on ho gaya. App icon ke liye Chrome menu (⋮) → "Add to Home screen" dabao.', 'success');
+      }
+    } catch (err) {
+      showToast('Notification on nahi hua: ' + err.message, 'error');
+    }
+  });
+});

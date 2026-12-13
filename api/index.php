@@ -151,6 +151,140 @@ function writeJson($filePath, $data, $syncPaths = []) {
 }
 
 
+
+// ============================================================================
+// WEB PUSH NOTIFICATION (admin phone par, app band ho tab bhi)
+// VAPID keys server par banti hain, private key data/ mein rehti hai.
+// ============================================================================
+function b64urlEncode($data) {
+    return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
+}
+function b64urlDecode($data) {
+    $pad = strlen($data) % 4;
+    if ($pad) $data .= str_repeat('=', 4 - $pad);
+    return base64_decode(strtr($data, '-_', '+/'));
+}
+function ecPointFromPem($pem) {
+    $details = openssl_pkey_get_details(openssl_pkey_get_private($pem));
+    $x = str_pad($details['ec']['x'], 32, "\x00", STR_PAD_LEFT);
+    $y = str_pad($details['ec']['y'], 32, "\x00", STR_PAD_LEFT);
+    return "\x04" . $x . $y;
+}
+function ecPemFromPoint($point) {
+    $der = hex2bin('3059301306072a8648ce3d020106082a8648ce3d030107034200') . $point;
+    return "-----BEGIN PUBLIC KEY-----\n" . chunk_split(base64_encode($der), 64, "\n") . "-----END PUBLIC KEY-----\n";
+}
+function vapidKeys($dataDir) {
+    $file = $dataDir . '/vapid.json';
+    $keys = readJson($file, []);
+    if (!empty($keys['privateKeyPem']) && !empty($keys['publicKey'])) return $keys;
+    $res = openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPENSSL_KEYTYPE_EC]);
+    openssl_pkey_export($res, $pem);
+    $keys = ['privateKeyPem' => $pem, 'publicKey' => b64urlEncode(ecPointFromPem($pem))];
+    writeJson($file, $keys);
+    return $keys;
+}
+function vapidJwt($endpoint, $privatePem) {
+    $parts = parse_url($endpoint);
+    $aud = $parts['scheme'] . '://' . $parts['host'] . (isset($parts['port']) ? ':' . $parts['port'] : '');
+    $header = b64urlEncode(json_encode(['typ' => 'JWT', 'alg' => 'ES256']));
+    $payload = b64urlEncode(json_encode([
+        'aud' => $aud,
+        'exp' => time() + 43200,
+        'sub' => 'mailto:support@shipcrop.com'
+    ]));
+    $unsigned = $header . '.' . $payload;
+    openssl_sign($unsigned, $derSig, $privatePem, OPENSSL_ALGO_SHA256);
+    // DER signature -> raw r||s
+    $offset = 2;
+    if (ord($derSig[1]) > 0x80) $offset += ord($derSig[1]) - 0x80;
+    $rLen = ord($derSig[$offset + 1]);
+    $r = substr($derSig, $offset + 2, $rLen);
+    $sOffset = $offset + 2 + $rLen;
+    $sLen = ord($derSig[$sOffset + 1]);
+    $s = substr($derSig, $sOffset + 2, $sLen);
+    $raw = str_pad(ltrim($r, "\x00"), 32, "\x00", STR_PAD_LEFT)
+         . str_pad(ltrim($s, "\x00"), 32, "\x00", STR_PAD_LEFT);
+    return $unsigned . '.' . b64urlEncode($raw);
+}
+function hkdfExpand($prk, $info, $length) {
+    $out = ''; $t = ''; $i = 1;
+    while (strlen($out) < $length) {
+        $t = hash_hmac('sha256', $t . $info . chr($i), $prk, true);
+        $out .= $t; $i++;
+    }
+    return substr($out, 0, $length);
+}
+function pushEncryptPayload($payload, $uaPublicB64, $authB64) {
+    $uaPublic = b64urlDecode($uaPublicB64);
+    $authSecret = b64urlDecode($authB64);
+    $eph = openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPENSSL_KEYTYPE_EC]);
+    openssl_pkey_export($eph, $ephPem);
+    $asPublic = ecPointFromPem($ephPem);
+    $shared = openssl_pkey_derive(ecPemFromPoint($uaPublic), $eph, 32);
+    $prk1 = hash_hmac('sha256', $shared, $authSecret, true);
+    $ikm = hkdfExpand($prk1, "WebPush: info\x00" . $uaPublic . $asPublic, 32);
+    $salt = random_bytes(16);
+    $prk2 = hash_hmac('sha256', $ikm, $salt, true);
+    $cek = hkdfExpand($prk2, "Content-Encoding: aes128gcm\x00", 16);
+    $nonce = hkdfExpand($prk2, "Content-Encoding: nonce\x00", 12);
+    $tag = '';
+    $cipher = openssl_encrypt($payload . "\x02", 'aes-128-gcm', $cek, OPENSSL_RAW_DATA, $nonce, $tag, '', 16);
+    return $salt . pack('N', 4096) . chr(65) . $asPublic . $cipher . $tag;
+}
+function sendPushToAdmins($dataDir, $title, $body, $url = '/admin.html') {
+    try {
+        $subsFile = $dataDir . '/push_subscriptions.json';
+        $subs = readJson($subsFile, []);
+        if (!is_array($subs) || !count($subs)) return;
+        $keys = vapidKeys($dataDir);
+        $payload = json_encode(['title' => $title, 'body' => $body, 'url' => $url]);
+        $keep = [];
+        foreach ($subs as $sub) {
+            $endpoint = $sub['endpoint'] ?? '';
+            $p256dh = $sub['keys']['p256dh'] ?? '';
+            $auth = $sub['keys']['auth'] ?? '';
+            if (!$endpoint || !$p256dh || !$auth) continue;
+            $encrypted = pushEncryptPayload($payload, $p256dh, $auth);
+            $headers = [
+                'Authorization: vapid t=' . vapidJwt($endpoint, $keys['privateKeyPem']) . ', k=' . $keys['publicKey'],
+                'Content-Encoding: aes128gcm',
+                'Content-Type: application/octet-stream',
+                'TTL: 86400',
+                'Urgency: high'
+            ];
+            $status = 0;
+            if (function_exists('curl_init')) {
+                $ch = curl_init($endpoint);
+                curl_setopt_array($ch, [
+                    CURLOPT_RETURNTRANSFER => true,
+                    CURLOPT_POST => true,
+                    CURLOPT_POSTFIELDS => $encrypted,
+                    CURLOPT_HTTPHEADER => $headers,
+                    CURLOPT_TIMEOUT => 8
+                ]);
+                curl_exec($ch);
+                $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+                curl_close($ch);
+            } else {
+                $ctx = stream_context_create(['http' => [
+                    'method' => 'POST', 'timeout' => 8,
+                    'header' => implode("\r\n", $headers),
+                    'content' => $encrypted, 'ignore_errors' => true
+                ]]);
+                @file_get_contents($endpoint, false, $ctx);
+                if (!empty($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
+                    $status = (int)$m[1];
+                }
+            }
+            if ($status !== 404 && $status !== 410) $keep[] = $sub;
+        }
+        if (count($keep) !== count($subs)) writeJson($subsFile, $keep);
+    } catch (Throwable $e) {
+        // Notification fail ho to bhi message flow nahi rukna chahiye
+    }
+}
+
 // Approximate click location (country/state/city) from visitor IP.
 // The IP itself is never stored — only a one-way hash cache key + place names.
 function geoLocateClick($dataDir) {
@@ -973,6 +1107,10 @@ switch ($endpoint) {
             "User: " . ($user['name'] ?? 'Unknown') . " (" . ($user['email'] ?? $user['mobile'] ?? 'No email') . ")\nUser ID: {$userId}\n\nMessage:\n{$text}"
         );
 
+        sendPushToAdmins($dataDir,
+            'ShipCrop Support — Naya Message',
+            ($user['name'] ?? 'Ek user') . ': ' . mb_substr($text, 0, 90));
+
         http_response_code(201);
         echo json_encode([
             'success' => true,
@@ -1005,6 +1143,35 @@ switch ($endpoint) {
     // =========================================================================
     // ADMIN AUTHENTICATION
     // =========================================================================
+    case 'admin/push-key':
+        requireAdminAuth($sessionsFile);
+        $keys = vapidKeys($dataDir);
+        echo json_encode(['success' => true, 'publicKey' => $keys['publicKey']]);
+        exit();
+
+    case 'admin/push-subscribe':
+        requireAdminAuth($sessionsFile);
+        if ($method === 'POST') {
+            $sub = $body['subscription'] ?? null;
+            if (is_array($sub) && !empty($sub['endpoint']) && !empty($sub['keys']['p256dh']) && !empty($sub['keys']['auth'])) {
+                $subsFile = $dataDir . '/push_subscriptions.json';
+                $subs = readJson($subsFile, []);
+                $subs = array_values(array_filter(is_array($subs) ? $subs : [], fn($x) => ($x['endpoint'] ?? '') !== $sub['endpoint']));
+                $subs[] = [
+                    'endpoint' => $sub['endpoint'],
+                    'keys' => ['p256dh' => $sub['keys']['p256dh'], 'auth' => $sub['keys']['auth']],
+                    'createdAt' => gmdate('Y-m-d\TH:i:s\Z')
+                ];
+                writeJson($subsFile, $subs);
+                echo json_encode(['success' => true]);
+            } else {
+                http_response_code(400);
+                echo json_encode(['success' => false, 'error' => 'Invalid subscription']);
+            }
+            exit();
+        }
+        break;
+
     case 'admin/login':
         if ($method === 'POST') {
             // Check rate limiting (DB with fallback)
@@ -2189,6 +2356,10 @@ switch ($endpoint) {
             $messages = readJson($messagesFile, []);
             array_unshift($messages, $msg);
             writeJson($messagesFile, $messages, $syncMessages);
+
+            sendPushToAdmins($dataDir,
+                'ShipCrop — Naya Message',
+                $name . ': ' . $topic);
 
             // 1. Direct Email Dispatch via Automatic Free Gateway to support@shipcrop.com
             $gatewayPayload = json_encode([
