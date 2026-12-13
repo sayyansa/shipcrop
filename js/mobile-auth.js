@@ -2369,6 +2369,26 @@
         }
       } catch (err) {
         console.warn('Backend request fallback to local session:', err);
+        // GitHub Pages preview: backend wahan nahi hota, isliye Google se
+        // verified naam/email ke saath local preview session banao taaki
+        // login preview par dikhe. Asli account shipcrop.com par banta hai.
+        if (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io')) {
+          const previewUser = {
+            id: 'preview-' + email,
+            email,
+            name: name || (email ? email.split('@')[0] : 'Customer'),
+            provider: 'google',
+            preview: true
+          };
+          this.saveSession('preview-google-session', previewUser);
+          this.updateUIState();
+          try {
+            window.dispatchEvent(new CustomEvent('shipcrop-auth-changed', { detail: { user: this.currentUser } }));
+          } catch (e) {}
+          this.openAuthModal('account');
+          this.showAlert(`Signed in with Google as ${email} (Preview)`, 'success');
+          return;
+        }
         // Display clear feedback
         this.showAlert(err.message || 'Google sign-in encountered an issue.', 'error');
       }
