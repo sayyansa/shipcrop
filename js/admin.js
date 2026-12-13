@@ -43,7 +43,7 @@ function getApiBaseUrl() {
     return 'http://localhost:3000';
   }
   // GitHub preview par admin login live API se hoga
-  if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
+  if (typeof window !== 'undefined' && !window.location.hostname.endsWith('shipcrop.com') && window.location.hostname !== 'localhost') {
     return 'https://shipcrop.com';
   }
   return '';
