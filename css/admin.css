@@ -3979,3 +3979,21 @@ img.sc-login-logo,
   .sc-card-title { font-size: 16px !important; }
   .sc-card-body { font-size: 14px; }
 }
+
+/* Mobile app jaisa chat (Ship ki request) */
+@media (max-width: 767px) {
+  .sc-admin-chats-layout { height: calc(100dvh - 190px) !important; min-height: 420px; border-radius: 16px; overflow: hidden; }
+  .sc-admin-chats-active-wrap { height: 100%; }
+  .sc-admin-chats-active-header { padding: 10px 12px; }
+  .sc-admin-chat-back-btn { display: inline-flex !important; min-height: 40px; padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+  .sc-admin-chat-header-name { font-size: 16px; }
+  .sc-admin-chat-header-email { font-size: 13px; }
+  .sc-admin-chat-header-badge { display: none; }
+  .sc-admin-chats-messages-scroll { padding: 14px 12px; gap: 10px; background: #eef2f7; }
+  .sc-admin-msg-bubble { max-width: 84%; padding: 10px 14px; border-radius: 16px; font-size: 15px; }
+  .sc-admin-msg-text { font-size: 15px; }
+  .sc-admin-chats-reply-form { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #e2e8f0; }
+  .sc-admin-chats-reply-input { font-size: 16px !important; border-radius: 14px; padding: 12px 14px; min-height: 50px; }
+  #btnAdminSendReply { min-height: 50px; padding: 12px 22px; font-size: 15px; border-radius: 14px; }
+  .sc-admin-chats-list { max-height: none; }
+}
