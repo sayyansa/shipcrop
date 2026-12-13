@@ -516,6 +516,22 @@
       if (sendBtn) sendBtn.disabled = true;
       this.clearError();
 
+      // Send dabate hi input khali + message turant dikhao (server ka wait nahi)
+      input.value = '';
+      input.style.height = 'auto';
+      const ccEl = document.getElementById('scChatCharCount');
+      if (ccEl) ccEl.textContent = '0 / 1000';
+      const tempMsg = {
+        id: 'temp_' + Date.now(),
+        sender: 'user',
+        senderName: 'You',
+        text: rawText,
+        timestamp: new Date().toISOString(),
+        sending: true
+      };
+      this.messages.push(tempMsg);
+      this.renderMessages();
+
       try {
         const res = await fetch(`${this.getApiBase()}/api/chat/send`, {
           method: 'POST',
@@ -546,20 +562,19 @@
           throw new Error(data.error || 'Failed to send message.');
         }
 
-        // Successfully sent: clear input immediately without reload
-        input.value = '';
-        input.style.height = 'auto';
-        const charCount = document.getElementById('scChatCharCount');
-        if (charCount) charCount.textContent = '0 / 1000';
-
-        // Append message and render instantly in user window
+        // Server ne confirm kiya: temp message ko asli se badlo
         if (data.conversation && Array.isArray(data.conversation.messages)) {
           this.messages = data.conversation.messages;
         } else if (data.message) {
+          this.messages = this.messages.filter(m => m.id !== tempMsg.id);
           this.messages.push(data.message);
         }
         this.renderMessages();
       } catch (err) {
+        // Fail hua to message wapas input mein daal do, khoye nahi
+        this.messages = this.messages.filter(m => m.id !== tempMsg.id);
+        this.renderMessages();
+        if (!input.value) input.value = rawText;
         this.showError(err.message || 'Failed to send message. Please try again.');
       } finally {
         this.isSending = false;
