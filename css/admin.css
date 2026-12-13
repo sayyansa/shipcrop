@@ -4330,3 +4330,23 @@ img.sc-login-logo,
     padding: 0 !important;
   }
 }
+
+/* Messages page poora screen fit, khali jagah nahi (Ship 2026-12-14) */
+@media (max-width: 767px) {
+  .sc-filter-tabs .sc-tab {
+    display: flex; align-items: center; justify-content: center;
+    text-align: center !important;
+  }
+  #section-messages > .sc-card {
+    min-height: calc(100dvh - 150px);
+    display: flex; flex-direction: column;
+  }
+  #section-messages .sc-card-body {
+    flex: 1; display: flex; flex-direction: column;
+  }
+  #messagesContainer { flex: 1; display: flex; flex-direction: column; }
+  #messagesContainer .sc-empty-state {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: #8e8e93;
+  }
+}
