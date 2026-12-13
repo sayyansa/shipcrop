@@ -4739,3 +4739,15 @@ img.sc-login-logo,
   #section-settings .sc-card.sc-collapsed .sc-card-header::after { transform: rotate(-90deg); }
   #section-settings .sc-card { margin-bottom: 10px !important; }
 }
+
+/* Full check fix 2026-12-14 raat: stat card khaali jagah kam, file tile text na kate */
+@media (max-width: 767px) {
+  .sc-stat-card { aspect-ratio: auto !important; min-height: 92px; padding: 16px !important; justify-content: center; }
+  .sc-purpose-option { aspect-ratio: auto !important; min-height: 132px; overflow: visible !important; }
+  .sc-purpose-option small { line-height: 1.35; display: block; }
+}
+@media (max-width: 767px) {
+  .sc-nav-item { min-height: 46px !important; padding: 8px 14px !important; }
+  .sc-nav-section-title { margin: 10px 10px 4px !important; }
+  .sc-sidebar-footer { padding-bottom: calc(18px + env(safe-area-inset-bottom)) !important; }
+}
