@@ -4014,3 +4014,31 @@ img.sc-login-logo,
   .sc-admin-chats-reply-input { border-radius: 24px; border: none; padding: 13px 18px; min-height: 50px; max-height: 110px; }
   #btnAdminSendReply { border-radius: 24px; min-height: 50px; }
 }
+
+/* ===== Apple-style mobile app redesign (Ship) ===== */
+@media (max-width: 767px) {
+  body { background: #f2f2f7 !important; -webkit-tap-highlight-color: transparent; }
+  .sc-topbar { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,.85) !important; backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid rgba(0,0,0,.06); padding: 10px 14px !important; }
+  .sc-content { padding: 14px 14px 40px !important; max-width: 100%; }
+  .sc-card { border-radius: 20px !important; border: none !important; box-shadow: 0 1px 3px rgba(0,0,0,.05), 0 8px 24px rgba(0,0,0,.04) !important; margin-bottom: 14px; overflow: hidden; }
+  .sc-card-header { padding: 16px 18px 10px !important; border: none !important; }
+  .sc-card-title { font-size: 17px !important; font-weight: 700; letter-spacing: -.01em; }
+  .sc-card-body { padding: 8px 18px 18px !important; }
+  .sc-stat-grid { grid-template-columns: 1fr 1fr !important; gap: 12px !important; margin-bottom: 14px; }
+  .sc-stat-card { border-radius: 20px !important; padding: 16px !important; border: none !important; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .sc-stat-value { font-size: 26px !important; font-weight: 800; letter-spacing: -.02em; }
+  .sc-stat-label { font-size: 12.5px !important; }
+  .sc-btn { border-radius: 14px !important; min-height: 48px; font-weight: 600; }
+  .sc-btn-primary { background: #0071e3 !important; }
+  .sc-input, input.sc-input, select.sc-input, textarea.sc-input { border-radius: 14px !important; border: 1px solid #d1d1d6 !important; background: #fff; min-height: 50px; }
+  .sc-sidebar { border-radius: 0 24px 24px 0; }
+  .sc-nav-item { border-radius: 14px; margin: 2px 10px; min-height: 52px; font-size: 15.5px; }
+  .sc-table-wrap, .sc-card-body > div[style*="overflow-x"] { -webkit-overflow-scrolling: touch; }
+  h2 { font-size: 20px !important; letter-spacing: -.02em; }
+  .sc-section > .sc-card { margin-top: 0 !important; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sc-content { padding: 20px !important; }
+  .sc-stat-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  .sc-card { border-radius: 20px !important; }
+}
