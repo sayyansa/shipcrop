@@ -3882,3 +3882,61 @@ img.sc-login-logo,
 /* ==========================================================================
    END OF admin.css — ShipCrop Admin Panel v2.0
    ========================================================================== */
+
+/* ===== Admin Option 2: Gehra Neela Sidebar, professional, mobile comfortable ===== */
+.sc-login-page {
+  background: linear-gradient(150deg, #0b1e4b, #0066FF) !important;
+}
+.sc-login-card {
+  border-radius: 22px !important;
+  box-shadow: 0 24px 60px rgba(2, 12, 40, 0.45) !important;
+}
+.sc-sidebar {
+  background: linear-gradient(170deg, #0b1e4b, #0066FF) !important;
+  color: #dbeafe !important;
+  border-right: none !important;
+}
+.sc-sidebar-logo-text { color: #ffffff !important; }
+.sc-sidebar-logo-text span { color: #7dd3fc !important; }
+.sc-sidebar-logo-badge { color: #bfdbfe !important; }
+.sc-nav-section-label { color: #93c5fd !important; }
+.sc-nav-item { color: #dbeafe !important; border-radius: 12px !important; }
+.sc-nav-item:hover { background: rgba(255, 255, 255, 0.12) !important; color: #ffffff !important; }
+.sc-nav-item.active {
+  background: rgba(255, 255, 255, 0.20) !important;
+  color: #ffffff !important;
+  box-shadow: inset 3px 0 0 #38bdf8;
+}
+.sc-user-name { color: #ffffff !important; }
+.sc-user-role { color: #bfdbfe !important; }
+.sc-sidebar-footer { border-top: 1px solid rgba(255, 255, 255, 0.18) !important; }
+.sc-main, .sc-content { background: #f4f8ff !important; }
+.sc-card {
+  background: #ffffff !important;
+  border: 1px solid #e8eefc !important;
+  border-radius: 18px !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05) !important;
+}
+.sc-btn-primary {
+  background: linear-gradient(90deg, #0066FF, #2563eb) !important;
+  border-radius: 12px !important;
+}
+@media (max-width: 860px) {
+  .sc-sidebar {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .sc-nav-item { padding: 13px 14px !important; font-size: 15px !important; }
+  .sc-card { border-radius: 16px !important; }
+  .sc-login-card { margin: 16px !important; }
+}
+.sc-user-badge {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 14px !important;
+}
+.sc-sidebar-footer .sc-btn-secondary {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
