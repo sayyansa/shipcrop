@@ -1,3 +1,12 @@
+// ShipCrop logo progress ring helper (sab PDF tools ke liye)
+window.updateShipCropRing = function (ringId, pctId, pct) {
+  const p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+  const ring = document.getElementById(ringId);
+  if (ring) ring.style.background = `conic-gradient(#0066FF 0 ${p}%, #e2e8f0 ${p}% 100%)`;
+  const label = document.getElementById(pctId);
+  if (label) label.textContent = `${p}%`;
+};
+
 /**
  * ==============================================================================
  * ShipCrop - All PDF Tools Engine
@@ -1330,6 +1339,7 @@
       if (this.progressLabel) this.progressLabel.textContent = text;
       if (this.progressPct) this.progressPct.textContent = `${pct}%`;
       if (this.progressFill) this.progressFill.style.width = `${pct}%`;
+      window.updateShipCropRing('splitProgressRing', 'splitProgressRingPct', pct);
     }
 
     async executeSplit() {
@@ -3124,9 +3134,10 @@
     }
 
     setStatus(text, percent = 0) {
-      if (this.statusContainer) this.statusContainer.style.display = 'flex';
+      if (this.statusContainer) this.statusContainer.style.display = 'block';
       if (this.statusText) this.statusText.textContent = text;
       if (this.progressBar) this.progressBar.style.width = `${percent}%`;
+      window.updateShipCropRing('cropProgressRing', 'cropProgressRingPct', percent);
     }
 
     hideStatus() {
@@ -7575,6 +7586,7 @@
       if (this.progressFill) this.progressFill.style.width = pct + '%';
       if (this.progressPct) this.progressPct.textContent = pct + '%';
       if (this.progressLabel && label) this.progressLabel.textContent = label;
+      window.updateShipCropRing('compressProgressRing', 'compressProgressRingPct', pct);
     }
 
     async compressBuffer(buffer, originalSize, preset, onPage) {

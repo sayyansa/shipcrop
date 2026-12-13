@@ -6731,3 +6731,40 @@ html.mobile-nav-open {
     white-space: normal;
   }
 }
+
+/* Chhota logo ring PDF tools ke liye */
+.progress-ring-sm {
+  width: 92px;
+  height: 92px;
+}
+.progress-ring-sm .progress-ring-inner {
+  width: 72px;
+  height: 72px;
+}
+.progress-ring-sm .progress-ring-inner img {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.progress-ring-sm .progress-ring-pct {
+  font-size: 15px;
+}
+.tool-progress-main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.tool-progress-main > .tool-progress-right {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .tool-progress-main {
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+  }
+  .tool-progress-main > .tool-progress-right {
+    width: 100%;
+  }
+}

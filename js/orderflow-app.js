@@ -1019,6 +1019,10 @@ class OrderFlowApp {
     if (this.progressPercent) {
       this.progressPercent.textContent = `${p}%`;
     }
+    const ofRing = document.getElementById('ofProgressRing');
+    if (ofRing) ofRing.style.background = `conic-gradient(#0066FF 0 ${p}%, #e2e8f0 ${p}% 100%)`;
+    const ofRingPct = document.getElementById('ofProgressRingPct');
+    if (ofRingPct) ofRingPct.textContent = `${p}%`;
     if (this.progressText && message) {
       this.progressText.textContent = message;
     }

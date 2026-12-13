@@ -81,7 +81,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="stylesheet" href="css/orderflow.css?v=20261127_v3.0.0">
   <link rel="stylesheet" href="css/platform-organizer.css?v=20261209_compactv4">
   <link rel="stylesheet" href="css/mobile-auth.css?v=20261127_v3.0.0">
-  <link rel="stylesheet" href="css/style.css?v=20261209_thumbs2.0.0">
+  <link rel="stylesheet" href="css/style.css?v=20261213_ring1">
   <!-- Pre-paint Theme Init (Locked Clean Light Theme) -->
   <script>
     document.documentElement.setAttribute('data-theme', 'light');
@@ -472,6 +472,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- Professional Live Processing Progress Dashboard -->
     <div class="of-progress-section" id="progressSection" role="region" aria-live="polite">
       <div class="of-progress-card">
+       <div class="progress-main">
+        <div class="progress-ring" id="ofProgressRing">
+          <div class="progress-ring-inner">
+            <img src="assets/shipcrop-icon.png" alt="ShipCrop Logo" width="52" height="52">
+            <div class="progress-ring-pct" id="ofProgressRingPct">0%</div>
+          </div>
+        </div>
+        <div class="progress-right">
         <!-- Top Row: Stage Badge, Active Filename & Percentage Pill -->
         <div class="of-progress-top">
           <div class="of-progress-status-badge" id="progressStatusBadge">
@@ -516,6 +524,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <!-- Alerts / Warning Container -->
         <div id="progressAlertBox" class="of-progress-alert hidden" style="display: none;"></div>
+        </div>
+       </div>
       </div>
     </div>
 

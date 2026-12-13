@@ -87,7 +87,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   
   <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=20261209_thumbs2.0.0">
+  <link rel="stylesheet" href="css/style.css?v=20261213_ring1">
   <link rel="stylesheet" href="css/tools.css?v=20261209_multi8">
   
   <!-- Vendor Libraries -->
@@ -1007,10 +1007,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
               <!-- Status & Progress -->
               <div class="crop-status-container" id="cropStatusContainer" style="display: none;">
+               <div class="tool-progress-main">
+                <div class="progress-ring progress-ring-sm" id="cropProgressRing"><div class="progress-ring-inner"><img src="assets/shipcrop-icon.png" alt="ShipCrop Logo" width="34" height="34"><div class="progress-ring-pct" id="cropProgressRingPct">0%</div></div></div>
+                <div class="tool-progress-right">
                 <div class="crop-status-text" id="cropStatusText">Processing...</div>
                 <div class="crop-progress-bar-bg">
                   <div class="crop-progress-bar-fill" id="cropProgressBar" style="width: 0%;"></div>
                 </div>
+                </div>
+               </div>
               </div>
             </div>
 
@@ -1400,6 +1405,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <!-- Progress Bar (shown during splitting) -->
         <div class="split-progress-container" id="splitProgressContainer" style="display: none;">
+         <div class="tool-progress-main">
+          <div class="progress-ring progress-ring-sm" id="splitProgressRing"><div class="progress-ring-inner"><img src="assets/shipcrop-icon.png" alt="ShipCrop Logo" width="34" height="34"><div class="progress-ring-pct" id="splitProgressRingPct">0%</div></div></div>
+          <div class="tool-progress-right">
           <div class="split-progress-header">
             <span class="split-progress-label" id="splitProgressLabel">Splitting PDF...</span>
             <span class="split-progress-pct" id="splitProgressPct">0%</span>
@@ -1407,6 +1415,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="split-progress-track">
             <div class="split-progress-fill" id="splitProgressFill" style="width: 0%;"></div>
           </div>
+          </div>
+         </div>
         </div>
 
         <!-- Step 5: Primary Action Toolbar -->
@@ -1545,11 +1555,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 
         <div class="compress-progress-wrap" id="compressProgressContainer" style="display: none;">
+         <div class="tool-progress-main">
+          <div class="progress-ring progress-ring-sm" id="compressProgressRing"><div class="progress-ring-inner"><img src="assets/shipcrop-icon.png" alt="ShipCrop Logo" width="34" height="34"><div class="progress-ring-pct" id="compressProgressRingPct">0%</div></div></div>
+          <div class="tool-progress-right">
           <div class="compress-progress-meta">
             <span id="compressProgressLabel">Preparing...</span>
             <span id="compressProgressPct">0%</span>
           </div>
           <div class="compress-progress"><div class="compress-progress-fill" id="compressProgressFill"></div></div>
+          </div>
+         </div>
         </div>
 
         <div class="compress-action-row">
@@ -2226,7 +2241,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Main Tools Logic Script -->
   <script src="js/tool-lock.js?v=20261127_v3.0.0"></script>
   <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
-  <script src="js/tools.js?v=20261212_multi9"></script>
+  <script src="js/tools.js?v=20261213_ring1"></script>
   <script>
     function applyToolsPageSettings(settings) {
       if (!settings) return;
