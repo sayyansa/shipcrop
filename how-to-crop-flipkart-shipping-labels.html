@@ -56,7 +56,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="stylesheet" href="css/site-header.css?v=20261208_sticky">
   <link rel="stylesheet" href="css/support-chat.css?v=20261208_chatbtn">
   <link rel="stylesheet" href="css/guides.css?v=20261212_guide1">
-  <link rel="stylesheet" href="css/apple-compact.css?v=20261213_apple18">
+  <link rel="stylesheet" href="css/apple-compact.css?v=20261214_footerviewmore1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -665,5 +665,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </button>
   </nav>
   <script src="js/support-chat.js?v=20261213_chatclear1"></script>
+<script>
+(function(){var f=document.querySelector('.site-footer');if(!f||f.querySelector('.footer-view-more'))return;var b=document.createElement('button');b.type='button';b.className='footer-view-more';b.textContent='View More';var brand=f.querySelector('.footer-brand');if(brand)brand.appendChild(b);b.addEventListener('click',function(){var open=f.classList.toggle('footer-open');b.textContent=open?'View Less':'View More';});})();
+</script>
 </body>
 </html>
