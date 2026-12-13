@@ -2878,3 +2878,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+
+// Reply box: likhne par apne aap bada, khali ho to chhota ek line
+document.addEventListener('DOMContentLoaded', () => {
+  const input = document.getElementById('adminChatReplyInput');
+  if (!input) return;
+  const grow = () => {
+    input.style.height = '48px';
+    input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+  };
+  input.addEventListener('input', grow);
+});

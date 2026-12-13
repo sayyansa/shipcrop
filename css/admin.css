@@ -4561,3 +4561,22 @@ img.sc-login-logo,
   .sc-admin-chat-item { border-bottom: 1px solid #f0f2f5 !important; }
   .sc-admin-chats-search-bar .sc-search-box { gap: 12px !important; }
 }
+
+/* Upar logo wala header fix, text comfortable (Ship 2026-12-14) */
+@media (max-width: 767px) {
+  .sc-topbar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important;
+    z-index: 70 !important; height: 58px !important;
+    padding-top: 10px !important;
+  }
+  .sc-main { padding-top: 58px !important; }
+  #section-support-chats { top: 58px !important; }
+  .sc-admin-msg-sender { display: none !important; }
+  .sc-admin-msg-bubble { padding: 8px 12px 6px !important; }
+  .sc-admin-msg-text { font-size: 15.5px !important; line-height: 1.55 !important; }
+  .sc-admin-chats-reply-input {
+    min-height: 48px !important; height: 48px;
+    padding: 12px 18px !important; line-height: 1.4;
+    overflow-y: auto;
+  }
+}
