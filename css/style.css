@@ -6638,3 +6638,96 @@ html.mobile-nav-open {
   }
 }
 
+
+/* Loading: Logo + Progress Ring (Option 9, mobile comfortable) */
+.progress-main {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.progress-ring {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: conic-gradient(#0066FF 0 0%, #e2e8f0 0% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transition: background 0.25s ease;
+}
+.progress-ring-inner {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.progress-ring-inner img {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+}
+.progress-ring-pct {
+  font-size: 21px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+}
+.progress-right {
+  flex: 1;
+  min-width: 0;
+}
+.progress-heading {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 14px;
+}
+.progress-detail-text {
+  font-size: 12.5px;
+  color: #64748b;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 640px) {
+  .progress-main {
+    flex-direction: column;
+    gap: 18px;
+    text-align: center;
+  }
+  .progress-ring {
+    width: 118px;
+    height: 118px;
+  }
+  .progress-ring-inner {
+    width: 94px;
+    height: 94px;
+  }
+  .progress-ring-inner img {
+    width: 42px;
+    height: 42px;
+  }
+  .progress-ring-pct {
+    font-size: 18px;
+  }
+  .progress-right {
+    width: 100%;
+  }
+  .progress-heading {
+    font-size: 15.5px;
+  }
+  .progress-steps-list {
+    justify-content: center;
+    gap: 6px 14px;
+  }
+  .progress-detail-text {
+    white-space: normal;
+  }
+}

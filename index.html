@@ -68,7 +68,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/platform-organizer.css?v=20261209_compactv4">
-  <link rel="stylesheet" href="css/style.css?v=20261209_invoice1.0.0">
+  <link rel="stylesheet" href="css/style.css?v=20261213_ring1">
   <link rel="stylesheet" href="css/side-panel.css?v=20261209_panel4">
   <link rel="stylesheet" href="css/landing-animations.css?v=20261127_v3.0.0">
   <link rel="stylesheet" href="css/mobile-auth.css?v=20261127_v3.0.0">
@@ -1241,17 +1241,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
           </div>
 
-          <div class="progress-steps-list">
-            <div class="step-indicator" id="stepUpload"><span class="step-dot"></span> Uploading</div>
-            <div class="step-indicator" id="stepDetect"><span class="step-dot"></span> Detecting label</div>
-            <div class="step-indicator" id="stepCrop"><span class="step-dot"></span> Cropping</div>
-            <div class="step-indicator" id="stepReady"><span class="step-dot"></span> Ready</div>
+          <div class="progress-main">
+            <div class="progress-ring" id="progressRing">
+              <div class="progress-ring-inner">
+                <img src="assets/shipcrop-icon.png" alt="ShipCrop Logo" width="52" height="52">
+                <div class="progress-ring-pct" id="progressPercentBadge">0%</div>
+              </div>
+            </div>
+            <div class="progress-right">
+              <div class="progress-heading">ShipCrop is preparing your labels</div>
+              <div class="progress-steps-list">
+                <div class="step-indicator" id="stepUpload"><span class="step-dot"></span> Uploading</div>
+                <div class="step-indicator" id="stepDetect"><span class="step-dot"></span> Detecting label</div>
+                <div class="step-indicator" id="stepCrop"><span class="step-dot"></span> Cropping</div>
+                <div class="step-indicator" id="stepReady"><span class="step-dot"></span> Ready</div>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progressBar"></div>
+              </div>
+              <div class="progress-status-text" id="progressStatusText">Reading PDF...</div>
+              <div class="progress-detail-text" id="progressDetailText"></div>
+            </div>
           </div>
-          
-          <div class="progress-bar-track">
-            <div class="progress-bar-fill" id="progressBar"></div>
-          </div>
-          <div class="progress-status-text" id="progressStatusText">Reading PDF...</div>
         </div>
 
         <!-- 3. Preview & Cropper View -->
@@ -2060,7 +2071,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Application Modules -->
   <script src="js/tool-lock.js?v=20261127_v3.0.0"></script>
   <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
-  <script src="js/app.js?v=20261213_skuv33"></script>
+  <script src="js/app.js?v=20261213_ring1"></script>
   <script src="js/side-panel.js?v=20261209_panel4"></script>
   <script src="js/landing-animations.js?v=20261127_v3.0.0"></script>
   <script src="js/premium-hero.js?v=20261127_v3.0.0"></script>

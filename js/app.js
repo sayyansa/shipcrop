@@ -5913,6 +5913,10 @@ class ShipCropApp {
     if (this.progressPercentBadge) {
       this.progressPercentBadge.textContent = `${p}%`;
     }
+    const ring = document.getElementById('progressRing');
+    if (ring) {
+      ring.style.background = `conic-gradient(#0066FF 0 ${p}%, #e2e8f0 ${p}% 100%)`;
+    }
 
     const steps = [
       this.stepUpload,
