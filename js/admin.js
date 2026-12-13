@@ -761,6 +761,7 @@ async function loadAnalytics(silent = false) {
     renderPlatformShare(reports.marketplacesShare || reports.platformShare || []);
     renderToolsShare(reports.toolsShare || []);
     renderCourierShare(reports.courierShare || []);
+    renderLocationShare(reports.locationShare || []);
     renderRecentEvents(reports.recentEvents || []);
     renderLoginTrendsDetailed(loginStats);
   } catch (err) {
@@ -2373,6 +2374,32 @@ function renderToolsShare(data) {
   }).join('');
 }
 
+function renderLocationShare(data) {
+  const el = document.getElementById('locationShareChart');
+  if (!el) return;
+  if (!data || !data.length) {
+    el.innerHTML = '<div class="sc-empty-state">No location data yet. Jab koi shipcrop.com par click karega, uska country / state / city yahan dikhega.</div>';
+    return;
+  }
+  const colors = ['#0071e3', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444', '#0ea5e9'];
+  el.innerHTML = data.map((d, i) => {
+    const share = d.share != null ? d.share : (d.percent || 0);
+    const count = d.count || 0;
+    const color = colors[i % colors.length];
+    return `
+      <div style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:4px;font-weight:500;">
+          <span style="color:var(--text-primary);">📍 ${escapeHtml(d.name || 'Unknown')}</span>
+          <span style="color:var(--text-secondary);font-size:12.5px;white-space:nowrap;">${share}% (${count} clicks)</span>
+        </div>
+        <div style="background:var(--bg-main, #f1f5f9);border-radius:4px;height:8px;overflow:hidden;">
+          <div style="width:${Math.max(4, share)}%;background:${color};height:100%;border-radius:4px;transition:width .4s ease;"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
 function renderRecentEvents(events) {
   const el = document.getElementById('recentEventsList');
   if (!el) return;
@@ -2406,7 +2433,7 @@ function renderRecentEvents(events) {
           <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg-main, #f8fafc);border-radius:6px;font-size:12.5px;border:1px solid var(--border);">
             <div style="display:flex;align-items:center;gap:8px;">
               <span style="font-size:14px;">${icon}</span>
-              <div>${text}</div>
+              <div>${text}${ev.location ? `<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">📍 ${escapeHtml(ev.location)}</div>` : ''}</div>
             </div>
             <span style="font-size:11px;color:var(--text-muted);white-space:nowrap;margin-left:10px;">${escapeHtml(time)}</span>
           </div>
@@ -2441,6 +2468,7 @@ function startLiveSync() {
         renderPlatformShare(reports.marketplacesShare || reports.platformShare || []);
         renderToolsShare(reports.toolsShare || []);
         renderCourierShare(reports.courierShare || []);
+    renderLocationShare(reports.locationShare || []);
         renderRecentEvents(reports.recentEvents || []);
         renderLoginTrendsDetailed(loginStats);
       } else if (currentSection === 'customers') {

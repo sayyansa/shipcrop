@@ -151,6 +151,66 @@ function writeJson($filePath, $data, $syncPaths = []) {
 }
 
 
+// Approximate click location (country/state/city) from visitor IP.
+// The IP itself is never stored — only a one-way hash cache key + place names.
+function geoLocateClick($dataDir) {
+    $unknown = ['city' => '', 'state' => '', 'country' => 'Unknown'];
+    $ip = '';
+    foreach (['HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR'] as $key) {
+        if (!empty($_SERVER[$key])) {
+            $candidate = trim(explode(',', $_SERVER[$key])[0]);
+            if (filter_var($candidate, FILTER_VALIDATE_IP)) { $ip = $candidate; break; }
+        }
+    }
+    if ($ip === '' || !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+        return $unknown;
+    }
+    // Cloudflare headers, when present, need no external lookup.
+    if (!empty($_SERVER['HTTP_CF_IPCOUNTRY']) && $_SERVER['HTTP_CF_IPCOUNTRY'] !== 'XX') {
+        return [
+            'city' => trim(strval($_SERVER['HTTP_CF_IPCITY'] ?? '')),
+            'state' => trim(strval($_SERVER['HTTP_CF_REGION'] ?? '')),
+            'country' => trim(strval($_SERVER['HTTP_CF_IPCOUNTRY'])),
+        ];
+    }
+    $cacheFile = $dataDir . '/geo-cache.json';
+    $cache = readJson($cacheFile, []);
+    $hash = hash('sha256', $ip);
+    if (isset($cache[$hash]) && (time() - (int)($cache[$hash]['ts'] ?? 0)) < 2592000) {
+        return [
+            'city' => strval($cache[$hash]['city'] ?? ''),
+            'state' => strval($cache[$hash]['state'] ?? ''),
+            'country' => strval($cache[$hash]['country'] ?? 'Unknown'),
+        ];
+    }
+    $loc = $unknown;
+    $ctx = stream_context_create(['http' => ['timeout' => 2, 'header' => "User-Agent: ShipCrop/1.0\r\n"]]);
+    $providers = [
+        'https://ipapi.co/' . urlencode($ip) . '/json/',
+        'https://ipwho.is/' . urlencode($ip),
+        'http://ip-api.com/json/' . urlencode($ip) . '?fields=status,country,regionName,city',
+    ];
+    foreach ($providers as $url) {
+        $raw = @file_get_contents($url, false, $ctx);
+        $geo = $raw ? json_decode($raw, true) : null;
+        if (!is_array($geo)) continue;
+        $country = trim(strval($geo['country_name'] ?? $geo['country'] ?? ''));
+        if ($country === '' || !empty($geo['error']) || (isset($geo['success']) && $geo['success'] === false)) continue;
+        $loc = [
+            'city' => trim(strval($geo['city'] ?? '')),
+            'state' => trim(strval($geo['region'] ?? $geo['regionName'] ?? '')),
+            'country' => $country,
+        ];
+        break;
+    }
+    if ($loc['country'] !== 'Unknown') {
+        $cache[$hash] = $loc + ['ts' => time()];
+        if (count($cache) > 500) $cache = array_slice($cache, -500, null, true);
+        writeJson($cacheFile, $cache);
+    }
+    return $loc;
+}
+
 // 5. Parse incoming JSON body
 $rawBody = file_get_contents('php://input');
 $body = [];
@@ -1717,6 +1777,24 @@ switch ($endpoint) {
         }
         usort($toolsShare, fn($a, $b) => $b['count'] - $a['count']);
 
+        $locCounts = (isset($analytics['locations']) && is_array($analytics['locations'])) ? $analytics['locations'] : [];
+        $locTotal = 0;
+        foreach ($locCounts as $l) $locTotal += (int)($l['count'] ?? 0);
+        $locationShare = [];
+        foreach ($locCounts as $l) {
+            $c = (int)($l['count'] ?? 0);
+            $locationShare[] = [
+                'name' => implode(', ', array_filter([strval($l['city'] ?? ''), strval($l['state'] ?? ''), strval($l['country'] ?? 'Unknown')])),
+                'city' => strval($l['city'] ?? ''),
+                'state' => strval($l['state'] ?? ''),
+                'country' => strval($l['country'] ?? 'Unknown'),
+                'count' => $c,
+                'share' => $locTotal > 0 ? (int)round(($c / $locTotal) * 100) : 0
+            ];
+        }
+        usort($locationShare, fn($a, $b) => $b['count'] - $a['count']);
+        $locationShare = array_slice($locationShare, 0, 20);
+
         echo json_encode([
             'success' => true,
             'summary' => [
@@ -1743,6 +1821,7 @@ switch ($endpoint) {
                 ['name' => 'DTDC / Blue Dart', 'percent' => $dtdShare, 'count' => $courCounts['dtdc'] ?? 0]
             ],
             'toolsShare' => $toolsShare,
+            'locationShare' => $locationShare,
             'recentEvents' => $analytics['recentEvents'] ?? []
         ]);
         exit();
@@ -2417,6 +2496,16 @@ switch ($endpoint) {
                 $analytics['couriers'][$courKey] = ($analytics['couriers'][$courKey] ?? 0) + $count;
             }
 
+            // Kahan se click hua: country / state / city (IP store nahi hota)
+            $loc = geoLocateClick($dataDir);
+            $locLabel = implode(', ', array_filter([$loc['city'], $loc['state'], $loc['country']]));
+            if (!isset($analytics['locations']) || !is_array($analytics['locations'])) $analytics['locations'] = [];
+            $locKey = strtolower($locLabel);
+            if (!isset($analytics['locations'][$locKey])) {
+                $analytics['locations'][$locKey] = $loc + ['count' => 0];
+            }
+            $analytics['locations'][$locKey]['count'] = (int)$analytics['locations'][$locKey]['count'] + 1;
+
             $analytics['updatedAt'] = gmdate('Y-m-d\TH:i:s\Z');
             if (!isset($analytics['recentEvents'])) $analytics['recentEvents'] = [];
             array_unshift($analytics['recentEvents'], [
@@ -2424,6 +2513,10 @@ switch ($endpoint) {
                 'action' => $actionLabel,
                 'count' => $count,
                 'courier' => $courier,
+                'location' => $locLabel,
+                'city' => $loc['city'],
+                'state' => $loc['state'],
+                'country' => $loc['country'],
                 'timestamp' => $analytics['updatedAt']
             ]);
             if (count($analytics['recentEvents']) > 50) {
