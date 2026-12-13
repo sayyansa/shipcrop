@@ -4056,3 +4056,13 @@ img.sc-login-logo,
   html, body { background: #f2f2f7 !important; background-image: none !important; }
   .sc-main, .sc-app { background: #f2f2f7 !important; background-image: none !important; }
 }
+
+/* Analytics chhote square card fit (Ship) */
+@media (max-width: 767px) {
+  #section-analytics .sc-two-col { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  #section-analytics .sc-card { border-radius: 18px !important; margin-bottom: 0; }
+  #section-analytics .sc-card-header { padding: 12px 12px 6px !important; }
+  #section-analytics .sc-card-title { font-size: 13.5px !important; line-height: 1.3; }
+  #section-analytics .sc-card-body { padding: 6px 12px 12px !important; font-size: 12px; }
+  .sc-stat-card { aspect-ratio: 1 / 0.82; display: flex; flex-direction: column; justify-content: center; }
+}
