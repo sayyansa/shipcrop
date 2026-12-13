@@ -1123,3 +1123,7 @@ h2 {
   .site-footer { padding-bottom: 4px !important; margin-bottom: 0 !important; }
   .footer-credit { padding: 8px 0 4px !important; }
 }
+@media (max-width: 767px) {
+  body { padding-bottom: 54px !important; }
+  .footer-credit { padding-bottom: 2px !important; }
+}
