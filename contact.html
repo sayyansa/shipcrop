@@ -81,7 +81,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261209_thumbs2.0.0">
+  <link rel="stylesheet" href="css/style.css?v=20261213_contact2">
   <link rel="stylesheet" href="css/premium-hero.css?v=20261127_v3.0.0">
   <link rel="stylesheet" href="css/mobile-auth.css?v=20261127_v3.0.0">
   <!-- Pre-paint Theme Init (Locked Clean Light Theme) -->
@@ -422,104 +422,65 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </p>
       </div>
 
-      <!-- 2-Card Support Grid -->
-      <div class="contact-hub-grid">
-        
-        <!-- CARD 1: Official Email Support -->
-        <div class="contact-hub-card contact-hub-card-email">
-          <div class="contact-hub-icon-circle icon-circle-email">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
+      <!-- Contact Option 2: Founder panel + channel list -->
+      <div class="contact-split">
+        <div class="contact-founder-panel">
+          <img src="assets/shipcrop-icon.png" alt="ShipCrop Logo" width="64" height="64">
+          <h2>Talk to ShipCrop</h2>
+          <p>Every seller's question matters. Support is handled personally by the founder, so you always get a real answer.</p>
+          <div class="contact-founder-name">Sayyan Siddi Ahmeda
+            <span>Founder, ShipCrop</span>
           </div>
-          <h2 class="contact-hub-card-title">Official Email Support</h2>
-          <p class="contact-hub-card-desc">
-            Send your inquiries, courier layout requests, or technical questions directly to our support inbox.
-          </p>
-          <a href="mailto:support@shipcrop.com" class="contact-hub-val-pill" id="valEmailLink" title="Click to email support@shipcrop.com">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-            <span>support@shipcrop.com</span>
+        </div>
+        <div class="contact-channel-list">
+          <a class="contact-channel-row" href="mailto:support@shipcrop.com" aria-label="Email ShipCrop Support">
+            <span class="contact-channel-icon icon-circle-email">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </span>
+            <span class="contact-channel-text">
+              <strong>Email Support</strong>
+              <span>support@shipcrop.com</span>
+            </span>
+            <span class="contact-channel-arrow">&rarr;</span>
           </a>
-          <div class="contact-hub-btn-group">
-            <a href="mailto:support@shipcrop.com" class="btn-contact-hub-email" id="btnMainEmail" aria-label="Send Email to Support">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <span>Send Email to Support</span>
-            </a>
+          <a class="contact-channel-row" href="https://www.instagram.com/shipcrop/" target="_blank" rel="noopener noreferrer" aria-label="Message ShipCrop on Instagram">
+            <span class="contact-channel-icon icon-circle-instagram">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </span>
+            <span class="contact-channel-text">
+              <strong>Instagram</strong>
+              <span>Message @shipcrop for a fast reply</span>
+            </span>
+            <span class="contact-channel-arrow">&rarr;</span>
+          </a>
+          <button type="button" class="contact-channel-row" id="btnContactHubChat" aria-label="Start Chat with Support">
+            <span class="contact-channel-icon icon-circle-chat">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            </span>
+            <span class="contact-channel-text">
+              <strong>Live Chat</strong>
+              <span>Chat with us right here on the website</span>
+            </span>
+            <span class="contact-channel-arrow">&rarr;</span>
+          </button>
+          <a class="contact-channel-row" href="https://whatsapp.com/channel/0029Vb2lPF96buMQCbfERM0r" target="_blank" rel="noopener noreferrer" aria-label="Join the ShipCrop WhatsApp Channel">
+            <span class="contact-channel-icon icon-circle-whatsapp">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </span>
+            <span class="contact-channel-text">
+              <strong>WhatsApp Channel</strong>
+              <span>Updates and new feature announcements</span>
+            </span>
+            <span class="contact-channel-arrow">&rarr;</span>
+          </a>
+          <div class="contact-copy-row">
             <button type="button" class="btn-contact-hub-secondary" id="btnCopyEmailSupport" aria-label="Copy support email address">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
               <span id="copyBtnText">Copy Email Address</span>
             </button>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support@shipcrop.com" target="_blank" rel="noopener noreferrer" class="contact-webmail-chip chip-gmail" title="Open compose directly in Gmail">Gmail &#8599;</a>
+            <a href="https://compose.mail.yahoo.com/?to=support@shipcrop.com" target="_blank" rel="noopener noreferrer" class="contact-webmail-chip chip-yahoo" title="Open compose directly in Yahoo Mail">Yahoo Mail &#8599;</a>
           </div>
-          <div class="contact-hub-webmail-row">
-            <span style="font-size: 11px; font-weight: 700; color: #64748B;">Direct Webmail:</span>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support@shipcrop.com" target="_blank" rel="noopener noreferrer" class="contact-webmail-chip chip-gmail" title="Open compose directly in Gmail">Gmail ↗</a>
-            <a href="https://compose.mail.yahoo.com/?to=support@shipcrop.com" target="_blank" rel="noopener noreferrer" class="contact-webmail-chip chip-yahoo" title="Open compose directly in Yahoo Mail">Yahoo Mail ↗</a>
-          </div>
-          <span class="contact-hub-note">Clicking opens your default email client with support@shipcrop.com prefilled.</span>
         </div>
-
-        <!-- CARD 2: Official Instagram Support -->
-        <div class="contact-hub-card contact-hub-card-instagram">
-          <div class="contact-hub-icon-circle icon-circle-instagram">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-          </div>
-          <h2 class="contact-hub-card-title">Instagram Support</h2>
-          <p class="contact-hub-card-desc">
-            Connect with us on Instagram for fast assistance, direct chat, and shipping label workflow updates.
-          </p>
-          <a href="https://www.instagram.com/shipcrop/" target="_blank" rel="noopener noreferrer" class="contact-hub-val-pill" id="valInstaLink" title="Visit ShipCrop on Instagram">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            <span>@shipcrop</span>
-          </a>
-          <div class="contact-hub-btn-group">
-            <a href="https://www.instagram.com/shipcrop/" target="_blank" rel="noopener noreferrer" class="btn-contact-hub-instagram" id="btnMainInstagram" aria-label="Message Us on Instagram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-              <span>Message Us on Instagram</span>
-            </a>
-            <a href="https://www.instagram.com/shipcrop/" target="_blank" rel="noopener noreferrer" class="btn-contact-hub-secondary" aria-label="Visit ShipCrop Instagram Profile">
-              <span>View Profile &rarr;</span>
-            </a>
-          </div>
-          <span class="contact-hub-note">Official Instagram handle &bull; Active direct messaging on mobile &amp; desktop.</span>
-        </div>
-
-        <!-- CARD 3: Live Chat with Support -->
-        <div class="contact-hub-card contact-hub-card-chat" id="cardSupportChat">
-          <div class="contact-hub-icon-circle icon-circle-chat">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-          </div>
-          <h2 class="contact-hub-card-title">Chat with Support</h2>
-          <p class="contact-hub-card-desc">
-            Questions about labels, tools or your account? Chat with us.
-          </p>
-          <div class="contact-hub-btn-group" style="width: 100%;">
-            <button type="button" class="btn-contact-hub-chat" id="btnContactHubChat" aria-label="Start Chat with Support">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-              </svg>
-              <span>Chat with Support</span>
-            </button>
-          </div>
-          <span class="contact-hub-note">Available for logged-in accounts &bull; Real-time reply thread.</span>
-        </div>
-
       </div>
 
       <!-- Trust & Service Highlights -->

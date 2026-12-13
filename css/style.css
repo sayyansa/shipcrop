@@ -6768,3 +6768,130 @@ html.mobile-nav-open {
     width: 100%;
   }
 }
+
+/* Contact Option 2: founder panel + channel list */
+.contact-split {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 28px;
+}
+.contact-founder-panel {
+  background: linear-gradient(150deg, #0b1e4b, #0066FF);
+  border-radius: 20px;
+  padding: 30px;
+  color: #ffffff;
+}
+.contact-founder-panel img {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 6px;
+}
+.contact-founder-panel h2 {
+  font-size: 26px;
+  margin: 18px 0 10px;
+  color: #ffffff;
+}
+.contact-founder-panel p {
+  color: #bfdbfe;
+  line-height: 1.65;
+  margin: 0;
+}
+.contact-founder-name {
+  margin-top: 24px;
+  font-weight: 800;
+  font-size: 16px;
+}
+.contact-founder-name span {
+  display: block;
+  color: #bfdbfe;
+  font-weight: 500;
+  font-size: 13.5px;
+  margin-top: 2px;
+}
+.contact-channel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.contact-channel-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  border: 1px solid #e8eefc;
+  border-radius: 16px;
+  padding: 18px 20px;
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  width: 100%;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.contact-channel-row:hover {
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+}
+.contact-channel-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.icon-circle-whatsapp {
+  background: #dcfce7;
+  color: #16a34a;
+}
+.contact-channel-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.contact-channel-text strong {
+  color: #0f172a;
+  font-size: 16.5px;
+}
+.contact-channel-text span {
+  color: #64748b;
+  font-size: 14px;
+}
+.contact-channel-arrow {
+  margin-left: auto;
+  color: #0066FF;
+  font-weight: 800;
+  font-size: 20px;
+  flex: none;
+}
+.contact-copy-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .contact-split {
+    grid-template-columns: 1fr;
+  }
+  .contact-founder-panel {
+    padding: 24px;
+  }
+  .contact-founder-panel h2 {
+    font-size: 22px;
+  }
+  .contact-channel-row {
+    padding: 16px;
+  }
+  .contact-channel-icon {
+    width: 48px;
+    height: 48px;
+  }
+}
