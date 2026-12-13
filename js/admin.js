@@ -1827,15 +1827,19 @@ function renderAdminChatsList(query = '') {
     const timeStr = formatAdminChatTime(c.updatedAt);
     const displayName = escapeAdminHtml(c.userName || c.userEmail || 'Customer');
 
+    const initial = escapeAdminHtml((c.userName || c.userEmail || 'C').trim().charAt(0).toUpperCase() || 'C');
     return `
-      <div class="sc-admin-chat-item ${isActive ? 'active' : ''}" onclick="selectAdminChat('${escapeAdminHtml(c.userId)}')">
-        <div class="sc-admin-chat-item-header">
-          <span class="sc-admin-chat-item-name">${displayName}</span>
-          <span class="sc-admin-chat-item-time">${timeStr}</span>
-        </div>
-        <div class="sc-admin-chat-item-preview">
-          ${hasUnread ? `<span class="sc-admin-chat-item-unread">${c.unreadByAdmin} new</span>` : ''}
-          ${c.lastSender === 'admin' ? '<strong style="color:#2563eb;">You: </strong>' : ''}${preview}
+      <div class="sc-admin-chat-item sc-wa-row ${isActive ? 'active' : ''}" onclick="selectAdminChat('${escapeAdminHtml(c.userId)}')">
+        <div class="sc-wa-avatar">${initial}</div>
+        <div class="sc-wa-main">
+          <div class="sc-wa-top">
+            <span class="sc-wa-name">${displayName}</span>
+            <span class="sc-wa-time ${hasUnread ? 'sc-wa-time-new' : ''}">${timeStr}</span>
+          </div>
+          <div class="sc-wa-bottom">
+            <span class="sc-wa-preview">${c.lastSender === 'admin' ? 'You: ' : ''}${preview}</span>
+            ${hasUnread ? `<span class="sc-wa-unread">${c.unreadByAdmin}</span>` : ''}
+          </div>
         </div>
       </div>
     `;

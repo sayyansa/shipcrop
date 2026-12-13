@@ -4555,3 +4555,9 @@ img.sc-login-logo,
 @media (max-width: 767px) {
   #section-support-chats > .sc-card { padding: 0 !important; }
 }
+@media (max-width: 767px) {
+  .sc-admin-chats-sidebar { background: #fff !important; }
+  .sc-admin-chats-list { background: #fff; flex: 1; overflow-y: auto; }
+  .sc-admin-chat-item { border-bottom: 1px solid #f0f2f5 !important; }
+  .sc-admin-chats-search-bar .sc-search-box { gap: 12px !important; }
+}
