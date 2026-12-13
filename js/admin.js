@@ -1485,43 +1485,44 @@ function renderMessages() {
         : msg.read
           ? '<span class="sc-badge sc-badge-read">Read</span>'
           : '<span class="sc-badge sc-badge-new">New</span>';
+    const mid = escapeHtml(msg._id || msg.id || '');
+    const initial = escapeHtml((msg.name || 'U').trim().charAt(0).toUpperCase() || 'U');
+    const preview = escapeHtml((msg.subject || msg.topic || '') + (msg.message ? ' — ' + msg.message : ''));
 
     return `
-      <div class="sc-message-thread ${!msg.read ? 'unread' : ''}" id="msg-${escapeHtml(msg._id || msg.id || '')}">
-        <div class="sc-message-header" onclick="toggleMessageExpand('${escapeHtml(msg._id || msg.id || '')}')">
-          <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;">
-            ${!msg.read ? '<span style="width:8px;height:8px;border-radius:50%;background:#ef4444;flex-shrink:0;"></span>' : '<span style="width:8px;height:8px;flex-shrink:0;"></span>'}
-            <div style="min-width:0;">
-              <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(msg.name || 'Unknown')}</div>
-              <div style="font-size:12px;color:#64748b;">${escapeHtml(msg.email || '')}</div>
+      <div class="sc-message-thread ${!msg.read ? 'unread' : ''}" id="msg-${mid}">
+        <div class="sc-message-header sc-wa-row" onclick="toggleMessageExpand('${mid}')">
+          <div class="sc-wa-avatar">${initial}</div>
+          <div class="sc-wa-main">
+            <div class="sc-wa-top">
+              <span class="sc-wa-name">${escapeHtml(msg.name || 'Unknown')}</span>
+              <span class="sc-wa-time ${!msg.read ? 'sc-wa-time-new' : ''}">${formatRelativeTime(msg.createdAt || msg.timestamp)}</span>
             </div>
-          </div>
-          <div style="text-align:right;flex-shrink:0;margin-left:12px;">
-            <div style="font-size:13px;font-weight:500;margin-bottom:4px;">${escapeHtml(msg.subject || msg.topic || 'No Subject')}</div>
-            <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;flex-wrap:wrap;">
-              ${statusBadge}
-              <span style="font-size:12px;color:#94a3b8;">${formatRelativeTime(msg.createdAt || msg.timestamp)}</span>
+            <div class="sc-wa-bottom">
+              <span class="sc-wa-preview">${preview}</span>
+              ${!msg.read ? '<span class="sc-wa-unread">1</span>' : statusBadge}
             </div>
+            <div class="sc-wa-email">${escapeHtml(msg.email || '')}</div>
           </div>
         </div>
-        <div class="sc-message-body" id="msgbody-${escapeHtml(msg._id || msg.id || '')}" style="display:none;padding:12px 16px;border-top:1px solid #f1f5f9;">
-          <p class="sc-message-text" style="margin:0 0 12px;line-height:1.6;">${escapeHtml(msg.message || msg.body || '')}</p>
-          ${(msg.replies && msg.replies.length) ? `
-            <div style="margin:12px 0;padding:12px;background:#f8fafc;border-radius:8px;">
-              <strong style="font-size:12px;color:#64748b;">REPLIES</strong>
-              ${msg.replies.map(r => `
-                <div style="margin-top:8px;padding:8px;background:#fff;border-radius:6px;border-left:3px solid #2563eb;">
-                  <div style="font-size:12px;color:#64748b;">${formatRelativeTime(r.sentAt || r.timestamp)}</div>
-                  <div style="margin-top:4px;">${escapeHtml(r.body || r.message || '')}</div>
-                </div>
-              `).join('')}
+        <div class="sc-message-body sc-wa-body" id="msgbody-${mid}" style="display:none;">
+          <div class="sc-wa-bubble sc-wa-bubble-user">
+            <div class="sc-wa-topic">${escapeHtml(msg.subject || msg.topic || 'Message')}</div>
+            <p class="sc-message-text">${escapeHtml(msg.message || msg.body || '')}</p>
+            <div class="sc-wa-meta">${formatRelativeTime(msg.createdAt || msg.timestamp)}</div>
+          </div>
+          ${(msg.replies && msg.replies.length) ? msg.replies.map(r => `
+            <div class="sc-wa-bubble sc-wa-bubble-admin">
+              <div class="sc-wa-topic">Support Team</div>
+              <p class="sc-message-text">${escapeHtml(r.body || r.message || '')}</p>
+              <div class="sc-wa-meta">${formatRelativeTime(r.sentAt || r.timestamp)}</div>
             </div>
-          ` : ''}
-          <div class="sc-message-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-            <button class="sc-btn sc-btn-sm sc-btn-primary" onclick="openReplyModal('${escapeHtml(msg._id || msg.id || '')}')">Reply</button>
-            ${!msg.read ? `<button class="sc-btn sc-btn-sm sc-btn-secondary" onclick="markMessageRead('${escapeHtml(msg._id || msg.id || '')}')">Mark Read</button>` : ''}
-            ${!msg.resolved ? `<button class="sc-btn sc-btn-sm sc-btn-success" onclick="resolveMessage('${escapeHtml(msg._id || msg.id || '')}')">Resolve</button>` : ''}
-            <button class="sc-btn sc-btn-sm sc-btn-danger" onclick="deleteMessage('${escapeHtml(msg._id || msg.id || '')}')">Delete</button>
+          `).join('') : ''}
+          <div class="sc-message-actions sc-wa-actions">
+            <button class="sc-btn sc-btn-sm sc-btn-primary" onclick="openReplyModal('${mid}')">Reply</button>
+            ${!msg.read ? `<button class="sc-btn sc-btn-sm sc-btn-secondary" onclick="markMessageRead('${mid}')">Mark Read</button>` : ''}
+            ${!msg.resolved ? `<button class="sc-btn sc-btn-sm sc-btn-success" onclick="resolveMessage('${mid}')">Resolve</button>` : ''}
+            <button class="sc-btn sc-btn-sm sc-btn-danger" onclick="deleteMessage('${mid}')">Delete</button>
           </div>
         </div>
       </div>
