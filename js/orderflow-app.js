@@ -1665,6 +1665,17 @@ class OrderFlowApp {
   /* ==========================================================================
      SUMMARY & MANIFEST (VIEW SUMMARY & DOWNLOAD SUMMARY AS PDF)
      ========================================================================== */
+  // SKU / product name se pack size pehchano: "Pack of 2", "Pack Of Two", "2 Pack", "Combo of 3", "Set of 2"
+  detectPackSize(text) {
+    const t = String(text || '').toLowerCase();
+    const words = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+    let m = t.match(/(?:pack|combo|set)\s*(?:of)?\s*[-:]?\s*(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\b/);
+    if (!m) m = t.match(/\b(\d{1,2})\s*[- ]?pack\b/);
+    if (!m) return 1;
+    const n = words[m[1]] || parseInt(m[1], 10);
+    return (n >= 2 && n <= 50) ? n : 1;
+  }
+
   getSummaryData(ordersList = null) {
     const list = ordersList || this.getFilteredOrders().filter(o => o.selected !== false);
     const totalOrders = list.length;
@@ -1694,56 +1705,56 @@ class OrderFlowApp {
         cEntry.orderIds.push(order.orderId);
       }
 
-      // Product breakdown: handle individual items if detected or order SKU/Product
-      if (order.items && Array.isArray(order.items) && order.items.length > 0) {
-        order.items.forEach(it => {
-          const itemSku = (it.sku || order.sku || '').trim();
-          const itemName = (it.name || order.productName || itemSku || 'Unspecified').trim();
-          const displayName = (itemSku || itemName || 'Unspecified').trim();
-          const key = displayName.toUpperCase();
-          const itQty = Math.max(1, parseInt(it.qty, 10) || 1);
-
-          if (!productMap.has(key)) {
-            productMap.set(key, {
-              key,
-              displayName,
-              sku: itemSku,
-              name: itemName,
-              totalQty: 0,
-              ordersCount: 0,
-              orderIds: []
-            });
-          }
-          const pEntry = productMap.get(key);
-          pEntry.totalQty += itQty;
-          pEntry.ordersCount += 1;
-          if (order.orderId && !pEntry.orderIds.includes(order.orderId)) {
-            pEntry.orderIds.push(order.orderId);
-          }
-        });
-      } else {
-        const itemSku = (order.sku || '').trim();
-        const itemName = (order.productName || itemSku || 'Unspecified').trim();
-        const displayName = (itemSku || itemName || 'Unspecified').trim();
-        const key = displayName.toUpperCase();
-
+      // Product breakdown: proper product name + SKU alag-alag, pack size ke saath
+      const addProduct = (itemSku, itemName, qty) => {
+        const sku = (itemSku || '').trim();
+        let name = (itemName || '').trim();
+        // Invoice wala pura product name SKU se lamba ho to wahi proper naam hai
+        // (sirf tab jab order mein ek hi product ho, warna naam galat item par lag jayega)
+        const distinctSkus = new Set((order.items || []).map(i => (i.sku || '').trim().toUpperCase()).filter(Boolean));
+        const orderName = distinctSkus.size <= 1 ? (order.productName || '').trim() : '';
+        if (orderName && orderName.length > name.length && orderName.toUpperCase() !== sku.toUpperCase()) {
+          name = orderName;
+        }
+        name = name.replace(/&amp;/gi, '&').replace(/\s*\(\d{1,2}\)\s*$/, '').trim();
+        if (!name) name = sku || 'Unspecified';
+        const key = (sku || name).toUpperCase();
+        const packSize = Math.max(this.detectPackSize(sku), this.detectPackSize(name));
         if (!productMap.has(key)) {
           productMap.set(key, {
             key,
-            displayName,
-            sku: itemSku,
-            name: itemName,
+            displayName: name,
+            sku,
+            name,
+            packSize,
+            packLabel: packSize > 1 ? `Pack of ${packSize}` : (/combo/i.test(sku + ' ' + name) ? 'Combo' : 'Single'),
             totalQty: 0,
             ordersCount: 0,
             orderIds: []
           });
         }
         const pEntry = productMap.get(key);
-        pEntry.totalQty += ordQty;
+        if (name.length > (pEntry.name || '').length) {
+          pEntry.name = name;
+          pEntry.displayName = name;
+        }
+        if (packSize > pEntry.packSize) {
+          pEntry.packSize = packSize;
+          pEntry.packLabel = `Pack of ${packSize}`;
+        }
+        pEntry.totalQty += qty;
         pEntry.ordersCount += 1;
         if (order.orderId && !pEntry.orderIds.includes(order.orderId)) {
           pEntry.orderIds.push(order.orderId);
         }
+      };
+
+      if (order.items && Array.isArray(order.items) && order.items.length > 0) {
+        order.items.forEach(it => {
+          addProduct(it.sku || order.sku || '', it.name || '', Math.max(1, parseInt(it.qty, 10) || 1));
+        });
+      } else {
+        addProduct(order.sku || '', order.productName || '', ordQty);
       }
     });
 
@@ -1804,13 +1815,15 @@ class OrderFlowApp {
 
     let productRowsHtml = '';
     summary.products.forEach((p, idx) => {
+      const packBadge = (p.packSize > 1 || p.packLabel === 'Combo')
+        ? `<span style="display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; white-space: nowrap;">${this.escapeHtml(p.packLabel)}</span>`
+        : `<span style="display: inline-block; background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; font-weight: 600; white-space: nowrap;">Single</span>`;
       productRowsHtml += `
         <tr>
           <td style="text-align: center; color: #94a3b8; font-weight: 600;">${idx + 1}</td>
-          <td>
-            <div class="summary-product-name">${this.escapeHtml(p.displayName)}</div>
-            ${(p.name && p.name !== p.displayName) ? `<div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">${this.escapeHtml(p.name)}</div>` : ''}
-          </td>
+          <td><div class="summary-product-name">${this.escapeHtml(p.name || p.displayName)}</div></td>
+          <td><span style="display: inline-block; font-family: ui-monospace, monospace; font-size: 0.82rem; font-weight: 700; color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 2px 8px; word-break: break-word;">${this.escapeHtml(p.sku || '-')}</span></td>
+          <td style="text-align: center;">${packBadge}</td>
           <td style="text-align: center;"><span class="summary-orders-pill">${p.ordersCount}</span></td>
           <td style="text-align: center;"><span class="summary-qty-pill">${p.totalQty} Units</span></td>
           <td><div class="summary-order-ids-list">${this.escapeHtml(p.orderIds.slice(0, 8).join(', '))}${p.orderIds.length > 8 ? ` <em>(+${p.orderIds.length - 8} more)</em>` : ''}</div></td>
@@ -1881,10 +1894,12 @@ class OrderFlowApp {
           <table class="summary-table">
             <thead>
               <tr>
-                <th style="width: 40px; text-align: center;">#</th>
-                <th>Product Name / SKU</th>
-                <th style="text-align: center;">Orders</th>
-                <th style="text-align: center;">Total Quantity (Sum)</th>
+                <th style="width: 36px; text-align: center;">#</th>
+                <th style="width: 27%;">Product Name</th>
+                <th style="width: 17%;">SKU</th>
+                <th style="width: 92px; text-align: center;">Pack</th>
+                <th style="width: 68px; text-align: center;">Orders</th>
+                <th style="width: 96px; text-align: center;">Total Quantity (Sum)</th>
                 <th>Matching Order IDs</th>
               </tr>
             </thead>
@@ -2073,10 +2088,12 @@ class OrderFlowApp {
           color: rgb(241 / 255, 245 / 255, 249 / 255)
         });
         currentPage.drawText('#', { x: MARGIN + 6, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-        currentPage.drawText('PRODUCT NAME / SKU', { x: MARGIN + 26, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-        currentPage.drawText('ORDERS', { x: MARGIN + 280, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-        currentPage.drawText('TOTAL QUANTITY (SUM)', { x: MARGIN + 340, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
-        currentPage.drawText('MATCHING ORDER IDS', { x: MARGIN + 440, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
+        currentPage.drawText('PRODUCT NAME', { x: MARGIN + 26, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
+        currentPage.drawText('SKU', { x: MARGIN + 216, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
+        currentPage.drawText('PACK', { x: MARGIN + 306, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
+        currentPage.drawText('ORDERS', { x: MARGIN + 361, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
+        currentPage.drawText('TOTAL QTY', { x: MARGIN + 406, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
+        currentPage.drawText('ORDER IDS', { x: MARGIN + 472, y: y - 12, size: 7.5, font: fontBold, color: rgb(71 / 255, 85 / 255, 105 / 255) });
         y -= 16;
       };
 
@@ -2111,14 +2128,20 @@ class OrderFlowApp {
 
         currentPage.drawText(String(idx + 1), { x: MARGIN + 6, y: y - 13, size: 7.5, font: fontRegular, color: rgb(100 / 255, 116 / 255, 139 / 255) });
 
-        let pName = p.displayName;
-        if (pName.length > 40) pName = pName.slice(0, 38) + '...';
+        let pName = p.name || p.displayName;
+        if (pName.length > 36) pName = pName.slice(0, 34) + '...';
         currentPage.drawText(pName, { x: MARGIN + 26, y: y - 13, size: 8, font: fontBold, color: rgb(15 / 255, 23 / 255, 42 / 255) });
 
-        currentPage.drawText(String(p.ordersCount), { x: MARGIN + 280, y: y - 13, size: 8, font: fontRegular, color: rgb(15 / 255, 23 / 255, 42 / 255) });
+        let pSku = p.sku || '-';
+        if (pSku.length > 18) pSku = pSku.slice(0, 16) + '...';
+        currentPage.drawText(pSku, { x: MARGIN + 216, y: y - 13, size: 7.5, font: fontBold, color: rgb(29 / 255, 78 / 255, 216 / 255) });
+
+        currentPage.drawText(p.packLabel || 'Single', { x: MARGIN + 306, y: y - 13, size: 7.5, font: p.packSize > 1 ? fontBold : fontRegular, color: p.packSize > 1 ? rgb(146 / 255, 64 / 255, 14 / 255) : rgb(100 / 255, 116 / 255, 139 / 255) });
+
+        currentPage.drawText(String(p.ordersCount), { x: MARGIN + 361, y: y - 13, size: 8, font: fontRegular, color: rgb(15 / 255, 23 / 255, 42 / 255) });
 
         currentPage.drawRectangle({
-          x: MARGIN + 338,
+          x: MARGIN + 404,
           y: y - 16,
           width: 48,
           height: 13,
@@ -2126,11 +2149,11 @@ class OrderFlowApp {
           borderColor: rgb(191 / 255, 219 / 255, 254 / 255),
           borderWidth: 0.5
         });
-        currentPage.drawText(`${p.totalQty} Units`, { x: MARGIN + 342, y: y - 12.5, size: 7.5, font: fontBold, color: rgb(29 / 255, 78 / 255, 216 / 255) });
+        currentPage.drawText(`${p.totalQty} Units`, { x: MARGIN + 408, y: y - 12.5, size: 7.5, font: fontBold, color: rgb(29 / 255, 78 / 255, 216 / 255) });
 
         let oList = p.orderIds.join(', ');
-        if (oList.length > 20) oList = oList.slice(0, 18) + '...';
-        currentPage.drawText(oList, { x: MARGIN + 440, y: y - 13, size: 7, font: fontRegular, color: rgb(71 / 255, 85 / 255, 105 / 255) });
+        if (oList.length > 14) oList = oList.slice(0, 12) + '...';
+        currentPage.drawText(oList, { x: MARGIN + 472, y: y - 13, size: 7, font: fontRegular, color: rgb(71 / 255, 85 / 255, 105 / 255) });
 
         y -= 19;
       });
@@ -2176,7 +2199,9 @@ class OrderFlowApp {
     // Header: accurate product names, occurrence counts, total quantities, and order ID lists
     const headers = [
       'Product Name',
-      'Occurrence Count',
+      'SKU',
+      'Pack',
+      'Orders',
       'Total Quantity',
       'Order ID List'
     ];
@@ -2191,6 +2216,8 @@ class OrderFlowApp {
 
       const row = [
         escapeCsvField(prodName),
+        escapeCsvField(p.sku || ''),
+        escapeCsvField(p.packLabel || 'Single'),
         escapeCsvField(occurrenceCount),
         escapeCsvField(totalQuantity),
         escapeCsvField(orderIds)
