@@ -1780,16 +1780,34 @@ class OrderFlowApp {
       return;
     }
 
+    this.summaryCourierFilter = 'All';
     this.renderSummaryModalContent();
     this.summaryModal.classList.remove('hidden');
     document.body.classList.add('modal-open');
     document.documentElement.classList.add('modal-open');
   }
 
+  // Summary ke liye orders: selected + courier button filter
+  getSummaryOrders() {
+    const list = this.getFilteredOrders().filter(o => o.selected !== false);
+    const f = this.summaryCourierFilter || 'All';
+    if (f === 'All') return list;
+    return list.filter(o => (o.courier || 'Unassigned').trim() === f);
+  }
+
   renderSummaryModalContent() {
     if (!this.summaryModalBody) return;
 
-    const summary = this.getSummaryData();
+    const allSummary = this.getSummaryData();
+    const summary = this.getSummaryData(this.getSummaryOrders());
+    const activeCourier = this.summaryCourierFilter || 'All';
+    const chipStyle = (active) => active
+      ? 'background: #0066FF; color: #ffffff; border: 1px solid #0066FF;'
+      : 'background: #ffffff; color: #334155; border: 1px solid #cbd5e1;';
+    let courierChipsHtml = `<button type="button" class="summary-courier-chip" data-courier="All" style="${chipStyle(activeCourier === 'All')} border-radius: 999px; padding: 6px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer;">All Couriers (${allSummary.totalOrders})</button>`;
+    allSummary.couriers.forEach(c => {
+      courierChipsHtml += `<button type="button" class="summary-courier-chip" data-courier="${this.escapeHtml(c.name)}" style="${chipStyle(activeCourier === c.name)} border-radius: 999px; padding: 6px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer;">${this.escapeHtml(c.name)} (${c.ordersCount})</button>`;
+    });
     if (summary.totalOrders === 0) {
       this.summaryModalBody.innerHTML = `
         <div style="text-align: center; padding: 2rem; color: #64748b;">
@@ -1833,6 +1851,10 @@ class OrderFlowApp {
 
     this.summaryModalBody.innerHTML = `
       <div class="summary-modal-content" style="background: #ffffff;">
+        <!-- Courier Filter Buttons -->
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
+          ${courierChipsHtml}
+        </div>
         <!-- KPI Metrics Grid -->
         <div class="summary-kpi-grid">
           <div class="summary-kpi-card">
@@ -1910,10 +1932,17 @@ class OrderFlowApp {
         </div>
       </div>
     `;
+
+    this.summaryModalBody.querySelectorAll('.summary-courier-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        this.summaryCourierFilter = chip.getAttribute('data-courier') || 'All';
+        this.renderSummaryModalContent();
+      });
+    });
   }
 
   async generateSummaryPDF() {
-    const summary = this.getSummaryData();
+    const summary = this.getSummaryData(this.getSummaryOrders());
     if (summary.totalOrders === 0) {
       alert("No selected orders to download summary for. Please load or select at least one order.");
       return;
@@ -2181,7 +2210,7 @@ class OrderFlowApp {
   }
 
   exportCSV() {
-    const summary = this.getSummaryData();
+    const summary = this.getSummaryData(this.getSummaryOrders());
     if (summary.totalOrders === 0 || summary.products.length === 0) {
       alert("No active orders or products to export. Please load or select orders first.");
       return;
