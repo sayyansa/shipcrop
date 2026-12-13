@@ -3971,3 +3971,11 @@ img.sc-login-logo,
   .sc-form-group { margin-bottom: 16px; }
   .sc-label { font-size: 14px; margin-bottom: 7px; }
 }
+
+/* Mobile: do column wale card ek ke neeche ek (Ship screenshot fix) */
+@media (max-width: 767px) {
+  .sc-two-col { grid-template-columns: 1fr !important; gap: 14px !important; }
+  .sc-stat-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .sc-card-title { font-size: 16px !important; }
+  .sc-card-body { font-size: 14px; }
+}
