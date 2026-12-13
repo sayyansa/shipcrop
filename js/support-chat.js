@@ -27,6 +27,8 @@
     getApiBase() {
       if (typeof window !== 'undefined') {
         if (window.SHIPCROP_API_BASE) return window.SHIPCROP_API_BASE;
+        // GitHub Pages preview par backend nahi hota: login/chat asli site ke API se chalao
+        if (window.location.hostname.endsWith('.github.io')) return 'https://shipcrop.com';
         if (window.location.protocol === 'file:') return 'http://localhost:3000';
         const host = window.location.hostname;
         const port = window.location.port;
