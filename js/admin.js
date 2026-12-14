@@ -253,6 +253,12 @@ function attachAppHandlers() {
     btnTestSmtp.addEventListener('click', testSmtpConnection);
   }
 
+  const btnSaveAiSettings = document.getElementById('btnSaveAiSettings');
+  if (btnSaveAiSettings) btnSaveAiSettings.addEventListener('click', saveAiSettings);
+
+  const btnAiToggleChat = document.getElementById('btnAiToggleChat');
+  if (btnAiToggleChat) btnAiToggleChat.addEventListener('click', toggleAiForChat);
+
   // Platform reset
   const btnResetPlatforms = document.getElementById('btnResetPlatforms');
   if (btnResetPlatforms) btnResetPlatforms.addEventListener('click', resetPlatforms);
@@ -575,10 +581,58 @@ async function loadSettings() {
   try {
     const settings = await apiCall('/api/site-info');
     fillSettingsForm(settings);
+    loadAiSettings();
   } catch (err) {
     showToast('Failed to load settings: ' + err.message, 'error');
   } finally {
     hideSpinner();
+  }
+}
+
+
+async function loadAiSettings() {
+  try {
+    const res = await apiCall('/api/admin/ai-settings');
+    const toggle = document.getElementById('aiReplyEnabled');
+    const status = document.getElementById('aiKeyStatus');
+    if (toggle) toggle.checked = !!(res && res.enabled);
+    if (status) status.textContent = (res && res.keySaved) ? '— key saved ✓' : '— no key saved yet';
+  } catch (e) { /* preview par purana API ho sakta hai */ }
+}
+
+async function saveAiSettings() {
+  const toggle = document.getElementById('aiReplyEnabled');
+  const keyInput = document.getElementById('aiGeminiKey');
+  const btn = document.getElementById('btnSaveAiSettings');
+  if (btn) btn.disabled = true;
+  try {
+    const res = await apiCall('/api/admin/ai-settings', {
+      method: 'POST',
+      body: JSON.stringify({ enabled: !!(toggle && toggle.checked), apiKey: keyInput ? keyInput.value.trim() : '' })
+    });
+    if (keyInput) keyInput.value = '';
+    const status = document.getElementById('aiKeyStatus');
+    if (status) status.textContent = (res && res.keySaved) ? '— key saved ✓' : '— no key saved yet';
+    showToast(res && res.enabled ? 'AI auto reply is ON.' : 'AI settings saved.', 'success');
+  } catch (err) {
+    showToast('Failed to save AI settings: ' + err.message, 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+let activeChatAiEnabled = true;
+async function toggleAiForChat() {
+  if (!activeChatUserId) return;
+  try {
+    const res = await apiCall(`/api/admin/chats/${encodeURIComponent(activeChatUserId)}/ai-toggle`, {
+      method: 'POST',
+      body: JSON.stringify({ enabled: !activeChatAiEnabled })
+    });
+    if (res && res.conversation) renderAdminChatThread(res.conversation);
+    showToast(!activeChatAiEnabled ? 'AI reply ON for this chat.' : 'AI reply OFF for this chat.', 'success');
+  } catch (err) {
+    showToast('Failed: ' + err.message, 'error');
   }
 }
 
@@ -1924,6 +1978,9 @@ function renderAdminChatThread(conv) {
   if (nameEl) nameEl.textContent = conv.userName || 'Customer';
   if (emailEl) emailEl.textContent = conv.userEmail || conv.userMobile || 'No contact email';
   if (badgeEl) badgeEl.textContent = `User ID: ${conv.userId}`;
+  activeChatAiEnabled = conv.aiEnabled !== false;
+  const aiBtn = document.getElementById('btnAiToggleChat');
+  if (aiBtn) aiBtn.textContent = activeChatAiEnabled ? '🤖 AI: On' : '🤖 AI: Off';
 
   if (!scrollEl) return;
 
@@ -1937,7 +1994,7 @@ function renderAdminChatThread(conv) {
     const isAdmin = m.sender === 'admin';
     const timeStr = formatAdminChatTime(m.timestamp);
     const safeText = escapeAdminHtml(m.text);
-    const senderLabel = isAdmin ? 'Support Team' : escapeAdminHtml(m.senderName || 'Customer');
+    const senderLabel = m.ai ? '🤖 ShipCrop Assistant (AI)' : (isAdmin ? 'Support Team' : escapeAdminHtml(m.senderName || 'Customer'));
 
     return `<div class="sc-admin-msg-bubble ${isAdmin ? 'sc-admin-msg-admin' : 'sc-admin-msg-user'}"><div class="sc-admin-msg-sender">${senderLabel}</div><div class="sc-admin-msg-text">${safeText}</div><div class="sc-admin-msg-meta">${timeStr}</div></div>`;
   }).join('');

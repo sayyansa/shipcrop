@@ -377,6 +377,29 @@
             </div>
           </div>
 
+
+          <div class="sc-card">
+            <div class="sc-card-header"><h3 class="sc-card-title">🤖 AI Support Reply</h3></div>
+            <div class="sc-card-body">
+              <p style="font-size:13px;color:#64748b;margin-bottom:14px;">
+                When ON, the AI assistant replies to customers in support chat instantly, in their own language.
+                When you reply yourself in a chat, AI stops in that chat automatically.
+              </p>
+              <div class="sc-toggle-list">
+                <div class="sc-toggle-row"><span>AI Auto Reply</span><label class="sc-toggle"><input type="checkbox" id="aiReplyEnabled"><span class="sc-toggle-slider"></span></label></div>
+              </div>
+              <div class="sc-form-group" style="margin-top:14px;">
+                <label class="sc-label">Gemini API Key <span id="aiKeyStatus" style="font-size:12px;color:#64748b;font-weight:500;"></span></label>
+                <input type="password" id="aiGeminiKey" class="sc-input" placeholder="Paste your free Gemini API key" autocomplete="off">
+                <p style="font-size:12.5px;color:#64748b;margin-top:8px;line-height:1.5;">
+                  Free key: open <strong>aistudio.google.com</strong> → sign in with Google → “Get API key” → copy the key and paste it here.
+                  The key is saved safely on the server and is never shown again.
+                </p>
+              </div>
+              <button type="button" class="sc-btn sc-btn-primary" id="btnSaveAiSettings" style="width:100%;min-height:48px;">Save AI Settings</button>
+            </div>
+          </div>
+
           <div class="sc-card-actions">
             <button class="sc-btn sc-btn-secondary" id="btnSaveDraft">💾 Save as Draft</button>
             <button class="sc-btn sc-btn-primary" id="btnPublishSettings">🚀 Publish Live</button>
@@ -570,6 +593,7 @@
                         </div>
                       </div>
                       <div class="sc-admin-chat-header-badge" id="adminChatHeaderBadge">User ID: usr_123</div>
+                      <button type="button" class="sc-btn sc-btn-sm sc-btn-secondary" id="btnAiToggleChat">🤖 AI: On</button>
                     </div>
 
                     <div class="sc-admin-chats-messages-scroll" id="adminChatMessagesScroll">
@@ -971,6 +995,6 @@
     <div class="sc-spinner"></div>
   </div>
 
-  <script src="js/admin.js?v=20261214_settingsband1"></script>
+  <script src="js/admin.js?v=20261215_aireply1"></script>
 </body>
 </html>
