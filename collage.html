@@ -48,6 +48,7 @@ canvas{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 30px rgba(
   <div class="controls">
     <div><label>Layout</label>
       <select id="layout">
+        <option value="onepage">All photos on ONE page (auto fit)</option>
         <option value="grid">Grid (auto)</option>
         <option value="2">2 side by side</option>
         <option value="3">3 in a row</option>
@@ -100,7 +101,7 @@ const layoutEl=document.getElementById('layout'),gapEl=document.getElementById('
 function cells(){
   const n=Math.max(items.length,1);let cols,rows;
   const v=layoutEl.value;
-  if(v==='grid'){cols=Math.ceil(Math.sqrt(n));rows=Math.ceil(n/cols);}
+  if(v==='onepage'||v==='grid'){cols=Math.ceil(Math.sqrt(n));rows=Math.ceil(n/cols);}
   else if(v==='col'){cols=1;rows=n;}
   else if(v==='2'){cols=2;rows=1;}
   else if(v==='3'){cols=3;rows=1;}
