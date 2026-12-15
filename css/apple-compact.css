@@ -1147,3 +1147,13 @@ h2 {
   body { padding-bottom: 72px !important; }
   .footer-credit { padding: 12px 0 10px !important; }
 }
+.v-addr-real { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: #334155; text-align: left; }
+.v-addr-real strong { font-size: 12px; color: #0f172a; }
+.v-inv-real { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: #64748b; text-align: left; }
+.v-a4-sheet { width: 230px !important; height: 210px !important; }
+.v-sheet-label-box { height: 58% !important; }
+.v-crop-box { height: 56% !important; }
+.v-addr-real { font-size: 10px; }
+.v-addr-real strong { font-size: 11px; }
+.v-inv-real { font-size: 10px; }
+.v-addr-real span, .v-inv-real span { background: none !important; height: auto !important; width: auto !important; display: block; }
