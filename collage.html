@@ -27,6 +27,7 @@ canvas{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 30px rgba(
 .hint{font-size:13px;color:#64748b;margin-top:10px;text-align:center}
 #thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 #thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid #e5eaf2}
+@media(max-width:640px){.controls{gap:10px}.controls>div{flex:1 1 45%}select{width:100%}.btn{flex:1 1 45%;min-height:52px}h1{font-size:22px}}
 </style>
 </head>
 <body>
@@ -82,6 +83,7 @@ canvas{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 30px rgba(
   <div style="text-align:center;margin-top:10px">
     <button class="btn secondary" id="zoomOut" type="button">− Zoom</button>
     <button class="btn secondary" id="zoomIn" type="button">+ Zoom</button>
+    <button class="btn secondary" id="rotateBtn" type="button">↻ Rotate</button>
     <button class="btn secondary" id="removeBtn" type="button">Remove selected</button>
   </div>
 </div>
@@ -126,9 +128,12 @@ function draw(){
   items.forEach((it,i)=>{
     const c=cs[i];if(!c)return;
     ctx.save();ctx.beginPath();ctx.rect(c.x,c.y,c.w,c.h);ctx.clip();
-    const base=fitEl.value==='fill'?Math.max(c.w/it.img.width,c.h/it.img.height):Math.min(c.w/it.img.width,c.h/it.img.height);const scale=base*it.zoom;
-    const w=it.img.width*scale,h=it.img.height*scale;
-    ctx.drawImage(it.img,c.x+(c.w-w)/2+it.ox,c.y+(c.h-h)/2+it.oy,w,h);
+    const swap=it.rot%180!==0;
+    const iw=swap?it.img.height:it.img.width, ih=swap?it.img.width:it.img.height;
+    const base=fitEl.value==='fill'?Math.max(c.w/iw,c.h/ih):Math.min(c.w/iw,c.h/ih);const scale=base*it.zoom;
+    ctx.translate(c.x+c.w/2+it.ox,c.y+c.h/2+it.oy);
+    ctx.rotate(it.rot*Math.PI/180);
+    ctx.drawImage(it.img,-it.img.width*scale/2,-it.img.height*scale/2,it.img.width*scale,it.img.height*scale);
     ctx.restore();
     if(i===selected){ctx.strokeStyle='#2563eb';ctx.lineWidth=5;ctx.strokeRect(c.x+2,c.y+2,c.w-4,c.h-4);}
   });
@@ -151,7 +156,7 @@ function renderThumbs(){
   });
 }
 function addImage(img){
-  items.push({img,zoom:1,ox:0,oy:0});
+  items.push({img,zoom:1,ox:0,oy:0,rot:0});
   selected=items.length-1;
   draw();renderThumbs();
 }
@@ -185,6 +190,7 @@ document.getElementById('shuffleBtn').onclick=()=>{items.sort(()=>Math.random()-
 document.getElementById('zoomIn').onclick=()=>{if(selected<0&&items.length)selected=0;if(items[selected]){items[selected].zoom=Math.min(4,items[selected].zoom*1.2);draw();renderThumbs();}};
 document.getElementById('zoomOut').onclick=()=>{if(selected<0&&items.length)selected=0;if(items[selected]){items[selected].zoom=Math.max(.3,items[selected].zoom/1.2);draw();renderThumbs();}};
 document.getElementById('removeBtn').onclick=()=>{if(selected>=0){items.splice(selected,1);selected=items.length-1;draw();renderThumbs();}};
+document.getElementById('rotateBtn').onclick=()=>{if(selected<0&&items.length)selected=0;if(items[selected]){items[selected].rot=(items[selected].rot+90)%360;draw();}};
 document.getElementById('clearBtn').onclick=()=>{items.length=0;selected=-1;draw();renderThumbs();};
 document.getElementById('downloadBtn').onclick=()=>{
   const prev=selected;selected=-1;draw();
