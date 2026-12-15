@@ -60,6 +60,7 @@ canvas{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 30px rgba(
     <div><label>Gap between photos</label><input type="range" id="gap" min="0" max="40" value="10"></div>
     <div><label>Background</label><input type="color" id="bg" value="#ffffff"></div>
     <button class="btn secondary" id="shuffleBtn" type="button">Shuffle</button>
+    <button class="btn secondary" id="clearBtn" type="button" style="color:#dc2626">Delete All</button>
     <button class="btn" id="downloadBtn" type="button">Download Collage</button>
   </div>
   <div class="hint">Tip: drag any photo on the collage to swap its place. Tap a photo and use the mouse wheel or pinch buttons below to zoom it.</div>
@@ -119,10 +120,23 @@ function draw(){
     ctx.fillText('Your collage will appear here',600,600);
   }
 }
+function renderThumbs(){
+  const box=document.getElementById('thumbs');box.innerHTML='';
+  items.forEach((it,i)=>{
+    const wrap=document.createElement('div');wrap.style.cssText='position:relative;width:64px;height:64px';
+    const t=document.createElement('img');t.src=it.img.src||'';t.style.cssText='width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid '+(i===selected?'#2563eb':'#e5eaf2');
+    t.onclick=()=>{selected=i;draw();renderThumbs();};
+    const del=document.createElement('button');del.type='button';del.textContent='✕';
+    del.title='Delete this photo';
+    del.style.cssText='position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:#dc2626;color:#fff;font-size:13px;font-weight:700;cursor:pointer;line-height:1';
+    del.onclick=()=>{items.splice(i,1);if(selected>=items.length)selected=items.length-1;draw();renderThumbs();};
+    wrap.appendChild(t);wrap.appendChild(del);box.appendChild(wrap);
+  });
+}
 function addImage(img){
   items.push({img,zoom:1,ox:0,oy:0});
-  const t=document.createElement('img');t.src=img.src||'';document.getElementById('thumbs').appendChild(t);
-  draw();
+  selected=items.length-1;
+  draw();renderThumbs();
 }
 async function handleFiles(files){
   for(const f of files){
@@ -153,7 +167,8 @@ dz.ondrop=e=>{e.preventDefault();handleFiles([...e.dataTransfer.files]);};
 document.getElementById('shuffleBtn').onclick=()=>{items.sort(()=>Math.random()-.5);draw();};
 document.getElementById('zoomIn').onclick=()=>{if(items[selected]){items[selected].zoom=Math.min(3,items[selected].zoom*1.15);draw();}};
 document.getElementById('zoomOut').onclick=()=>{if(items[selected]){items[selected].zoom=Math.max(1,items[selected].zoom/1.15);draw();}};
-document.getElementById('removeBtn').onclick=()=>{if(selected>=0){items.splice(selected,1);selected=-1;draw();}};
+document.getElementById('removeBtn').onclick=()=>{if(selected>=0){items.splice(selected,1);selected=items.length-1;draw();renderThumbs();}};
+document.getElementById('clearBtn').onclick=()=>{items.length=0;selected=-1;draw();renderThumbs();};
 document.getElementById('downloadBtn').onclick=()=>{
   const prev=selected;selected=-1;draw();
   const a=document.createElement('a');a.download='ShipCrop-Collage.png';
