@@ -28,6 +28,11 @@ canvas{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 30px rgba(
 #thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 #thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid #e5eaf2}
 @media(max-width:640px){.controls{gap:10px}.controls>div{flex:1 1 45%}select{width:100%}.btn{flex:1 1 45%;min-height:52px}h1{font-size:22px}}
+
+.toolbar{position:sticky;top:0;z-index:50;background:#fff;border:1px solid #e5eaf2;border-radius:14px;padding:10px;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;box-shadow:0 4px 16px rgba(15,23,42,.08)}
+.toolbar button{flex:1 1 22%;min-height:50px;border:0;border-radius:11px;background:#eef2f7;font-size:14px;font-weight:700;cursor:pointer}
+.toolbar button.primary{background:#2563eb;color:#fff}
+.toolbar button.danger{color:#dc2626}
 </style>
 </head>
 <body>
@@ -36,6 +41,14 @@ canvas{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 30px rgba(
 <h1>Photo Collage Maker</h1>
 <p class="sub">Upload photos or a PDF, arrange them your way, and download. Everything stays in your browser.</p>
 
+<div class="toolbar">
+  <button type="button" id="tbUpload">＋ Photo</button>
+  <button type="button" id="tbRotate">↻ Rotate</button>
+  <button type="button" id="tbZoomIn">＋ Zoom</button>
+  <button type="button" id="tbZoomOut">− Zoom</button>
+  <button type="button" id="tbDelete" class="danger">✕ Delete</button>
+  <button type="button" id="tbDownload" class="primary">⬇ Download</button>
+</div>
 <div class="card">
   <div class="upload" id="dropZone">
     <strong>Tap to upload photos or PDF</strong>
@@ -225,6 +238,12 @@ board.addEventListener('pointerup',e=>{
   }
   drag=null;draw();
 });
+document.getElementById('tbUpload').onclick=()=>fi.click();
+document.getElementById('tbRotate').onclick=()=>document.getElementById('rotateBtn').click();
+document.getElementById('tbZoomIn').onclick=()=>document.getElementById('zoomIn').click();
+document.getElementById('tbZoomOut').onclick=()=>document.getElementById('zoomOut').click();
+document.getElementById('tbDelete').onclick=()=>document.getElementById('removeBtn').click();
+document.getElementById('tbDownload').onclick=()=>document.getElementById('downloadBtn').click();
 draw();
 </script>
 </body>
