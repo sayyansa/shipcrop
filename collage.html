@@ -57,6 +57,20 @@ canvas{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 30px rgba(
         <option value="col">One below another</option>
       </select>
     </div>
+    <div><label>Page size</label>
+      <select id="pageSize">
+        <option value="square">Square (1200 × 1200)</option>
+        <option value="a4">A4 paper</option>
+        <option value="label">Label 4 × 6 inch</option>
+        <option value="wide">Wide (16:9)</option>
+      </select>
+    </div>
+    <div><label>Photo fit</label>
+      <select id="fitMode">
+        <option value="fit">Full photo (no cut)</option>
+        <option value="fill">Fill box (crop)</option>
+      </select>
+    </div>
     <div><label>Gap between photos</label><input type="range" id="gap" min="0" max="40" value="10"></div>
     <div><label>Background</label><input type="color" id="bg" value="#ffffff"></div>
     <button class="btn secondary" id="shuffleBtn" type="button">Shuffle</button>
@@ -81,7 +95,7 @@ canvas{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 30px rgba(
 const board=document.getElementById('board'),ctx=board.getContext('2d');
 const items=[]; // {img, zoom, ox, oy}
 let selected=-1,drag=null;
-const layoutEl=document.getElementById('layout'),gapEl=document.getElementById('gap'),bgEl=document.getElementById('bg');
+const layoutEl=document.getElementById('layout'),gapEl=document.getElementById('gap'),bgEl=document.getElementById('bg'),pageSizeEl=document.getElementById('pageSize'),fitEl=document.getElementById('fitMode');
 
 function cells(){
   const n=Math.max(items.length,1);let cols,rows;
@@ -93,13 +107,15 @@ function cells(){
   else if(v==='4'){cols=2;rows=2;}
   else if(v==='6'){cols=3;rows=2;}
   else{cols=3;rows=3;}
-  const gap=+gapEl.value,W=1200;
+  const gap=+gapEl.value;
+  const sizes={square:[1200,1200],a4:[1240,1754],label:[800,1200],wide:[1600,900]};
+  const [W,H]=sizes[pageSizeEl.value]||sizes.square;
+  board.width=W;board.height=H;
   const cw=(W-gap*(cols+1))/cols;
-  const H=Math.round(cw*rows+gap*(rows+1));
-  board.height=H;
+  const ch=(H-gap*(rows+1))/rows;
   const out=[];
   for(let i=0;i<cols*rows;i++){
-    out.push({x:gap+(i%cols)*(cw+gap),y:gap+Math.floor(i/cols)*(cw+gap),w:cw,h:cw});
+    out.push({x:gap+(i%cols)*(cw+gap),y:gap+Math.floor(i/cols)*(ch+gap),w:cw,h:ch});
   }
   return out;
 }
@@ -109,7 +125,7 @@ function draw(){
   items.forEach((it,i)=>{
     const c=cs[i];if(!c)return;
     ctx.save();ctx.beginPath();ctx.rect(c.x,c.y,c.w,c.h);ctx.clip();
-    const scale=Math.min(c.w/it.img.width,c.h/it.img.height)*it.zoom;
+    const base=fitEl.value==='fill'?Math.max(c.w/it.img.width,c.h/it.img.height):Math.min(c.w/it.img.width,c.h/it.img.height);const scale=base*it.zoom;
     const w=it.img.width*scale,h=it.img.height*scale;
     ctx.drawImage(it.img,c.x+(c.w-w)/2+it.ox,c.y+(c.h-h)/2+it.oy,w,h);
     ctx.restore();
@@ -117,7 +133,7 @@ function draw(){
   });
   if(!items.length){
     ctx.fillStyle='#94a3b8';ctx.font='600 34px Arial';ctx.textAlign='center';
-    ctx.fillText('Your collage will appear here',600,600);
+    ctx.fillText('Your collage will appear here',board.width/2,board.height/2);
   }
 }
 function renderThumbs(){
@@ -163,7 +179,7 @@ dz.onclick=()=>fi.click();
 fi.onchange=()=>handleFiles([...fi.files]);
 dz.ondragover=e=>{e.preventDefault();};
 dz.ondrop=e=>{e.preventDefault();handleFiles([...e.dataTransfer.files]);};
-[layoutEl,gapEl,bgEl].forEach(el=>el.oninput=draw);
+[layoutEl,gapEl,bgEl,pageSizeEl,fitEl].forEach(el=>el.oninput=draw);
 document.getElementById('shuffleBtn').onclick=()=>{items.sort(()=>Math.random()-.5);draw();};
 document.getElementById('zoomIn').onclick=()=>{if(selected<0&&items.length)selected=0;if(items[selected]){items[selected].zoom=Math.min(4,items[selected].zoom*1.2);draw();renderThumbs();}};
 document.getElementById('zoomOut').onclick=()=>{if(selected<0&&items.length)selected=0;if(items[selected]){items[selected].zoom=Math.max(.3,items[selected].zoom/1.2);draw();renderThumbs();}};
