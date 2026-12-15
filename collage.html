@@ -86,7 +86,7 @@ canvas{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 30px rgba(
         <option value="fill">Fill box (crop)</option>
       </select>
     </div>
-    <div><label>Gap between photos</label><input type="range" id="gap" min="0" max="40" value="10"></div>
+    <div><label>Gap between photos</label><input type="range" id="gap" min="0" max="40" value="4"></div>
     <div><label>Background</label><input type="color" id="bg" value="#ffffff"></div>
     <button class="btn secondary" id="shuffleBtn" type="button">Shuffle</button>
     <button class="btn secondary" id="clearBtn" type="button" style="color:#dc2626">Delete All</button>
@@ -101,7 +101,7 @@ canvas{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 30px rgba(
   </div>
 </div>
 
-<div class="card" id="boardWrap">
+<div id="boardWrap">
   <canvas id="board" width="1200" height="1200"></canvas>
 </div>
 </main>
