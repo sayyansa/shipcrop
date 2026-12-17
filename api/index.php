@@ -135,6 +135,31 @@ function readJson($filePath, $default = []) {
     return $default;
 }
 
+
+// Login records are temporary: anything older than 30 days is removed.
+// The customer account itself is never deleted, only old login history.
+function pruneOldLoginRecords($users) {
+    if (!is_array($users)) return $users;
+    $cutoff = time() - (30 * 86400);
+    foreach ($users as &$u) {
+        if (!is_array($u)) continue;
+        if (!empty($u['activityLog']) && is_array($u['activityLog'])) {
+            $kept = [];
+            foreach ($u['activityLog'] as $act) {
+                $ts = !empty($act['timestamp']) ? strtotime($act['timestamp']) : false;
+                if ($ts === false || $ts >= $cutoff) $kept[] = $act;
+            }
+            $u['activityLog'] = $kept;
+        }
+        if (!empty($u['lastLoginAt'])) {
+            $ts = strtotime($u['lastLoginAt']);
+            if ($ts !== false && $ts < $cutoff) unset($u['lastLoginAt']);
+        }
+    }
+    unset($u);
+    return $users;
+}
+
 function writeJson($filePath, $data, $syncPaths = []) {
     $json = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     @file_put_contents($filePath, $json, LOCK_EX);
@@ -803,6 +828,11 @@ function createCustomerSession($userId, $userSessionsFile): string {
         if (!isset($lStats['daily'])) $lStats['daily'] = [];
         if (!isset($lStats['monthly'])) $lStats['monthly'] = [];
         $lStats['daily'][$dKey] = (int)($lStats['daily'][$dKey] ?? 0) + 1;
+        // Daily login counts older than 30 days are removed (totals stay).
+        $dailyCutoff = gmdate('Y-m-d', time() - (30 * 86400));
+        foreach (array_keys($lStats['daily']) as $dk) {
+            if ($dk < $dailyCutoff) unset($lStats['daily'][$dk]);
+        }
         $lStats['monthly'][$mKey] = (int)($lStats['monthly'][$mKey] ?? 0) + 1;
         writeJson($loginStatsFile, $lStats);
     }
@@ -1514,8 +1544,15 @@ switch ($endpoint) {
                 if (($t['status'] ?? '') === 'active' || ($t['enabled'] ?? true) !== false) $activeTools++;
             }
 
-            $rawUsers = (method_exists('ShipCropDB', 'getUsers') ? ShipCropDB::getUsers() : null) ?? readJson($usersFile, []);
+            $dbUsers = method_exists('ShipCropDB', 'getUsers') ? ShipCropDB::getUsers() : null;
+            $rawUsers = $dbUsers ?? readJson($usersFile, []);
             if (!is_array($rawUsers)) $rawUsers = [];
+            // Login records older than 30 days are deleted automatically.
+            $prunedUsers = pruneOldLoginRecords($rawUsers);
+            if ($dbUsers === null && $prunedUsers !== $rawUsers) {
+                writeJson($usersFile, $prunedUsers);
+            }
+            $rawUsers = $prunedUsers;
             $rawAnalytics = readJson($analyticsFile, []);
             if (!is_array($rawAnalytics)) $rawAnalytics = [];
             $loginStats = readJson($loginStatsFile, ['totalLogins' => 0, 'daily' => []]);
@@ -1622,8 +1659,8 @@ switch ($endpoint) {
                         }
                     }
                 }
-                if (!$lastLogin) {
-                    $lastLogin = $u['updatedAt'] ?? $u['createdAt'] ?? null;
+                if (!$lastLogin && !empty($u['lastLoginAt'])) {
+                    $lastLogin = $u['lastLoginAt'];
                 }
 
                 $users[] = [
@@ -2989,7 +3026,7 @@ switch ($endpoint) {
                 ];
                 $users[] = $user;
             }
-            writeJson($usersFile, $users);
+            writeJson($usersFile, pruneOldLoginRecords($users));
 
             $token = createCustomerSession($user['id'], $userSessionsFile);
 
@@ -3046,6 +3083,14 @@ switch ($endpoint) {
                 echo json_encode(['success' => false, 'error' => 'Invalid email, mobile or password.']);
                 exit();
             }
+
+            foreach ($users as &$uu) {
+                if (($uu['id'] ?? '') === $user['id']) {
+                    $uu['lastLoginAt'] = gmdate('Y-m-d\TH:i:s\Z');
+                }
+            }
+            unset($uu);
+            writeJson($usersFile, pruneOldLoginRecords($users));
 
             $token = createCustomerSession($user['id'], $userSessionsFile);
 
