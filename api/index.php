@@ -310,13 +310,33 @@ function geminiAiReply($apiKey, $messages, $dataDir = null) {
         ]);
         $resp = curl_exec($ch);
         $code = intval(curl_getinfo($ch, CURLINFO_HTTP_CODE));
+        $curlErr = curl_error($ch);
         curl_close($ch);
+        if ($resp === false || $code === 0) {
+            $ctx = stream_context_create(['http' => [
+                'method' => 'POST',
+                'header' => "Content-Type: application/json\r\nx-goog-api-key: " . $apiKey,
+                'content' => $payload,
+                'timeout' => 30,
+                'ignore_errors' => true,
+            ]]);
+            $resp2 = @file_get_contents('https://generativelanguage.googleapis.com/v1beta/models/' . $model . ':generateContent', false, $ctx);
+            if ($resp2 !== false) {
+                $resp = $resp2;
+                $code = 200;
+                foreach (($http_response_header ?? []) as $h) {
+                    if (preg_match('#^HTTP/\S+ (\d+)#', $h, $mm)) $code = intval($mm[1]);
+                }
+            } else {
+                $resp = 'curl: ' . $curlErr;
+            }
+        }
         if ($resp !== false && $code === 200) break;
-        if ($dataDir) @file_put_contents($dataDir . '/ai-error.log', gmdate('c') . ' ' . $model . ' HTTP ' . $code . ' ' . mb_substr(strval($resp), 0, 300) . "\n", FILE_APPEND);
+        if ($dataDir) { $cfgE = readJson($dataDir . '/ai-support.json', []); $cfgE['lastError'] = gmdate('c') . ' ' . $model . ' HTTP ' . $code . ' ' . mb_substr(strval($resp), 0, 300); writeJson($dataDir . '/ai-support.json', $cfgE); }
         if (!in_array($code, [400, 404, 429, 500, 503], true)) break;
     }
     if ($resp === false || $code !== 200) {
-        if ($dataDir) @file_put_contents($dataDir . '/ai-error.log', gmdate('c') . ' HTTP ' . $code . ' ' . mb_substr(strval($resp), 0, 500) . "\n", FILE_APPEND);
+        if ($dataDir) { $cfgE = readJson($dataDir . '/ai-support.json', []); $cfgE['lastError'] = gmdate('c') . ' HTTP ' . $code . ' ' . mb_substr(strval($resp), 0, 300); writeJson($dataDir . '/ai-support.json', $cfgE); }
         return null;
     }
     $data = json_decode($resp, true);
@@ -332,7 +352,7 @@ function geminiAiReply($apiKey, $messages, $dataDir = null) {
         $text = trim($text);
     }
     if ($text === '') {
-        if ($dataDir) @file_put_contents($dataDir . '/ai-error.log', gmdate('c') . ' EMPTY finish=' . strval($data['candidates'][0]['finishReason'] ?? '?') . ' ' . mb_substr(strval($resp), 0, 400) . "\n", FILE_APPEND);
+        if ($dataDir) { $cfgE = readJson($dataDir . '/ai-support.json', []); $cfgE['lastError'] = gmdate('c') . ' EMPTY finish=' . strval($data['candidates'][0]['finishReason'] ?? '?') . ' ' . mb_substr(strval($resp), 0, 300); writeJson($dataDir . '/ai-support.json', $cfgE); }
         return null;
     }
     return mb_substr($text, 0, 1000);
