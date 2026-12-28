@@ -268,7 +268,7 @@ function aiSupportSettings($aiSupportFile) {
     ];
 }
 
-function geminiAiReply($apiKey, $messages) {
+function geminiAiReply($apiKey, $messages, $dataDir = null) {
     if ($apiKey === '' || !function_exists('curl_init')) return null;
     $history = array_slice(is_array($messages) ? $messages : [], -10);
     $contents = [];
@@ -308,7 +308,10 @@ function geminiAiReply($apiKey, $messages) {
     $resp = curl_exec($ch);
     $code = intval(curl_getinfo($ch, CURLINFO_HTTP_CODE));
     curl_close($ch);
-    if ($resp === false || $code !== 200) return null;
+    if ($resp === false || $code !== 200) {
+        if ($dataDir) @file_put_contents($dataDir . '/ai-error.log', gmdate('c') . ' HTTP ' . $code . ' ' . mb_substr(strval($resp), 0, 500) . "\n", FILE_APPEND);
+        return null;
+    }
     $data = json_decode($resp, true);
     $text = '';
     foreach (($data['candidates'][0]['content']['parts'] ?? []) as $part) {
@@ -1230,7 +1233,7 @@ switch ($endpoint) {
             if ($aiCfg['enabled'] && $aiCfg['apiKey'] !== ''
                 && ($convNow['aiEnabled'] ?? true) !== false
                 && intval($convNow['aiReplyCount'] ?? 0) < 30) {
-                $aiText = geminiAiReply($aiCfg['apiKey'], $convNow['messages'] ?? []);
+                $aiText = geminiAiReply($aiCfg['apiKey'], $convNow['messages'] ?? [], $dataDir);
                 if ($aiText !== null && $aiText !== '') {
                     $aiNowIso = gmdate('Y-m-d\TH:i:s\Z');
                     $chats['conversations'][$userId]['messages'][] = [
