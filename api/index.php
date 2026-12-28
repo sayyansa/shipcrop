@@ -326,7 +326,15 @@ function geminiAiReply($apiKey, $messages, $dataDir = null) {
         $text .= strval($part['text'] ?? '');
     }
     $text = trim($text);
-    if ($text === '') return null;
+    if ($text === '') {
+        // Sirf thought part aaya ho to wahi text le lo, jawab khali na jaye.
+        foreach (($data['candidates'][0]['content']['parts'] ?? []) as $part) $text .= strval($part['text'] ?? '');
+        $text = trim($text);
+    }
+    if ($text === '') {
+        if ($dataDir) @file_put_contents($dataDir . '/ai-error.log', gmdate('c') . ' EMPTY finish=' . strval($data['candidates'][0]['finishReason'] ?? '?') . ' ' . mb_substr(strval($resp), 0, 400) . "\n", FILE_APPEND);
+        return null;
+    }
     return mb_substr($text, 0, 1000);
 }
 
