@@ -296,18 +296,25 @@ function geminiAiReply($apiKey, $messages, $dataDir = null) {
         'contents' => $contents,
         'generationConfig' => ['temperature' => 0.4, 'maxOutputTokens' => 1500]
     ]);
-    $ch = curl_init('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent');
-    curl_setopt_array($ch, [
-        CURLOPT_POST => true,
-        CURLOPT_POSTFIELDS => $payload,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_CONNECTTIMEOUT => 5,
-        CURLOPT_TIMEOUT => 30,
-        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'x-goog-api-key: ' . $apiKey]
-    ]);
-    $resp = curl_exec($ch);
-    $code = intval(curl_getinfo($ch, CURLINFO_HTTP_CODE));
-    curl_close($ch);
+    // Ek model ki free limit khatm ho to dusra free model try karo.
+    $resp = false; $code = 0;
+    foreach (['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'] as $model) {
+        $ch = curl_init('https://generativelanguage.googleapis.com/v1beta/models/' . $model . ':generateContent');
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $payload,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'x-goog-api-key: ' . $apiKey]
+        ]);
+        $resp = curl_exec($ch);
+        $code = intval(curl_getinfo($ch, CURLINFO_HTTP_CODE));
+        curl_close($ch);
+        if ($resp !== false && $code === 200) break;
+        if ($dataDir) @file_put_contents($dataDir . '/ai-error.log', gmdate('c') . ' ' . $model . ' HTTP ' . $code . ' ' . mb_substr(strval($resp), 0, 300) . "\n", FILE_APPEND);
+        if (!in_array($code, [400, 404, 429, 500, 503], true)) break;
+    }
     if ($resp === false || $code !== 200) {
         if ($dataDir) @file_put_contents($dataDir . '/ai-error.log', gmdate('c') . ' HTTP ' . $code . ' ' . mb_substr(strval($resp), 0, 500) . "\n", FILE_APPEND);
         return null;
