@@ -280,6 +280,7 @@ function geminiAiReply($apiKey, $messages) {
             'parts' => [['text' => $text]]
         ];
     }
+    while ($contents && $contents[0]['role'] !== 'user') array_shift($contents);
     if (!$contents || end($contents)['role'] !== 'user') return null;
     $system = "You are ShipCrop Assistant, the friendly support assistant for ShipCrop.com. "
         . "ShipCrop is a free website for Indian e-commerce sellers. It crops shipping label PDFs for Amazon, Flipkart, Meesho and Healthmug into 4x6 inch (100x150 mm) thermal printer labels. "
@@ -293,7 +294,7 @@ function geminiAiReply($apiKey, $messages) {
         'contents' => $contents,
         'generationConfig' => ['temperature' => 0.4, 'maxOutputTokens' => 300]
     ]);
-    $ch = curl_init('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent');
+    $ch = curl_init('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent');
     curl_setopt_array($ch, [
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => $payload,
