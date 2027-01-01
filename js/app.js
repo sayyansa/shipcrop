@@ -5914,6 +5914,7 @@ class ShipCropApp {
 
     // 8. Main Actions: Download, Print, New PDF
     if (this.btnDownload) this.btnDownload.addEventListener('click', () => this.downloadCroppedPDF());
+    this.setupDoubleLabelsButton();
     if (this.btnDownloadInvoice) this.btnDownloadInvoice.addEventListener('click', () => this.downloadInvoicePDF());
     if (this.btnDownloadInvoiceRetention) this.btnDownloadInvoiceRetention.addEventListener('click', () => this.downloadInvoicePDF());
     if (this.btnPrint) this.btnPrint.addEventListener('click', () => this.printCroppedLabel());
@@ -8381,6 +8382,182 @@ class ShipCropApp {
     } finally {
       btns.forEach(b => { b.disabled = false; });
     }
+  }
+
+
+  // Double mode (Sayyan, 2027-01-01): ek page par upar ek label, neeche
+  // ek label (2 per page). Click par direct download NAHI — pehle preview
+  // modal mein check, confirm ke baad hi Download button se PDF milega.
+  // Single (normal Download Cropped PDF) bilkul pehle jaisa hai.
+  setupDoubleLabelsButton() {
+    if (!this.btnDownload || document.getElementById('btnDoubleLabels')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'btnDoubleLabels';
+    btn.className = 'btn-double-action';
+    btn.title = 'Preview two labels on one page (one above the other), then download';
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="8" rx="1"></rect><rect x="4" y="13" width="16" height="8" rx="1"></rect></svg> Double (2 per page)';
+    this.btnDownload.parentNode.insertBefore(btn, this.btnDownload);
+    btn.addEventListener('click', () => this.openDoubleLabelsPreview(btn));
+
+    if (!document.getElementById('doubleLabelsModal')) {
+      const modal = document.createElement('div');
+      modal.id = 'doubleLabelsModal';
+      modal.className = 'double-modal hidden';
+      modal.style.display = 'none';
+      modal.innerHTML = `
+        <div class="double-modal-backdrop"></div>
+        <div class="double-modal-card" role="dialog" aria-modal="true" aria-label="Double labels preview">
+          <div class="double-modal-head">
+            <div>
+              <strong>Double Preview</strong>
+              <div id="doubleModalInfo" class="double-modal-info">Two labels on one page</div>
+            </div>
+            <button type="button" id="doubleModalClose" class="double-modal-close" aria-label="Close">&times;</button>
+          </div>
+          <div class="double-modal-body">
+            <canvas id="doublePreviewCanvas"></canvas>
+            <div id="doublePreviewLoading" class="double-preview-loading">Preparing preview...</div>
+          </div>
+          <div class="double-modal-nav">
+            <button type="button" id="doublePrevPage" class="btn-secondary">&larr; Prev</button>
+            <span id="doublePageIndicator">Page 1 of 1</span>
+            <button type="button" id="doubleNextPage" class="btn-secondary">Next &rarr;</button>
+          </div>
+          <div class="double-modal-foot">
+            <button type="button" id="doubleModalCancel" class="btn-secondary">Cancel</button>
+            <button type="button" id="doubleModalDownload" class="btn-primary-action">Download Double PDF</button>
+          </div>
+        </div>`;
+      document.body.appendChild(modal);
+      const close = () => this.closeDoubleLabelsPreview();
+      modal.querySelector('.double-modal-backdrop').addEventListener('click', close);
+      modal.querySelector('#doubleModalClose').addEventListener('click', close);
+      modal.querySelector('#doubleModalCancel').addEventListener('click', close);
+      modal.querySelector('#doubleModalDownload').addEventListener('click', () => this.downloadDoubleLabelsPDF());
+      modal.querySelector('#doublePrevPage').addEventListener('click', () => this.renderDoublePreviewPage((this._doublePreviewPage || 1) - 1));
+      modal.querySelector('#doubleNextPage').addEventListener('click', () => this.renderDoublePreviewPage((this._doublePreviewPage || 1) + 1));
+    }
+  }
+
+  async buildDoubleLabelsBytes(onProgress) {
+    const singleBytes = await pdfEngine.cropAndMergeLossless(this.pagesData, onProgress);
+    const { PDFDocument } = pdfEngine.getPDFLib();
+    const srcDoc = await PDFDocument.load(singleBytes, { ignoreEncryption: true });
+    const outDoc = await PDFDocument.create();
+    const srcPages = srcDoc.getPages();
+    for (let i = 0; i < srcPages.length; i += 2) {
+      const pair = srcPages.slice(i, i + 2);
+      const sizes = pair.map(pg => pg.getSize());
+      const pageW = Math.max(...sizes.map(s => s.width));
+      const heights = sizes.map(s => s.height * (pageW / s.width));
+      const pageH = heights.reduce((a, b) => a + b, 0);
+      const embedded = [];
+      for (const pg of pair) {
+        const mb = pg.getMediaBox();
+        embedded.push(await outDoc.embedPage(pg, {
+          left: mb.x, bottom: mb.y, right: mb.x + mb.width, top: mb.y + mb.height
+        }));
+      }
+      const page = outDoc.addPage([pageW, pageH]);
+      let y = pageH;
+      embedded.forEach((emb, j) => {
+        y -= heights[j];
+        page.drawPage(emb, { x: 0, y, width: pageW, height: heights[j] });
+      });
+      if (i % 100 === 0) await new Promise(r => setTimeout(r, 0));
+    }
+    return await outDoc.save();
+  }
+
+  async openDoubleLabelsPreview(btn) {
+    if (!this.pagesData || this.pagesData.length === 0) {
+      alert('Please upload your shipping label PDF first.');
+      return;
+    }
+    const modal = document.getElementById('doubleLabelsModal');
+    const loading = document.getElementById('doublePreviewLoading');
+    const canvas = document.getElementById('doublePreviewCanvas');
+    const info = document.getElementById('doubleModalInfo');
+    modal.classList.remove('hidden');
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    if (loading) { loading.style.display = 'block'; loading.textContent = 'Preparing preview...'; }
+    if (canvas) canvas.style.display = 'none';
+    if (btn) btn.disabled = true;
+    try {
+      const bytes = await this.buildDoubleLabelsBytes((cur, total) => {
+        if (loading) loading.textContent = `Preparing preview... ${cur}/${total}`;
+      });
+      this._doubleBytes = bytes;
+      const curPlat = this.pagesData[0]?.platform?.name || 'Cropped';
+      const cleanPlat = curPlat.replace(/[^a-zA-Z0-9]/g, '_');
+      this._doubleFilename = `ShipCrop_${cleanPlat}_Double_Labels.pdf`;
+      const pdfjs = pdfEngine.getPDFJS();
+      this._doublePdfDoc = await pdfjs.getDocument({ data: new Uint8Array(bytes.slice(0)) }).promise;
+      const totalPages = this._doublePdfDoc.numPages;
+      const first = await this._doublePdfDoc.getPage(1);
+      const vp = first.getViewport({ scale: 1 });
+      const mm = pt => Math.round(pt * 25.4 / 72);
+      if (info) info.textContent = `${this.pagesData.length} labels \u00b7 ${totalPages} pages \u00b7 ${mm(vp.width)} \u00d7 ${mm(vp.height)} mm per page`;
+      await this.renderDoublePreviewPage(1);
+    } catch (err) {
+      console.error('Double preview error:', err);
+      if (loading) loading.textContent = 'Could not prepare preview: ' + err.message;
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async renderDoublePreviewPage(pageNum) {
+    if (!this._doublePdfDoc) return;
+    const total = this._doublePdfDoc.numPages;
+    const n = Math.max(1, Math.min(total, pageNum));
+    this._doublePreviewPage = n;
+    const page = await this._doublePdfDoc.getPage(n);
+    const canvas = document.getElementById('doublePreviewCanvas');
+    const loading = document.getElementById('doublePreviewLoading');
+    const base = page.getViewport({ scale: 1 });
+    const scale = Math.min(2.2, 760 / base.width);
+    const viewport = page.getViewport({ scale });
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+    canvas.style.display = 'block';
+    if (loading) loading.style.display = 'none';
+    const ind = document.getElementById('doublePageIndicator');
+    if (ind) ind.textContent = `Page ${n} of ${total}`;
+    const prev = document.getElementById('doublePrevPage');
+    const next = document.getElementById('doubleNextPage');
+    if (prev) prev.disabled = n <= 1;
+    if (next) next.disabled = n >= total;
+  }
+
+  downloadDoubleLabelsPDF() {
+    if (!this._doubleBytes) return;
+    const blob = new Blob([this._doubleBytes], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = this._doubleFilename || 'ShipCrop_Double_Labels.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    try {
+      if (window.sidePanel && typeof window.sidePanel.addGeneratedFile === 'function') {
+        window.sidePanel.addGeneratedFile({ name: a.download, size: blob.size, count: this.pagesData.length, blob, url });
+      }
+    } catch (e) {}
+    if (window.ShipCropAnimations && typeof window.ShipCropAnimations.showDownloadSuccess === 'function') {
+      window.ShipCropAnimations.showDownloadSuccess();
+    }
+    this.closeDoubleLabelsPreview();
+  }
+
+  closeDoubleLabelsPreview() {
+    const modal = document.getElementById('doubleLabelsModal');
+    if (modal) { modal.classList.add('hidden'); modal.style.display = 'none'; }
+    document.body.style.overflow = '';
   }
 
   async downloadCroppedPDF() {
