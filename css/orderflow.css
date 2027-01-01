@@ -2388,3 +2388,147 @@ body {
     font-size: 13.5px;
   }
 }
+
+/* Courier-naam wala download button mobile par kata na dikhe */
+@media (max-width: 768px) {
+  .of-actions-group { max-width: 100% !important; box-sizing: border-box !important; }
+  .of-actions-group > button {
+    max-width: calc(100vw - 32px) !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+
+/* Mobile comfortable size (Sayyan 2027-01-01): upload + download section
+   text/button mobile par bada lagta tha — comfortable chhota, kata nahi. */
+@media (max-width: 768px) {
+  .of-container { padding: 14px 12px 100px !important; box-sizing: border-box !important; max-width: 100% !important; }
+  .of-hero { margin-bottom: 14px !important; }
+  .of-hero h1, .of-hero h2 { font-size: 20px !important; line-height: 1.25 !important; }
+  .of-hero p { font-size: 13px !important; line-height: 1.5 !important; }
+
+  /* 1) PDF upload wala hissa */
+  .of-dropzone { padding: 18px 14px !important; margin: 0 auto 14px auto !important; max-width: 100% !important; }
+  .of-dropzone-icon { width: 34px !important; height: 34px !important; font-size: 20px !important; margin-bottom: 6px !important; }
+  .of-dropzone-title { font-size: 15px !important; margin-bottom: 4px !important; }
+  .of-dropzone-desc { font-size: 12px !important; line-height: 1.5 !important; margin-bottom: 12px !important; }
+  .of-upload-actions .of-btn-primary,
+  #btnSelectFiles { font-size: 13.5px !important; padding: 10px 22px !important; min-height: 42px !important; }
+  #emptyState { padding: 20px 14px !important; }
+  #emptyState h3 { font-size: 16px !important; }
+  #emptyState p { font-size: 13px !important; line-height: 1.55 !important; }
+
+  /* 2) Download button wala hissa */
+  .of-controls-bar { padding: 12px !important; gap: 10px !important; max-width: 100% !important; box-sizing: border-box !important; }
+  .of-search-box input { font-size: 13px !important; padding: 9px 12px !important; }
+  .selected-orders-badge { font-size: 11.5px !important; padding: 4px 10px !important; }
+  .of-filter-group .of-tab-btn { font-size: 11.5px !important; padding: 7px 8px !important; }
+  .of-actions-group { gap: 8px !important; width: 100% !important; }
+  .of-actions-group > button,
+  .of-actions-group #btnDownloadProductWisePDF,
+  #btnOpenSummaryModal {
+    font-size: 13.5px !important; padding: 10px 12px !important;
+    min-height: 42px !important; line-height: 1.3 !important;
+    justify-content: center !important; white-space: normal !important;
+    max-width: 100% !important; box-sizing: border-box !important;
+  }
+  .of-actions-group .workspace-file-controls { width: 100% !important; margin-left: 0 !important; display: flex !important; gap: 6px !important; }
+  .of-actions-group .workspace-file-controls button {
+    flex: 1 1 0 !important; font-size: 12.5px !important;
+    padding: 8px 6px !important; min-height: 38px !important; justify-content: center !important;
+  }
+}
+
+/* Mobile ekdum short comfortable v2 (Sayyan 2027-01-01): sample abhi bhi
+   bada laga — upload + download + stats aur compact. Button tap ke liye
+   ~40px height rakhi hai, text/padding chhota. */
+@media (max-width: 768px) {
+  .of-container { padding: 10px 10px 96px !important; }
+  .of-hero { margin-bottom: 10px !important; }
+  .of-hero h1, .of-hero h2 { font-size: 16.5px !important; line-height: 1.2 !important; margin-bottom: 3px !important; }
+  .of-hero p { font-size: 11.5px !important; line-height: 1.45 !important; }
+
+  /* Upload section */
+  .of-dropzone { padding: 12px 10px !important; margin: 0 auto 10px auto !important; border-radius: 14px !important; }
+  .of-dropzone-icon { width: 26px !important; height: 26px !important; font-size: 15px !important; margin-bottom: 4px !important; border-radius: 8px !important; }
+  .of-dropzone-title { font-size: 13px !important; margin-bottom: 2px !important; }
+  .of-dropzone-desc { font-size: 11px !important; line-height: 1.45 !important; margin-bottom: 9px !important; }
+  .of-upload-actions .of-btn-primary,
+  #btnSelectFiles { font-size: 12.5px !important; padding: 8px 18px !important; min-height: 40px !important; border-radius: 10px !important; }
+  #emptyState { padding: 13px 10px !important; border-radius: 14px !important; }
+  #emptyState h3 { font-size: 13.5px !important; margin-bottom: 3px !important; }
+  #emptyState p { font-size: 11.5px !important; line-height: 1.5 !important; }
+
+  /* Stats cards (bade dikh rahe the) */
+  .of-stats-grid { gap: 7px !important; margin-bottom: 10px !important; }
+  .of-stat-card { padding: 9px 11px !important; border-radius: 12px !important; }
+  .of-stat-info span { font-size: 10px !important; margin-bottom: 2px !important; letter-spacing: .04em !important; }
+  .of-stat-number { font-size: 17px !important; line-height: 1.15 !important; }
+
+  /* Download section */
+  .of-controls-bar { padding: 10px !important; gap: 8px !important; margin-bottom: 10px !important; border-radius: 14px !important; }
+  .of-search-row { gap: 7px !important; }
+  .of-search-box input { font-size: 12px !important; padding: 7px 10px !important; min-height: 40px !important; box-sizing: border-box !important; border-radius: 10px !important; }
+  .selected-orders-badge { font-size: 10.5px !important; padding: 3px 9px !important; }
+  .of-filter-group .of-tab-btn { font-size: 10.5px !important; padding: 6px 6px !important; min-height: 34px !important; }
+  .of-actions-group { gap: 7px !important; }
+  .of-actions-group > button,
+  .of-actions-group #btnDownloadProductWisePDF,
+  #btnOpenSummaryModal {
+    font-size: 12.5px !important; padding: 8px 10px !important;
+    min-height: 40px !important; line-height: 1.25 !important; border-radius: 10px !important;
+  }
+  .of-actions-group .workspace-file-controls { gap: 6px !important; }
+  .of-actions-group .workspace-file-controls button {
+    font-size: 11.5px !important; padding: 7px 5px !important;
+    min-height: 40px !important; border-radius: 10px !important;
+  }
+  .of-courier-filter-strip { gap: 6px !important; margin-bottom: 10px !important; padding-bottom: 2px !important; }
+  .filter-chip, .courier-filter-chip { font-size: 11px !important; padding: 6px 10px !important; min-height: 34px !important; }
+  .courier-block-card { border-radius: 14px !important; }
+  .courier-orders-table td { font-size: 12px !important; padding: 8px !important; }
+}
+
+/* Mobile Download + View Summary ek line mein (Sayyan 2027-01-01):
+   purani CSS column + width:100% ki wajah se dono button full-width
+   ek ke neeche ek bade dikh rahe the — compact font/height ke baad bhi.
+   Ab dono side-by-side, chhote comfortable, kata nahi. */
+@media (max-width: 768px) {
+  .of-actions-group {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    gap: 7px !important;
+    align-items: stretch !important;
+  }
+  .of-actions-group #btnDownloadProductWisePDF,
+  .of-actions-group #btnOpenSummaryModal {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 6px 5px !important;
+    gap: 4px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    border-radius: 10px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+  .of-actions-group #btnDownloadProductWisePDF { flex: 1.7 1 0 !important; }
+  .of-actions-group #btnOpenSummaryModal { flex: 1 1 0 !important; }
+  .of-actions-group #btnDownloadProductWisePDF svg,
+  .of-actions-group #btnOpenSummaryModal svg {
+    width: 13px !important; height: 13px !important; flex: 0 0 auto !important;
+  }
+  .of-actions-group .workspace-file-controls {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+}

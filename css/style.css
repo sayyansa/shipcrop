@@ -4736,6 +4736,9 @@ textarea.contact-input-control {
     cursor: pointer !important;
     -webkit-tap-highlight-color: transparent !important;
   }
+  /* File input must NEVER overlay the page: an invisible full-area input
+     swallowed every mobile tap (Clear/buttons did nothing, any touch opened
+     the PDF picker). Buttons/dropzone open it via JS click instead. */
   .drop-zone input[type="file"],
   .dropzone-container input[type="file"],
   #dropZone input[type="file"],
@@ -4743,14 +4746,11 @@ textarea.contact-input-control {
   input[type="file"]#fileInput,
   .native-mobile-file-input {
     position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
+    width: 1px !important;
+    height: 1px !important;
     opacity: 0 !important;
-    cursor: pointer !important;
-    pointer-events: auto !important;
-    z-index: 25 !important;
-    display: block !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -4787,7 +4787,7 @@ textarea.contact-input-control {
     padding: 12px 18px !important;
     justify-content: center !important;
     box-sizing: border-box !important;
-    pointer-events: none !important; /* Touch registers directly on native file input */
+    pointer-events: auto !important; /* Button itself receives the tap, JS opens picker */
   }
   .dropzone-meta {
     flex-direction: row !important;
