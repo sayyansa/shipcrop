@@ -79,7 +79,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/orderflow.css?v=20270101_viewpdf">
+  <link rel="stylesheet" href="css/orderflow.css?v=20270101_pdfonly">
   <link rel="stylesheet" href="css/platform-organizer.css?v=20261209_compactv4">
   <link rel="stylesheet" href="css/mobile-auth.css?v=20261127_v3.0.0">
   <link rel="stylesheet" href="css/style.css?v=20270101_clickfix">
@@ -681,9 +681,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
   </main>
 
-  <!-- Modal: View Original PDF High-Res Preview & Extracted Details Verification -->
+  <!-- Modal: View Original PDF (PDF only, no edit form - Sayyan 2027-01-01) -->
   <div id="previewModal" class="of-modal-overlay hidden">
-    <div class="of-modal-container preview-modal-large" style="max-width: 1080px; width: 95%;">
+    <div class="of-modal-container preview-modal-large" style="max-width: 760px; width: 95%;">
       <div class="of-modal-header">
         <h3 id="previewModalTitle">Original PDF Page View</h3>
         <div class="preview-modal-header-actions" style="display: flex; align-items: center; gap: 0.5rem;">
@@ -696,9 +696,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="of-modal-body preview-modal-body-split">
         <div class="preview-canvas-wrapper">
           <canvas id="previewModalCanvas"></canvas>
-        </div>
-        <div class="preview-details-panel" id="previewDetailsPanel">
-          <!-- Injected dynamically: Order ID, AWB, Courier, Quantity, SKU, Product Name, Status, Save Button -->
         </div>
       </div>
     </div>
@@ -828,7 +825,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- OrderFlow PDF Modules -->
   <script src="js/orderflow-extractor.js?v=20261127_v3.0.0"></script>
-  <script src="js/orderflow-app.js?v=20270101_shortname"></script>
+  <script src="js/orderflow-app.js?v=20270101_pdfonly"></script>
 
 
     <!-- Dedicated Mobile App Bottom Navigation (Screens <= 768px) -->

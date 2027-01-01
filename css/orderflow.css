@@ -2568,3 +2568,20 @@ body {
     box-shadow: none !important;
   }
 }
+
+/* View PDF = sirf PDF (Sayyan 2027-01-01): Extracted Details edit form
+   hata diya, modal mein sirf PDF preview + Download + close.
+   PDF ko poori jagah milti hai, mobile par lamba dikhta hai. */
+.preview-modal-body-split {
+  display: block !important;
+}
+.preview-details-panel { display: none !important; }
+@media (max-width: 768px) {
+  #previewModal { padding: 10px !important; }
+  #previewModal .preview-modal-body-split { padding: 10px !important; }
+  #previewModal .preview-canvas-wrapper {
+    max-height: calc(100dvh - 190px) !important;
+    padding: 6px !important;
+  }
+  #previewModal .of-modal-header h3 { font-size: 14px !important; }
+}

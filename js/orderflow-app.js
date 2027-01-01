@@ -397,7 +397,6 @@ class OrderFlowApp {
     this.previewModalTitle = document.getElementById('previewModalTitle');
     this.previewModalClose = document.getElementById('previewModalClose');
     this.previewModalDownloadBtn = document.getElementById('previewModalDownloadBtn');
-    this.previewDetailsPanel = document.getElementById('previewDetailsPanel');
 
     // Summary Modal elements
     this.summaryModal = document.getElementById('summaryModal');
@@ -1321,7 +1320,11 @@ class OrderFlowApp {
             <tbody>
     `;
 
-    filtered.forEach((o) => {
+    // Large batch (500-600 orders): render first 200 rows, rest on tap —
+    // 600 heavy rows at once makes mobile scroll jank/crash.
+    const renderLimit = this._renderLimit || 200;
+    const visibleOrders = filtered.slice(0, renderLimit);
+    visibleOrders.forEach((o) => {
       const isSelected = o.selected !== false;
       const displayOrderId = o.orderId || '—';
       const displayCourier = o.courier || '—';
@@ -1394,10 +1397,16 @@ class OrderFlowApp {
             </tbody>
           </table>
         </div>
+        ${filtered.length > visibleOrders.length ? `<div style="text-align:center;padding:12px;"><button type="button" id="ofShowMoreOrders" class="btn-action-view" style="padding:10px 22px;">Show more orders (${visibleOrders.length} / ${filtered.length})</button></div>` : ''}
       </div>
     `;
 
     this.ordersContainer.innerHTML = html;
+    const showMoreBtn = this.ordersContainer.querySelector('#ofShowMoreOrders');
+    if (showMoreBtn) showMoreBtn.addEventListener('click', () => {
+      this._renderLimit = (this._renderLimit || 200) + 200;
+      this.render();
+    });
 
     // Table Header Select All Checkbox
     const selectAllOrdersCheckbox = this.ordersContainer.querySelector('#selectAllOrders');
@@ -1526,7 +1535,7 @@ class OrderFlowApp {
   }
 
   /* ==========================================================================
-     ORIGINAL PDF PREVIEW & DATA ACCURACY PANEL (REQUIREMENT 4 & 5)
+     ORIGINAL PDF PREVIEW (PDF only, no edit form)
      ========================================================================== */
   async viewOriginal(orderIdKey) {
     const order = this.orders.find(o => o.id === orderIdKey);
@@ -1556,76 +1565,6 @@ class OrderFlowApp {
     this.previewModal.classList.remove('hidden');
     document.body.classList.add('modal-open');
     document.documentElement.classList.add('modal-open');
-
-    // Populate Side Panel with Editable Data
-    if (this.previewDetailsPanel) {
-      const isComplete = Boolean(order.orderId && order.courier);
-      this.previewDetailsPanel.innerHTML = `
-        <div class="details-panel-header">
-          <span class="details-panel-title">Extracted Details</span>
-          <span class="details-status-badge ${isComplete ? 'status-ok' : 'status-warn'}">
-            ${isComplete ? '✓ Detected' : '⚠️ Missing Data'}
-          </span>
-        </div>
-
-        <div class="details-form-group">
-          <label>Order ID</label>
-          <input type="text" id="modalInputOrderId" value="${this.escapeHtml(order.orderId)}" placeholder="Enter Order ID">
-        </div>
-
-        <div class="details-form-group">
-          <label>Courier Name</label>
-          <input type="text" id="modalInputCourier" value="${this.escapeHtml(order.courier)}" placeholder="e.g. Delhivery, Ekart, DTDC">
-        </div>
-
-        <div class="details-form-group">
-          <label>AWB / Tracking Number</label>
-          <input type="text" id="modalInputAwb" value="${this.escapeHtml(order.awb)}" placeholder="Enter AWB">
-        </div>
-
-        <div class="details-form-group">
-          <label>Quantity</label>
-          <input type="number" min="1" id="modalInputQty" value="${order.quantity || 1}">
-        </div>
-
-        <div class="details-form-group">
-          <label>SKU</label>
-          <input type="text" id="modalInputSku" value="${this.escapeHtml(order.sku)}" placeholder="SKU code">
-        </div>
-
-        <div class="details-form-group">
-          <label>Product Name</label>
-          <input type="text" id="modalInputProduct" value="${this.escapeHtml(order.productName)}" placeholder="Product title">
-        </div>
-
-        <div class="details-form-group">
-          <label>Source File & Page</label>
-          <input type="text" readonly value="${this.escapeHtml(order.fileName)} (Page ${order.pageNumber})">
-        </div>
-
-        <button type="button" class="btn-save-order-details" id="btnSaveOrderDetails">Save & Update Details</button>
-      `;
-
-      const saveBtn = document.getElementById('btnSaveOrderDetails');
-      if (saveBtn) {
-        saveBtn.addEventListener('click', () => {
-          order.orderId = (document.getElementById('modalInputOrderId').value || '').trim();
-          order.courier = (document.getElementById('modalInputCourier').value || '').trim();
-          order.awb = (document.getElementById('modalInputAwb').value || '').trim();
-          order.quantity = Math.max(1, parseInt(document.getElementById('modalInputQty').value, 10) || 1);
-          order.sku = (document.getElementById('modalInputSku').value || '').trim();
-          order.productName = (document.getElementById('modalInputProduct').value || '').trim();
-
-          this.updateStats();
-          this.updateFilterBars();
-          this.render();
-          this.persistCurrentState();
-
-          saveBtn.textContent = '✓ Saved Successfully!';
-          setTimeout(() => { saveBtn.textContent = 'Save & Update Details'; }, 1500);
-        });
-      }
-    }
 
     // Render Canvas
     try {
