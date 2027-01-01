@@ -8452,8 +8452,9 @@ class ShipCropApp {
       const pageW = Math.max(...sizes.map(s => s.width));
       const heights = sizes.map(s => s.height * (pageW / s.width));
       // Print ke liye dono label ke beech mein gap (Sayyan, 2027-01-01):
-      // first label ke neeche / second label ke upar 10mm safed space.
-      const gap = pair.length > 1 ? (10 / 25.4 * 72) : 0;
+      // first label ke neeche / second label ke upar 20mm safed space
+      // (one inch se thoda kam, Sayyan 2027-01-01).
+      const gap = pair.length > 1 ? (20 / 25.4 * 72) : 0;
       const pageH = heights.reduce((a, b) => a + b, 0) + gap;
       const embedded = [];
       for (const pg of pair) {
