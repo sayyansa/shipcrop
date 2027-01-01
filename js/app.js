@@ -2392,8 +2392,15 @@ class LabelDetector {
 
       items.forEach(it => {
         let clean = it.rawText || it.productName;
-        const mAsinSku = clean.match(/\|\s*B0[A-Z0-9]{8,10}\s*(?:\(\s*([^()]+?)\s*\))/i) ||
-                         clean.match(/\(\s*([^()]{2,40})\s*\)\s*(?:HSN|\|\s*B0|$|\r\n)/i);
+        // ASIN hamesha B0 se shuru nahi hota (asal invoice mein B ke baad
+        // digit badal sakta hai) — sirf B0 wala pattern SKU khali chhod
+        // deta tha. Description mein "| <10-char ASIN> (variant)" hota hai;
+        // alag SKU code na ho to ASIN hi SKU field mein jayega taaki
+        // editor/label par code dikhe, seller chahe to badal sakta hai.
+        const mAsin = clean.match(/\|\s*([A-Z0-9]{10})\b/i);
+        if (mAsin && !it.sku) it.sku = mAsin[1].toUpperCase();
+        const mAsinSku = clean.match(/\|\s*[A-Z0-9]{10}\s*(?:\(\s*([^()]+?)\s*\))/i) ||
+                         clean.match(/\(\s*([^()]{2,40})\s*\)\s*(?:HSN|\|\s*[A-Z0-9]{10}|$|\r\n)/i);
         if (mAsinSku && mAsinSku[1]) {
           let shortName = mAsinSku[1].trim();
           const words = shortName.split(/\s+/);
@@ -2409,9 +2416,9 @@ class LabelDetector {
           // hai aur naam bracket se pehle wala — dono label par aayenge:
           // "Fake Product 1 (FAKE-SKU-1) | QTY: 2". ASIN wala purana rule
           // (bracket = chhota naam) waisa hi rahega.
-          const nameBeforeParen = clean.slice(0, clean.indexOf('(')).replace(/\|\s*B0[A-Z0-9]{8,10}\s*$/i, '').trim();
-          const isCodeLike = !/\s/.test(shortName) && /[-_\d]/.test(shortName);
-          if (isCodeLike && nameBeforeParen && !/\|\s*B0[A-Z0-9]{8,10}/i.test(clean)) {
+          const nameBeforeParen = clean.slice(0, clean.indexOf('(')).replace(/\|\s*[A-Z0-9]{10}\s*$/i, '').trim();
+          const isCodeLike = !/\s/.test(shortName) && /[A-Za-z]/.test(shortName) && /[-_\d]/.test(shortName);
+          if (isCodeLike && nameBeforeParen && !/\|\s*[A-Z0-9]{10}/i.test(clean)) {
             if (!it.sku) it.sku = shortName;
             it.shortSku = it.sku;
             it.productName = nameBeforeParen;
@@ -2423,7 +2430,7 @@ class LabelDetector {
             // hai; bracket code jaisa ho to SKU, warna naam ke aakhir mein
             // bracket mein variant ke roop mein rehta hai.
             let fullName = clean
-              .replace(/\|\s*B0[A-Z0-9]{8,10}\s*(?:\(\s*[^()]+?\s*\))?/i, ' ')
+              .replace(/\|\s*[A-Z0-9]{10}\s*(?:\(\s*[^()]+?\s*\))?/i, ' ')
               .replace(/\s+/g, ' ')
               .replace(/[\s|]+$/, '')
               .trim();
@@ -2440,11 +2447,11 @@ class LabelDetector {
           // naam bracket se pehle wala. Pehle poora bracket naam ban jaata
           // tha aur sku galat ("1") aa jaata tha.
           const mParenCode = clean.match(/^(.*?)\s*\(\s*([A-Za-z0-9][A-Za-z0-9_\-\/.]{1,39})\s*\)\s*$/);
-          if (mParenCode && /[-_\d]/.test(mParenCode[2]) && !/\s/.test(mParenCode[2])) {
+          if (mParenCode && /[A-Za-z]/.test(mParenCode[2]) && /[-_\d]/.test(mParenCode[2]) && !/\s/.test(mParenCode[2])) {
             if (!it.sku) it.sku = mParenCode[2].trim();
             clean = mParenCode[1].trim();
           }
-          if (mAsinSku) clean = clean.replace(/\|\s*B0[A-Z0-9]{8,10}.*$/, '').trim();
+          if (mAsinSku) clean = clean.replace(/\|\s*[A-Z0-9]{10}.*$/, '').trim();
           clean = clean.replace(/(?<![A-Za-z0-9-])SKU\s*[:#]\s*.*$/i, '').trim();
           clean = clean.replace(/[\s|]+$/, '').trim();
           if (clean.endsWith('(')) clean = clean.slice(0, -1).trim();
