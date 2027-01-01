@@ -3598,6 +3598,9 @@ class PDFEngine {
         cMapUrl,
         cMapPacked: true,
         standardFontDataUrl,
+        // Embedded font hi use ho — system font se subset label text garbled
+        // dikhta tha (Sayyan screenshot 2027-01-01)
+        useSystemFonts: false,
         nativeImageDecoderSupport: 'none'
       });
       const pdfDoc = await loadingTask.promise;
@@ -8499,7 +8502,14 @@ class ShipCropApp {
       const cleanPlat = curPlat.replace(/[^a-zA-Z0-9]/g, '_');
       this._doubleFilename = `ShipCrop_${cleanPlat}_Double_Labels.pdf`;
       const pdfjs = pdfEngine.getPDFJS();
-      this._doublePdfDoc = await pdfjs.getDocument({ data: new Uint8Array(bytes.slice(0)) }).promise;
+      this._doublePdfDoc = await pdfjs.getDocument({
+        data: new Uint8Array(bytes.slice(0)),
+        cMapUrl: new URL('vendor/cmaps/', window.location.href).href,
+        cMapPacked: true,
+        standardFontDataUrl: new URL('vendor/standard_fonts/', window.location.href).href,
+        useSystemFonts: false,
+        nativeImageDecoderSupport: 'none'
+      }).promise;
       const totalPages = this._doublePdfDoc.numPages;
       const first = await this._doublePdfDoc.getPage(1);
       const vp = first.getViewport({ scale: 1 });

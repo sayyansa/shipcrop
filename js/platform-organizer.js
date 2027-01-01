@@ -567,7 +567,7 @@
 
           const docConfig = {
             data: workerBytes,
-            useSystemFonts: true
+            useSystemFonts: false
           };
           if (typeof window !== 'undefined' && window.location) {
             try {
@@ -1727,7 +1727,7 @@ Designed & Developed by SAYYAN (https://sayyan.in)
       const uint8 = (rawBytes instanceof Uint8Array) ? rawBytes.slice(0) : new Uint8Array(rawBytes.slice(0));
       const loadingTask = pdfjs.getDocument({
         data: uint8,
-        useSystemFonts: true
+        useSystemFonts: false
       });
 
       try {
