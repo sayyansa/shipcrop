@@ -1074,7 +1074,12 @@ class LabelDetector {
     // 2. Already native 4x6 / thermal format check (only bypass if NO separate invoice is present on page)
     const isA4Sheet = (pageHeight > 700 || pageWidth > 500);
     const hasInvoice = isA4Sheet && /gst\/|invoice\/bill|tax invoice|sold by\s*:/i.test(fullText);
-    if (!hasInvoice && pageWidth <= 450 && pageHeight <= 650 && aspectRatio >= 1.25 && aspectRatio <= 1.7) {
+    // Amazon thermal label par bhi SKU/product name attach hona chahiye
+    // (hamesha ON, koi toggle nahi) — isliye Amazon ko yahan early-return
+    // mat karo, neeche cropAmazon overlay lagayega. Invoice remove karke
+    // upload kiye hue 4x6 labels par SKU gayab hone ki yahi wajah thi.
+    const isAmazonPlatform = platform && platform.id === 'amazon';
+    if (!hasInvoice && !isAmazonPlatform && !(matchedItems && matchedItems.length > 0) && pageWidth <= 450 && pageHeight <= 650 && aspectRatio >= 1.25 && aspectRatio <= 1.7) {
       return {
         box: { x: 0.01, y: 0.01, width: 0.98, height: 0.98 },
         platform: platform || { id: 'thermal_4x6', name: '4×6 Thermal Label' },
@@ -1090,11 +1095,19 @@ class LabelDetector {
 
       // Mode: Keep Full Page (No Crop)
       if (mode === 'keep-full') {
+        const keepBox = { x: 0.01, y: 0.01, width: 0.98, height: 0.98, pageWidth, pageHeight };
+        // Amazon par crop mode jo bhi ho, product name/SKU overlay
+        // attach hona chahiye — warna editor band ho jaata tha.
+        if (platform.id === 'amazon') {
+          const amz = this.cropAmazon(textItems, pageWidth, pageHeight, matchedItems);
+          if (amz && amz.overlayText) keepBox.overlayText = amz.overlayText;
+          if (amz && amz.sku) keepBox.sku = amz.sku;
+        }
         return {
-          box: { x: 0.01, y: 0.01, width: 0.98, height: 0.98 },
+          box: keepBox,
           platform,
           courier,
-          sku: this.detectProduct(fullText),
+          sku: keepBox.sku || this.detectProduct(fullText),
           confidence: 'high',
           reason: `Full page preserved as configured in Admin (${platform.name}).`
         };
@@ -1109,11 +1122,17 @@ class LabelDetector {
         const right = (parseFloat(m.right) || 2) / 100;
         const w = Math.max(0.05, Math.min(1, 1.0 - (left + right)));
         const h = Math.max(0.05, Math.min(1, 1.0 - (top + bottom)));
+        const manualBox = { x: left, y: top, width: w, height: h, pageWidth, pageHeight };
+        if (platform.id === 'amazon') {
+          const amz = this.cropAmazon(textItems, pageWidth, pageHeight, matchedItems);
+          if (amz && amz.overlayText) manualBox.overlayText = amz.overlayText;
+          if (amz && amz.sku) manualBox.sku = amz.sku;
+        }
         return {
-          box: { x: left, y: top, width: w, height: h },
+          box: manualBox,
           platform,
           courier,
-          sku: this.detectProduct(fullText),
+          sku: manualBox.sku || this.detectProduct(fullText),
           confidence: 'high',
           reason: `Applied custom manual crop margins (${platform.name}).`
         };
@@ -1206,7 +1225,7 @@ class LabelDetector {
           };
         }
 
-        const box = this.cropAmazon(textItems, pageWidth, pageHeight);
+        const box = this.cropAmazon(textItems, pageWidth, pageHeight, matchedItems);
         return {
           box,
           platform,
@@ -1218,15 +1237,24 @@ class LabelDetector {
 
       // Fallback for custom platforms with cropRatio
       const cr = platform.cropRatio || { top: 0, bottom: 0.5, left: 0, right: 0 };
+      const ratioBox = {
+        x: cr.left,
+        y: cr.top,
+        width: 1.0 - (cr.left + cr.right),
+        height: 1.0 - (cr.top + cr.bottom),
+        pageWidth,
+        pageHeight
+      };
+      if (platform.id === 'amazon') {
+        const amz = this.cropAmazon(textItems, pageWidth, pageHeight, matchedItems);
+        if (amz && amz.overlayText) ratioBox.overlayText = amz.overlayText;
+        if (amz && amz.sku) ratioBox.sku = amz.sku;
+      }
       return {
-        box: {
-          x: cr.left,
-          y: cr.top,
-          width: 1.0 - (cr.left + cr.right),
-          height: 1.0 - (cr.top + cr.bottom)
-        },
+        box: ratioBox,
         platform,
         courier,
+        sku: ratioBox.sku || this.detectProduct(fullText),
         confidence: 'high',
         reason: `Applied ${platform.name || 'custom'} platform crop rules.`
       };
@@ -2216,7 +2244,23 @@ class LabelDetector {
       (lowerFull.includes('hsn') && (lowerFull.includes('total') || lowerFull.includes('rate') || lowerFull.includes('cgst') || lowerFull.includes('sgst'))) ||
       (lowerFull.includes('description') && (lowerFull.includes('unit price') || lowerFull.includes('gross amount') || lowerFull.includes('taxable value')))
     );
-    const isPureInvoicePage = Boolean(hasInvoiceHeader && hasInvoiceTableSignals && !hasShippingLabel);
+    // Pure invoice page: invoice header + table hai, lekin asli label wale
+    // nishan (Ship To / Delivery Station / SortZone / ATSPL / Sold on) nahi.
+    // Sirf "AWB / Tracking ID / courier naam" invoice page par bhi hota hai —
+    // usse invoice ko label samajh lene se SKU pairing toot jaati thi
+    // (ek label par SKU aata tha, ek par nahi). Combined label+invoice page
+    // par Ship To / Sold on hota hai, woh pure invoice nahi banta.
+    const hasStrongLabelSignals = (
+      lowerFull.includes('ship to') ||
+      lowerFull.includes('delivery station') ||
+      lowerFull.includes('deliverystation') ||
+      lowerFull.includes('sortzone') ||
+      lowerFull.includes('atspl') ||
+      lowerFull.includes('sold on') ||
+      lowerFull.includes('carrier routing') ||
+      hasMeeshoLabel || hasFlipkartLabel || hasHealthmugLabel
+    );
+    const isPureInvoicePage = Boolean(hasInvoiceHeader && hasInvoiceTableSignals && !hasStrongLabelSignals);
 
     for (const it of textItems) {
       if (!it.str || !it.str.trim()) continue;
@@ -2226,7 +2270,7 @@ class LabelDetector {
       lines.push({ str, x, y, width: it.width || 0 });
 
       if (!orderId) {
-        const mOrd = str.match(/\b(\d{3}-\d{7}-\d{7})\b/) || str.match(/Order\s*(?:ID|Id|No\.?|#)\s*[:#]?\s*([A-Za-z0-9_\-\/]+(?:\s+\d+\s*(?:pc|pcs|pieces?|pk|pack))?)/i) || str.match(/Order\s*(?:ID|Id|No\.?|#)\s*[:#]?\s*([A-Za-z0-9_\-]+)/i);
+        const mOrd = str.match(/\b(\d{3}-\d{7}-\d{7})\b/) || str.match(/Order\s*(?:ID|Id|Number|No\.?|#)\s*[:#]?\s*([A-Za-z0-9_\-\/]+(?:\s+\d+\s*(?:pc|pcs|pieces?|pk|pack))?)/i) || str.match(/Order\s*(?:ID|Id|Number|No\.?|#)\s*[:#]?\s*([A-Za-z0-9_\-]+)/i);
         if (mOrd) orderId = mOrd[1].trim();
       }
       if (!awb) {
@@ -2240,7 +2284,7 @@ class LabelDetector {
     }
 
     if (!orderId) {
-      const mOrdFull = fullStr.match(/\b(\d{3}-\d{7}-\d{7})\b/) || fullStr.match(/Order\s*(?:ID|Id|No\.?|#)\s*[:#]?\s*([A-Za-z0-9_\-\/]+(?:\s+\d+\s*(?:pc|pcs|pieces?|pk|pack))?)/i) || fullStr.match(/Order\s*(?:ID|Id|No\.?|#)\s*[:#]?\s*([A-Za-z0-9_\-]+)/i);
+      const mOrdFull = fullStr.match(/\b(\d{3}-\d{7}-\d{7})\b/) || fullStr.match(/Order\s*(?:ID|Id|Number|No\.?|#)\s*[:#]?\s*([A-Za-z0-9_\-\/]+(?:\s+\d+\s*(?:pc|pcs|pieces?|pk|pack))?)/i) || fullStr.match(/Order\s*(?:ID|Id|Number|No\.?|#)\s*[:#]?\s*([A-Za-z0-9_\-]+)/i);
       if (mOrdFull) orderId = mOrdFull[1].trim();
     }
     if (!awb) {
@@ -2296,7 +2340,7 @@ class LabelDetector {
         // Check if row is purely HSN or tax breakdown
         if (/^HSN\s*:\s*\d+/i.test(rowText) || /^(?:IGST|CGST|SGST|Tax|Total|INR)/i.test(rowText)) continue;
 
-        const mSkuExplicit = rowText.match(/SKU\s*[:#\-]?\s*([^,\r\n;()]+)/i);
+        const mSkuExplicit = rowText.match(/(?<![A-Za-z0-9-])SKU\s*[:#]\s*([^,\r\n;()]+)/i);
         const mSkuCryptic = rowText.match(/\b([A-Z0-9]{2,4}-[A-Z0-9]{4}-[A-Z0-9]{4})\b/i);
         const slNoItem = rowItems.find(it => it.x < descX - 8 && /^\d+$/.test(it.str));
         const descItem = rowItems.find(it => Math.abs(it.x - descX) < 45 && !/^\d+$/.test(it.str) && !/^\d+\.\d+$/.test(it.str));
@@ -2361,11 +2405,47 @@ class LabelDetector {
             }
             return w;
           }).join(' ');
-          it.shortSku = it.sku || '';
-          it.productName = shortName;
+          // "Fake Product 1 (FAKE-SKU-1)" jaisa ho to bracket wala code SKU
+          // hai aur naam bracket se pehle wala — dono label par aayenge:
+          // "Fake Product 1 (FAKE-SKU-1) | QTY: 2". ASIN wala purana rule
+          // (bracket = chhota naam) waisa hi rahega.
+          const nameBeforeParen = clean.slice(0, clean.indexOf('(')).replace(/\|\s*B0[A-Z0-9]{8,10}\s*$/i, '').trim();
+          const isCodeLike = !/\s/.test(shortName) && /[-_\d]/.test(shortName);
+          if (isCodeLike && nameBeforeParen && !/\|\s*B0[A-Z0-9]{8,10}/i.test(clean)) {
+            if (!it.sku) it.sku = shortName;
+            it.shortSku = it.sku;
+            it.productName = nameBeforeParen;
+          } else {
+            // Amazon rule: invoice ka POORA product name label par jayega.
+            // Pehle sirf ASIN ke bracket wala chhota hissa (jaise variant)
+            // naam ban jaata tha, isliye asal product name dikhta hi nahi
+            // tha. Ab "| ASIN (bracket)" hata kar poori description naam
+            // hai; bracket code jaisa ho to SKU, warna naam ke aakhir mein
+            // bracket mein variant ke roop mein rehta hai.
+            let fullName = clean
+              .replace(/\|\s*B0[A-Z0-9]{8,10}\s*(?:\(\s*[^()]+?\s*\))?/i, ' ')
+              .replace(/\s+/g, ' ')
+              .replace(/[\s|]+$/, '')
+              .trim();
+            if (isCodeLike) {
+              if (!it.sku) it.sku = shortName;
+            } else if (shortName && !fullName.toLowerCase().includes(shortName.toLowerCase())) {
+              fullName = fullName ? `${fullName} (${shortName})` : shortName;
+            }
+            it.shortSku = it.sku || '';
+            it.productName = fullName || shortName;
+          }
         } else {
+          // "Product Name (SKU-CODE)" — bracket wala code hi SKU hai,
+          // naam bracket se pehle wala. Pehle poora bracket naam ban jaata
+          // tha aur sku galat ("1") aa jaata tha.
+          const mParenCode = clean.match(/^(.*?)\s*\(\s*([A-Za-z0-9][A-Za-z0-9_\-\/.]{1,39})\s*\)\s*$/);
+          if (mParenCode && /[-_\d]/.test(mParenCode[2]) && !/\s/.test(mParenCode[2])) {
+            if (!it.sku) it.sku = mParenCode[2].trim();
+            clean = mParenCode[1].trim();
+          }
           if (mAsinSku) clean = clean.replace(/\|\s*B0[A-Z0-9]{8,10}.*$/, '').trim();
-          clean = clean.replace(/\bSKU\s*[:#\-]?\s*.*$/i, '').trim();
+          clean = clean.replace(/(?<![A-Za-z0-9-])SKU\s*[:#]\s*.*$/i, '').trim();
           clean = clean.replace(/[\s|]+$/, '').trim();
           if (clean.endsWith('(')) clean = clean.slice(0, -1).trim();
           clean = clean.replace(/^\d+\s*[\.\-]?\s*/, '').trim();
@@ -2390,6 +2470,28 @@ class LabelDetector {
               shortSku: rawName,
               qty: parseInt(m[2], 10) || 1
             });
+          }
+        }
+      }
+    }
+    if (items.length === 0) {
+      // "<SKU> | Qty: N" kabhi ek text item mein nahi, tukdo mein aata hai
+      // ("SKU-1", "|", "Qty:", "2"). Ek hi line (same y) ke tukde jod kar dekho,
+      // warna poori page text se galat lamba naam pakad leta tha.
+      const byY = new Map();
+      for (const l of lines) {
+        const key = Math.round(l.y / 4);
+        if (!byY.has(key)) byY.set(key, []);
+        byY.get(key).push(l);
+      }
+      for (const group of byY.values()) {
+        const joined = group.sort((a, b) => a.x - b.x).map(l => l.str).join(' ').replace(/\s+/g, ' ').trim();
+        const m = joined.match(/^(.+?)\s*\|\s*Qty\s*[:=]?\s*(\d+)/i);
+        if (m && !m[1].toLowerCase().includes('order id')) {
+          const rawName = m[1].trim();
+          const isStatutory = /gstin|seller|invoice|item\s*type|date|declaration|\d{2}[A-Z]{5}\d{4}|end\s*user/i.test(rawName);
+          if (!isStatutory && rawName.length >= 2 && rawName.length <= 60) {
+            items.push({ rawText: rawName, productName: rawName, sku: rawName, shortSku: rawName, qty: parseInt(m[2], 10) || 1 });
           }
         }
       }
@@ -2461,6 +2563,59 @@ class LabelDetector {
     }
 
     return { orderId, awb, invoiceNo, items, hasInvoiceHeader, hasShippingLabel, isPureInvoicePage };
+  }
+
+  /**
+   * Amazon order index: har label page ko uske invoice ke items se jodo.
+   * pageDetails = har page ka extractAmazonOrderDetails() result (order mein).
+   * Rules:
+   *  - Invoice page ke items hi asal hain; label page ka weak fallback
+   *    (jaise "| Qty:" line) unhe overwrite nahi karega.
+   *  - Pure invoice page apne pehle wale label se judta hai; agar pehle
+   *    wala page bhi invoice hai ya invoice pehle aaya hai, to agle label se.
+   *  - byFilePage key: `${fIdx}_${pageNumber}` (1-based), purana format.
+   */
+  static buildAmazonOrderIndex(pageDetails, fIdx = 0) {
+    const index = { byOrderId: new Map(), byAwb: new Map(), byInvoiceNo: new Map(), byFilePage: new Map() };
+    const invoicePages = new Set();
+    pageDetails.forEach((d, i) => { if (d && d.isPureInvoicePage && d.items && d.items.length > 0) invoicePages.add(i); });
+
+    const setStrong = (map, key, items, strong) => {
+      if (!key) return;
+      if (strong || !map.has(key)) map.set(key, items);
+    };
+
+    pageDetails.forEach((details, i) => {
+      if (!details || !details.items || details.items.length === 0) return;
+      const strong = invoicePages.has(i);
+      setStrong(index.byOrderId, details.orderId, details.items, strong);
+      setStrong(index.byAwb, details.awb, details.items, strong);
+      setStrong(index.byInvoiceNo, details.invoiceNo ? details.invoiceNo.toUpperCase() : '', details.items, strong);
+      setStrong(index.byFilePage, `${fIdx}_${i + 1}`, details.items, strong);
+    });
+
+    // Invoice -> label pairing (orderId match na ho tab bhi SKU mile)
+    for (const i of invoicePages) {
+      const items = pageDetails[i].items;
+      let target = -1;
+      if (i > 0 && !invoicePages.has(i - 1)) target = i - 1;
+      else if (i + 1 < pageDetails.length && !invoicePages.has(i + 1)) target = i + 1;
+      if (target >= 0) index.byFilePage.set(`${fIdx}_${target + 1}`, items);
+    }
+    return index;
+  }
+
+  static matchAmazonItems(index, details, pageIndex0, fIdx = 0) {
+    if (!index || !details) return (details && details.items) || [];
+    if (details.orderId && index.byOrderId.has(details.orderId)) return index.byOrderId.get(details.orderId);
+    if (details.awb && index.byAwb.has(details.awb)) return index.byAwb.get(details.awb);
+    if (details.invoiceNo && index.byInvoiceNo.has(details.invoiceNo.toUpperCase())) return index.byInvoiceNo.get(details.invoiceNo.toUpperCase());
+    const pageKey = `${fIdx}_${pageIndex0 + 1}`;
+    if (index.byFilePage.has(pageKey)) return index.byFilePage.get(pageKey);
+    if (details.items && details.items.length > 0) return details.items;
+    if (index.byOrderId.size === 1) return Array.from(index.byOrderId.values())[0];
+    if (index.byInvoiceNo.size === 1) return Array.from(index.byInvoiceNo.values())[0];
+    return [];
   }
 
   static cropAmazon(textItems, pageWidth, pageHeight, matchedItems = []) {
@@ -2612,6 +2767,21 @@ class LabelDetector {
       }
     }
 
+    // Blank kabhi nahi: naam khali ho to SKU naam ban jayega. SKU khali
+    // ho to khali hi rahega — poora product name SKU field mein ghusne
+    // se editor mein naam/SKU alag edit nahi hota tha aur line mein
+    // naam do baar aa sakta tha. Dono khali wali entry hata do.
+    if (items && items.length > 0) {
+      items = items
+        .map(e => {
+          let sku = (e.sku || e.shortSku || '').trim();
+          const productName = (e.productName || '').trim();
+          if (sku && productName && sku.toLowerCase() === productName.toLowerCase()) sku = '';
+          return { ...e, sku, shortSku: sku, productName: productName || sku };
+        })
+        .filter(e => e.sku || e.productName);
+    }
+
     // 4. Attach overlay in safe blank slot or at cryptic SKU position
     if (items && items.length > 0) {
       const labelSkuItem = textItems.find(it => {
@@ -2664,17 +2834,20 @@ class LabelDetector {
       targetY = Math.max(minY, Math.min(maxY, targetY));
 
       const N = items.length;
-      const boxH = N === 1 ? 16.0 : (N === 2 ? 26.0 : Math.min(42.0, N * 11.5));
+      // Lamba product name ek line mein bahut chhota ho jaata tha —
+      // naam ki lambai ke hisaab se 2-3 line ki jagah rakho.
+      const longestName = Math.max(...items.map(e => ((e.productName || e.sku || '') + '').length));
+      const charsPerLine = Math.max(28, Math.floor(targetW / 5.4));
+      const nameLines = N === 1 ? Math.min(3, Math.max(1, Math.ceil((longestName + 10) / charsPerLine))) : 1;
+      const boxH = N === 1 ? Math.max(16.0, nameLines * 13.0 + 4.0) : (N === 2 ? 26.0 : Math.min(42.0, N * 11.5));
       const totalQty = Math.max(pieceCount, items.reduce((sum, e) => sum + (parseInt(e.qty, 10) || 1), 0));
 
-      const candBox = {
-        minX: targetX,
-        maxX: targetX + targetW,
-        minY: targetY,
-        maxY: targetY + boxH
-      };
-
-      const safeCheck = LabelDetector.evaluateSafeSpace(textItems, candBox, items, {
+      // Amazon par SKU/product name hamesha ON hai (koi toggle nahi) —
+      // ek hi fixed slot busy ho to SKU chhodna galat hai (ek label par
+      // aata tha, ek par nahi). Pehle fixed slot, phir aas-paas ki khali
+      // jagah dhoondo; sirf jab label ke neeche wale hisse mein kahin bhi
+      // khali patti na mile tabhi skip karo.
+      const safeOpts = {
         minReadableFontSize: 4.5,
         maxFontSize: 8.5,
         minRowHeight: 5.5,
@@ -2682,19 +2855,58 @@ class LabelDetector {
         allowableExistingText: (str) => {
           return str.includes('| Qty:') || (str.toLowerCase().includes('sku') && !str.toLowerCase().includes('order id'));
         }
-      });
+      };
+      const labelH = labelTopY - labelBottomY;
+      const scanTopY = Math.min(maxY, labelBottomY + labelH * 0.45);
+      const candidates = [
+        { minX: targetX, maxX: targetX + targetW, minY: targetY, maxY: targetY + boxH },
+        // Fixed slot ke aas-paas bada area — evaluateSafeSpace beech ki khali gap dhoond lega
+        { minX: targetX, maxX: targetX + targetW, minY: Math.max(minY, targetY - 36), maxY: Math.min(scanTopY, targetY + boxH + 54) },
+        // Poori chaudaai, label ke neeche wala hissa
+        { minX: minX + 12, maxX: maxX - 12, minY: minY, maxY: scanTopY },
+      ];
+      // Neeche se upar chhoti pattiyan bhi try karo
+      for (let y = minY; y + 14 <= scanTopY; y += 8) {
+        candidates.push({ minX: minX + 12, maxX: maxX - 12, minY: y, maxY: y + Math.max(18, boxH + 4) });
+      }
+      let safeCheck = null;
+      for (const candBox of candidates) {
+        if (candBox.maxY - candBox.minY < 12 || candBox.maxX - candBox.minX < 90) continue;
+        const res = LabelDetector.evaluateSafeSpace(textItems, candBox, items, safeOpts);
+        if (res.isSafe) { safeCheck = res; break; }
+        if (!safeCheck) safeCheck = res;
+      }
 
-      if (!safeCheck.isSafe) {
-        box.skuPlacementWarning = safeCheck.warning;
-        box.skuPlacementSkipped = true;
-        box.overlayText = null;
+      if (!safeCheck || !safeCheck.isSafe) {
+        // Safe blank patti na mile tab bhi product name/SKU gayab nahi
+        // hoga — fixed slot (carrier routing box ke upar wali jagah) par
+        // white backing ke saath attach karo, taaki naam label par dikhe
+        // aur SKU Editor mein edit bhi ho sake. Pehle overlay null ho
+        // jaata tha, isliye editor "cannot be changed" bolkar band ho
+        // jaata tha aur product name dikhta hi nahi tha (ATS label).
+        box.skuPlacementWarning = safeCheck ? safeCheck.warning : 'SKU placed in the standard slot.';
+        box.skuPlacementSkipped = false;
+        box.overlayText = {
+          type: 'amazon_sku',
+          x: targetX,
+          y: targetY,
+          boxW: targetW,
+          boxH: Math.max(16.0, boxH),
+          entries: items,
+          sku: items[0].sku || '',
+          productName: items[0].productName || '',
+          qty: totalQty || 1,
+          safeSpace: safeCheck
+        };
+        box.sku = items.map(e => `${e.productName || e.sku}${e.sku && e.productName && !e.productName.includes(e.sku) ? ` (${e.sku})` : ''}${e.qty > 1 ? ` (${e.qty})` : ''}`).join(', ');
       } else {
         box.overlayText = {
           type: 'amazon_sku',
           x: safeCheck.minX,
           y: safeCheck.minY,
           boxW: safeCheck.width,
-          boxH: safeCheck.height,
+          // White mask sirf utna jitna text ko chahiye, poori khali gap nahi
+          boxH: Math.max(14.0, Math.min(safeCheck.height, boxH)),
           entries: items,
           sku: items[0].sku || '',
           productName: items[0].productName || '',
@@ -2704,7 +2916,22 @@ class LabelDetector {
         box.sku = items.map(e => `${e.productName || e.sku}${e.sku && e.productName && !e.productName.includes(e.sku) ? ` (${e.sku})` : ''}${e.qty > 1 ? ` (${e.qty})` : ''}`).join(', ');
       }
     } else {
-      box.overlayText = null;
+      // Product details na milein tab bhi khali editor overlay rakho,
+      // taaki seller khud product name/SKU type karke laga sake.
+      // Entries khali hain, isliye label par kuch print nahi hoga jab
+      // tak woh editor mein naam likh kar Apply na kare.
+      const fullPage = labelBottomY < 50.0;
+      box.overlayText = {
+        type: 'amazon_sku',
+        x: fullPage ? 35.0 : minX + 15.0,
+        y: fullPage ? labelBottomY + (labelTopY - labelBottomY) * 0.20 : labelBottomY + 48.0,
+        boxW: fullPage ? Math.min(520.0, pageWidth - 70.0) : Math.max(260.0, (maxX - minX) - 30.0),
+        boxH: 30.0,
+        entries: [],
+        sku: '',
+        productName: '',
+        qty: 1
+      };
       box.unmatchedNotice = 'Product details not found in uploaded PDF';
     }
 
@@ -2733,7 +2960,7 @@ class LabelDetector {
 
     // Look for explicit "SKU: <value>" or "SKU - <value>"
     invoiceItems.forEach(it => {
-      const m = it.str.match(/(?:SKU|MSKU)\s*[:\-]?\s*([^,\r\n\r\)]+)/i);
+      const m = it.str.match(/(?<![A-Za-z0-9-])(?:SKU|MSKU)\s*[:#]\s*([^,\r\n\r\)]+)/i);
       if (m) {
         let skuVal = m[1].trim();
         const itY = it.transform[5];
@@ -3150,8 +3377,8 @@ class LabelDetector {
 
     } else if (platformId === 'amazon') {
       const mOrder = fullText.match(/\b(\d{3}-\d{7}-\d{7})\b/) ||
-                     fullText.match(/Order\s*(?:ID|Id|No\.?|#)\s*[:#]?\s*([A-Za-z0-9_\-\/]+(?:\s+\d+\s*(?:pc|pcs|pieces?|pk|pack))?)/i) ||
-                     fullText.match(/Order\s*(?:ID|Id|No\.?|#)\s*[:#]?\s*([A-Za-z0-9_-]+)/i);
+                     fullText.match(/Order\s*(?:ID|Id|Number|No\.?|#)\s*[:#]?\s*([A-Za-z0-9_\-\/]+(?:\s+\d+\s*(?:pc|pcs|pieces?|pk|pack))?)/i) ||
+                     fullText.match(/Order\s*(?:ID|Id|Number|No\.?|#)\s*[:#]?\s*([A-Za-z0-9_-]+)/i);
       if (mOrder) orderId = mOrder[1].trim();
       else if (fileName) {
         const mFn = fileName.match(/\b(\d{10,20})\b/);
@@ -3927,7 +4154,7 @@ class PDFEngine {
         } else if (overlay.type === 'amazon_sku') {
           // AMAZON RULE (Ship, 2026-12-09): pehle wala system — invoice ka product name
           // hi line mein jayega; alag SKU code ho to naam ke saath (code) mein
-          const entries = overlay.entries && overlay.entries.length > 0 ? overlay.entries : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
+          const entries = (overlay.entries && overlay.entries.length > 0 ? overlay.entries : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }]).filter(e => ((e.productName || '') + (e.sku || '')).trim().length > 0);
           const N = entries.length;
           const boxX = overlay.x || 35.0;
           const boxY = overlay.y || 460.0;
@@ -3935,7 +4162,7 @@ class PDFEngine {
           const boxH = overlay.boxH || (N === 1 ? 16.0 : (N === 2 ? 26.0 : Math.min(42.0, N * 11.5)));
 
           // Solid clean white background rectangle to replace any existing cryptic SKU text
-          copiedPage.drawRectangle({
+          if (N > 0) copiedPage.drawRectangle({
             x: boxX,
             y: boxY,
             width: boxW,
@@ -3955,19 +4182,32 @@ class PDFEngine {
             }
             if (display && display.trim()) {
               const lineText = `${display} | QTY: ${ent.qty || 1}`;
-              let effFSize = 10.5;
-              let textW = font.widthOfTextAtSize(lineText, effFSize);
               const maxTextW = boxW - 12.0;
-              if (textW > maxTextW) {
-                effFSize = Math.max(6.5, effFSize * (maxTextW / textW));
-              }
-              const textY = boxY + (boxH - effFSize) / 2 + 1.0;
-              copiedPage.drawText(lineText, {
-                x: boxX + 6.0,
-                y: textY,
-                size: effFSize,
-                font: font,
-                color: rgb(0, 0, 0)
+              // Lamba naam chhota karne ke bajaye 2-3 line mein wrap karo
+              let effFSize = 10.5;
+              const wrap = (size) => {
+                const words = lineText.split(/\s+/); const lines = []; let cur = '';
+                for (const w of words) {
+                  const cand = cur ? cur + ' ' + w : w;
+                  if (cur && font.widthOfTextAtSize(cand, size) > maxTextW) { lines.push(cur); cur = w; }
+                  else cur = cand;
+                }
+                if (cur) lines.push(cur);
+                return lines;
+              };
+              let lines = wrap(effFSize);
+              while (lines.length > 3 && effFSize > 7.0) { effFSize -= 0.5; lines = wrap(effFSize); }
+              if (lines.length > 3) lines = lines.slice(0, 3);
+              const lineH = effFSize + 2.5;
+              const startY = boxY + boxH - ((boxH - lines.length * lineH) / 2) - effFSize;
+              lines.forEach((ln, li) => {
+                copiedPage.drawText(ln, {
+                  x: boxX + 6.0,
+                  y: startY - li * lineH,
+                  size: effFSize,
+                  font: font,
+                  color: rgb(0, 0, 0)
+                });
               });
             }
           } else {
@@ -4685,7 +4925,7 @@ class PDFEngine {
         ctx.save();
         // AMAZON RULE (Ship, 2026-12-09): pehle wala system — invoice ka product name
         // hi line mein jayega; alag SKU code ho to naam ke saath (code) mein
-        const entries = overlay.entries && overlay.entries.length > 0 ? overlay.entries : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }];
+        const entries = (overlay.entries && overlay.entries.length > 0 ? overlay.entries : [{ sku: overlay.sku, productName: overlay.productName, qty: overlay.qty }]).filter(e => ((e.productName || '') + (e.sku || '')).trim().length > 0);
         const N = entries.length;
         const boxX = overlay.x || 35.0;
         const boxY = overlay.y || 460.0;
@@ -4697,9 +4937,8 @@ class PDFEngine {
         const bgW = Math.round((boxW / pw) * sw);
         const bgH = Math.round((boxH / ph) * sh);
 
-        // Seamless white background patch
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(bgX, bgY, bgW, bgH);
+        // Seamless white background patch (khali editor overlay par nahi)
+        if (N > 0) { ctx.fillStyle = '#ffffff'; ctx.fillRect(bgX, bgY, bgW, bgH); }
 
         if (N === 1) {
           const ent = entries[0];
@@ -4713,18 +4952,31 @@ class PDFEngine {
           }
           if (display && display.trim()) {
             const lineText = `${display} | QTY: ${ent.qty || 1}`;
-            let fSize = Math.max(10, Math.round(11.0 * scaleFactor));
-            ctx.font = `bold ${fSize}px Arial, sans-serif`;
-            let textW = ctx.measureText(lineText).width;
             const maxTextW = bgW - Math.round(12.0 * scaleFactor);
-            if (textW > maxTextW) {
-              fSize = Math.max(7, Math.floor(fSize * (maxTextW / textW)));
-              ctx.font = `bold ${fSize}px Arial, sans-serif`;
-            }
+            let fSize = Math.max(10, Math.round(11.0 * scaleFactor));
+            const wrap = (size) => {
+              ctx.font = `bold ${size}px Arial, sans-serif`;
+              const words = lineText.split(/\s+/); const lines = []; let cur = '';
+              for (const w of words) {
+                const cand = cur ? cur + ' ' + w : w;
+                if (cur && ctx.measureText(cand).width > maxTextW) { lines.push(cur); cur = w; }
+                else cur = cand;
+              }
+              if (cur) lines.push(cur);
+              return lines;
+            };
+            let lines = wrap(fSize);
+            while (lines.length > 3 && fSize > 8) { fSize -= 1; lines = wrap(fSize); }
+            if (lines.length > 3) lines = lines.slice(0, 3);
+            ctx.font = `bold ${fSize}px Arial, sans-serif`;
             ctx.fillStyle = '#000000';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'middle';
-            ctx.fillText(lineText, bgX + Math.round(6.0 * scaleFactor), bgY + (bgH / 2));
+            const lineH = fSize + Math.round(2.5 * scaleFactor);
+            const startY = bgY + (bgH / 2) - ((lines.length - 1) * lineH) / 2;
+            lines.forEach((ln, li) => {
+              ctx.fillText(ln, bgX + Math.round(6.0 * scaleFactor), startY + li * lineH);
+            });
           }
         } else {
           // Multi-item stacked rows
@@ -5221,6 +5473,13 @@ class ShipCropApp {
             sizeTag = p.outputSize.includes('x') ? p.outputSize.replace('x', ' × ') + (p.unit ? ` ${p.unit}` : ' mm') : p.outputSize;
           } else {
             sizeTag = '4×6 Thermal';
+          }
+          // Homepage cards always show the standard full thermal size tag.
+          // Display only: each platform's actual output size is unchanged.
+          const _path = window.location.pathname.toLowerCase();
+          if ((_path.endsWith('/') || _path.endsWith('/index.html')) &&
+              ['amazon', 'flipkart', 'meesho', 'healthmug'].includes(p.id)) {
+            sizeTag = '100 × 150 mm full';
           }
 
           let ruleTag = 'Smart Auto-Crop';
@@ -6353,21 +6612,8 @@ class ShipCropApp {
           const fullText = items.map(it => it.str || '').join(' ');
           const details = LabelDetector.extractAmazonOrderDetails(items, fullText);
 
-          if (details.items.length > 0) {
-            if (details.orderId) amazonOrderIndex.byOrderId.set(details.orderId, details.items);
-            if (details.awb) amazonOrderIndex.byAwb.set(details.awb, details.items);
-            if (details.invoiceNo) amazonOrderIndex.byInvoiceNo.set(details.invoiceNo.toUpperCase(), details.items);
-            amazonOrderIndex.byFilePage.set(`${fIdx}_${p}`, details.items);
-          }
-
-          if (p > 1 && details.isPureInvoicePage && details.items.length > 0) {
-            const prevKey = `${fIdx}_${p - 1}`;
-            const prevMeta = pageMetas[p - 2];
-            const prevHasContent = Boolean(prevMeta && ((prevMeta.items && prevMeta.items.length > 0) || (prevMeta.fullText || '').trim().length > 0));
-            if (prevHasContent && !amazonOrderIndex.byFilePage.has(prevKey)) {
-              amazonOrderIndex.byFilePage.set(prevKey, details.items);
-            }
-          }
+          // Amazon index pageMetas pure hone ke baad banta hai
+          // (buildAmazonOrderIndex) — invoice/label pairing sahi rahe.
 
           // Healthmug extraction & cross-page order indexing
           const hmItems = LabelDetector.extractAllHealthmugSKUs(items, pMeta.originalWidth, pMeta.originalHeight);
@@ -6411,6 +6657,15 @@ class ShipCropApp {
           const readPct = 12 + Math.floor(((dIdx * numPages + p) / totalPagesAll) * 38);
           this.updateProgress(1, readPct, `Reading file ${fIdx + 1}/${targetFiles.length}, Page ${p}/${numPages}...`, `Extracting ${file.name}`);
           if (p % 3 === 0) await new Promise(r => setTimeout(r, 0));
+        }
+
+        // Amazon SKU index is file ke saare pages se banao aur global mein milao
+        {
+          const fileIndex = LabelDetector.buildAmazonOrderIndex(pageMetas.map(pm => pm.details), fIdx);
+          for (const [k, v] of fileIndex.byOrderId) amazonOrderIndex.byOrderId.set(k, v);
+          for (const [k, v] of fileIndex.byAwb) amazonOrderIndex.byAwb.set(k, v);
+          for (const [k, v] of fileIndex.byInvoiceNo) amazonOrderIndex.byInvoiceNo.set(k, v);
+          for (const [k, v] of fileIndex.byFilePage) amazonOrderIndex.byFilePage.set(k, v);
         }
 
         // 1. Determine if entire document is a Meesho file
@@ -6575,22 +6830,7 @@ class ShipCropApp {
             continue;
           }
 
-          let matchedAmazonItems = [];
-          if (onPageAmazon.orderId && amazonOrderIndex.byOrderId.has(onPageAmazon.orderId)) {
-            matchedAmazonItems = amazonOrderIndex.byOrderId.get(onPageAmazon.orderId);
-          } else if (onPageAmazon.awb && amazonOrderIndex.byAwb.has(onPageAmazon.awb)) {
-            matchedAmazonItems = amazonOrderIndex.byAwb.get(onPageAmazon.awb);
-          } else if (onPageAmazon.invoiceNo && amazonOrderIndex.byInvoiceNo.has(onPageAmazon.invoiceNo.toUpperCase())) {
-            matchedAmazonItems = amazonOrderIndex.byInvoiceNo.get(onPageAmazon.invoiceNo.toUpperCase());
-          } else if (amazonOrderIndex.byFilePage.has(`${fIdx}_${p}`)) {
-            matchedAmazonItems = amazonOrderIndex.byFilePage.get(`${fIdx}_${p}`);
-          } else if (onPageAmazon.items.length > 0) {
-            matchedAmazonItems = onPageAmazon.items;
-          } else if (amazonOrderIndex.byOrderId.size === 1) {
-            matchedAmazonItems = Array.from(amazonOrderIndex.byOrderId.values())[0];
-          } else if (amazonOrderIndex.byInvoiceNo.size === 1) {
-            matchedAmazonItems = Array.from(amazonOrderIndex.byInvoiceNo.values())[0];
-          }
+          const matchedAmazonItems = LabelDetector.matchAmazonItems(amazonOrderIndex, onPageAmazon, p - 1, fIdx);
 
           // isHealthmugPage: now uses document-level isDocHealthmug flag so ALL pages of a
           // bulk 50+ page Healthmug PDF are recognized, not just pages that individually contain "healthmug" text.
@@ -6704,7 +6944,8 @@ class ShipCropApp {
             ),
             platform: detection.platform,
             confidence: detection.confidence,
-            reason: detection.reason
+            reason: detection.reason,
+            matchedItems: matchedItemsForPlatform
           });
 
           if (processedPageCount % 3 === 0) {
@@ -6771,7 +7012,7 @@ class ShipCropApp {
                   originalWidth: pData.originalWidth,
                   originalHeight: pData.originalHeight,
                   viewport: pData.viewport
-                }, strongPlat.id, true, file.name);
+                }, strongPlat.id, true, file.name, pData.matchedItems || []);
                 pData.box = reDetect.box;
                 pData.platform = reDetect.platform;
                 pData.reason = reDetect.reason;
@@ -7521,17 +7762,58 @@ class ShipCropApp {
   getPageSkuEntries(page) {
     const ov = this.getPageSkuOverlay(page);
     if (!ov) return null;
+    const cleanSku = (sku, name) => {
+      const s = (sku || '').toString().trim();
+      // Amazon par purana data SKU mein poora naam rakh deta tha —
+      // editor mein woh SKU nahi, naam hi hai, isliye SKU khali dikhao.
+      if (ov.type === 'amazon_sku' && name && s.toLowerCase() === name.trim().toLowerCase()) return '';
+      return s;
+    };
     if (Array.isArray(ov.entries) && ov.entries.length > 0) {
       return ov.entries.map(e => ({
-        sku: (e.shortSku || e.sku || '').toString(),
+        sku: cleanSku(e.shortSku || e.sku || '', e.productName || ''),
         qty: (e.qty == null || e.qty === '') ? '1' : e.qty.toString(),
-        productName: (e.productName || '').toString()
+        productName: (e.productName || '').toString(),
+        overlayType: ov.type || ''
       }));
     }
-    if (ov.sku || (ov.entries && ov.entries.length > 0)) {
-      return [{ sku: (ov.sku || '').toString(), qty: (ov.qty == null || ov.qty === '') ? '1' : ov.qty.toString(), productName: (ov.productName || '').toString() }];
+    if (ov.sku || ov.productName || (ov.entries && ov.entries.length > 0)) {
+      return [{ sku: cleanSku(ov.sku || '', ov.productName || ''), qty: (ov.qty == null || ov.qty === '') ? '1' : ov.qty.toString(), productName: (ov.productName || '').toString(), overlayType: ov.type || '' }];
+    }
+    // Amazon par khali overlay ho to bhi ek khali editable row do —
+    // seller ko Product Name/SKU type karne ka option turant dikhna
+    // chahiye, sirf "+ Add SKU" button nahi.
+    if (ov.type === 'amazon_sku') {
+      return [{ sku: '', qty: '1', productName: '', overlayType: 'amazon_sku' }];
     }
     return [];
+  }
+
+  // Amazon page par overlay hi na ho (purana crop raasta / safe-space
+  // skip) to editor ke liye standard slot par khali overlay banao —
+  // carrier routing box ke upar wali khali patti (label ke neeche se
+  // lagbhag 16% upar), preview aur download dono mein wahi jagah.
+  createAmazonSkuOverlay(page) {
+    const box = (page && page.box) || {};
+    const pw = page.originalWidth || box.pageWidth || 595.28;
+    const ph = page.originalHeight || box.pageHeight || 841.89;
+    const bx = (typeof box.x === 'number' ? box.x : 0) * pw;
+    const bw = (typeof box.width === 'number' && box.width > 0 ? box.width : 1) * pw;
+    const boxTopPt = ph - (typeof box.y === 'number' ? box.y : 0) * ph;
+    const boxBottomPt = ph - ((typeof box.y === 'number' ? box.y : 0) + (typeof box.height === 'number' && box.height > 0 ? box.height : 1)) * ph;
+    const labelH = Math.max(60, boxTopPt - boxBottomPt);
+    const boxH = 30.0;
+    return {
+      type: 'amazon_sku',
+      x: bx + 15.0,
+      y: Math.min(boxTopPt - boxH - 4.0, boxBottomPt + labelH * 0.16),
+      boxW: Math.max(200.0, Math.min(520.0, bw - 30.0)),
+      boxH,
+      entries: [],
+      sku: '',
+      productName: '',
+      qty: 1
+    };
   }
 
   // Workspace side-rail layout (Ship, 2026-12-09): the label preview used
@@ -7643,6 +7925,7 @@ class ShipCropApp {
         '.sku-ed-main{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;}',
         '.sku-ed-prodrow{flex:1 1 100%;display:flex;flex-direction:column;gap:3px;align-items:stretch;margin-bottom:2px;}',
         '.sku-ed-prodname{padding:6px 9px;border:1px dashed #cbd5e1;border-radius:6px;background:#f1f5f9;color:#334155;font-size:.8rem;line-height:1.4;word-break:break-word;white-space:normal;}',
+        '.sku-ed-prodinput{width:100% !important;box-sizing:border-box;align-self:stretch;min-height:44px;}',
         '.sku-ed-row{display:flex;gap:6px;align-items:center;flex:1 1 100%;min-width:0;}',
         '.sku-ed-row label{font-size:.72rem;font-weight:700;color:#334155;white-space:nowrap;}',
         '.sku-ed-name{flex:1 1 auto;min-width:0;padding:7px 9px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:.8rem;line-height:1.35;background:#fff;resize:none;overflow:hidden;font-family:inherit;word-break:break-word;}.sku-ed-prodrow label{text-align:left !important;align-self:flex-start;}.sku-ed-prodname{width:100%;box-sizing:border-box;text-align:left;}',
@@ -7689,25 +7972,48 @@ class ShipCropApp {
       '<div class="sku-ed-head"><span class="sku-ed-title">✏️ SKU Editor <span style="font-weight:600;color:#64748b;font-size:.8rem;">(Optional — Manual)</span></span>' +
       '<span class="sku-ed-page">' + esc(pageLabel) + '</span></div>';
 
-    const entries = this.getPageSkuEntries(page);
+    let entries = this.getPageSkuEntries(page);
+    const isAmazonPage = (page.platform && page.platform.id === 'amazon') ||
+      this.selectedPlatformId === 'amazon' ||
+      ((page.courier || '') + '').toLowerCase().includes('amazon');
+    if (!entries && isAmazonPage) {
+      // Amazon ATS label par overlay na mile tab bhi editor band nahi
+      // hoga — product name missing hai to seller khud type karke
+      // label par laga sakega. "Cannot be changed" wala block Amazon
+      // par nahi lagega.
+      entries = [{ sku: '', qty: '1', productName: '', overlayType: 'amazon_sku' }];
+    }
     if (!entries) {
       sec.style.display = 'block';
       sec.innerHTML = headHtml +
-        '<div class="sku-ed-note">ShipCrop does not add the SKU line on this page — the SKU is already printed on this label, so it cannot be changed here. This editor only works on pages where ShipCrop fills in the SKU line automatically (Healthmug / Amazon ATS).</div>';
+        '<div class="sku-ed-note">ShipCrop does not add the SKU line on this page — the SKU is already printed on this label, so it cannot be changed here. This editor only works on pages where ShipCrop fills in the SKU line automatically (Healthmug / Amazon).</div>';
       this._skuDraft = null;
       this._skuDraftPage = this.currentPageIndex;
       return;
     }
+    // Amazon par product name hi label par print hota hai, isliye wahan
+    // naam bhi edit hoga. Healthmug par sirf SKU code print hota hai,
+    // naam wahan sirf jaankari ke liye hai (purana rule waisa hi).
+    const isAmazon = isAmazonPage || (entries[0] && entries[0].overlayType === 'amazon_sku') ||
+      ((this.getPageSkuOverlay(page) || {}).type === 'amazon_sku');
 
     if (this._skuDraftPage !== this.currentPageIndex || !Array.isArray(this._skuDraft)) {
       this._skuDraft = entries.map(e => ({ sku: e.sku, qty: e.qty, productName: e.productName || '' }));
       this._skuDraftPage = this.currentPageIndex;
     }
+    if (isAmazon && this._skuDraft.length === 0) {
+      this._skuDraft = [{ sku: '', qty: '1', productName: '' }];
+    }
     const draft = this._skuDraft;
 
     let rowsHtml = '';
     draft.forEach((e, i) => {
-      if (e.productName && e.productName.trim() && e.productName.trim().toLowerCase() !== (e.sku || '').trim().toLowerCase()) {
+      if (isAmazon) {
+        rowsHtml += '<div class="sku-ed-row sku-ed-prodrow">' +
+          '<label>Product Name (printed on label)</label>' +
+          '<textarea class="sku-ed-name sku-ed-prodinput" data-idx="' + i + '" rows="2" placeholder="Type product name" autocomplete="off">' + esc(e.productName || '') + '</textarea>' +
+          '</div>';
+      } else if (e.productName && e.productName.trim() && e.productName.trim().toLowerCase() !== (e.sku || '').trim().toLowerCase()) {
         rowsHtml += '<div class="sku-ed-row sku-ed-prodrow">' +
           '<label>Product Name</label>' +
           '<div class="sku-ed-prodname" title="For your information only — this will not be printed on the label">' + esc(e.productName) + '</div>' +
@@ -7725,7 +8031,9 @@ class ShipCropApp {
 
     sec.style.display = 'block';
     sec.innerHTML = headHtml +
-      '<div class="sku-ed-hint">If the SKU code or quantity on this page is wrong, correct it here and press <strong>Apply</strong>. Only the SKU code and quantity will be printed on the label, not the product name. Both the preview and the downloaded PDF will be updated. You can add up to 7 SKUs on one page.</div>' +
+      (isAmazon
+        ? '<div class="sku-ed-hint">Edit the <strong>product name</strong>, SKU code or quantity for this label, then press <strong>Apply</strong>. The product name will be printed on the label. Both the preview and the downloaded PDF will be updated.</div>'
+        : '<div class="sku-ed-hint">If the SKU code or quantity on this page is wrong, correct it here and press <strong>Apply</strong>. Only the SKU code and quantity will be printed on the label, not the product name. Both the preview and the downloaded PDF will be updated. You can add up to 7 SKUs on one page.</div>') +
       '<div class="sku-ed-main">' + rowsHtml +
       '<div class="sku-ed-actions">' +
       '<button type="button" class="sku-ed-apply" id="skuEdApplyBtn">Apply</button>' +
@@ -7735,13 +8043,16 @@ class ShipCropApp {
       '</div></div>';
 
     sec.querySelectorAll('.sku-ed-name').forEach(inp => {
-      const grow = () => { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 76) + 'px'; };
+      const grow = () => { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, inp.classList.contains('sku-ed-prodinput') ? 120 : 76) + 'px'; };
       grow();
       inp.addEventListener('input', () => {
         if (inp.value.includes('\n')) inp.value = inp.value.replace(/\s*\n\s*/g, ' ');
         grow();
         const i = parseInt(inp.getAttribute('data-idx'), 10);
-        if (this._skuDraft && this._skuDraft[i]) this._skuDraft[i].sku = inp.value;
+        if (this._skuDraft && this._skuDraft[i]) {
+          if (inp.classList.contains('sku-ed-prodinput')) this._skuDraft[i].productName = inp.value;
+          else this._skuDraft[i].sku = inp.value;
+        }
       });
       inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); } });
     });
@@ -7764,7 +8075,7 @@ class ShipCropApp {
     if (addBtn) {
       addBtn.addEventListener('click', () => {
         if (this._skuDraft && this._skuDraft.length < 7) {
-          this._skuDraft.push({ sku: '', qty: '1' });
+          this._skuDraft.push({ sku: '', qty: '1', productName: '' });
           this.renderSkuEditor();
         }
       });
@@ -7839,7 +8150,8 @@ class ShipCropApp {
     if (!page || !Array.isArray(this._skuDraft)) return;
     const newEntries = this._skuDraft
       .map(e => ({ sku: (e.sku || '').trim(), qty: (e.qty == null || ('' + e.qty).trim() === '') ? '1' : ('' + e.qty).trim(), productName: (e.productName || '').trim() }))
-      .filter(e => e.sku.length > 0)
+      // Amazon par sirf product name bhi kaafi hai (SKU khali ho sakta hai)
+      .filter(e => e.sku.length > 0 || e.productName.length > 0)
       .map(e => {
         const o = { sku: e.sku, shortSku: e.sku, qty: e.qty };
         if (e.productName) o.productName = e.productName;
@@ -7853,13 +8165,25 @@ class ShipCropApp {
       page.quantity = 1;
     } else {
       let ov = this.getPageSkuOverlay(page);
-      if (!ov) return;
+      if (!ov) {
+        // Overlay hi nahi tha (ATS label wala blocked case) — standard
+        // slot par naya overlay bana kar wahi naam/SKU attach karo.
+        ov = this.createAmazonSkuOverlay(page);
+      }
       ov.entries = newEntries;
       ov.sku = newEntries[0].sku;
+      ov.productName = newEntries[0].productName || '';
       ov.qty = newEntries[0].qty;
-      if (page.box && page.box.overlayText) page.box.overlayText = ov;
-      if (page.overlayText) page.overlayText = ov;
-      page.sku = newEntries.map(e => e.sku).join(', ');
+      // Edit kiya hua lamba naam ho to label par 2-3 line ki jagah do
+      if (ov.type === 'amazon_sku' && newEntries.length === 1) {
+        const len = (newEntries[0].productName || newEntries[0].sku || '').length;
+        const cpl = Math.max(28, Math.floor((ov.boxW || 340) / 5.4));
+        const lines = Math.min(3, Math.max(1, Math.ceil((len + 10) / cpl)));
+        ov.boxH = Math.max(ov.boxH || 16, lines * 13.0 + 4.0);
+      }
+      if (page.box) page.box.overlayText = ov;
+      page.overlayText = ov;
+      page.sku = newEntries.map(e => e.productName || e.sku).join(', ');
       page.quantity = newEntries[0].qty;
     }
 

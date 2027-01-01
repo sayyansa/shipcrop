@@ -36,7 +36,9 @@ if (demo) setTimeout(() => addCls(demo, 'revealed'), base + 380);
 },
 initMarketplaceRotator: function() {
 const sub = $('.hero-subtitle');
-if (sub && !sub.querySelector('.marketplace-rotator') && sub.textContent.includes('Crop and organize')) {
+// Platform pages name their own marketplace in #heroPlatformName; keep that
+// static and correct there. The rotating word is for the homepage only.
+if (sub && !document.getElementById('heroPlatformName') && !sub.querySelector('.marketplace-rotator') && sub.textContent.includes('Crop and organize')) {
 sub.innerHTML = 'Crop and organize <span class="marketplace-rotator" id="marketplaceRotator" aria-label="Supported marketplaces"><span class="rotator-track" id="rotatorTrack"><span class="rotator-item is-active">Amazon</span><span class="rotator-item">Flipkart</span><span class="rotator-item">Meesho</span><span class="rotator-item">Healthmug</span></span></span> shipping labels for easy printing.';
 }
 if (this._rotatorTimer) clearInterval(this._rotatorTimer);

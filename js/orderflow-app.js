@@ -1102,6 +1102,7 @@ class OrderFlowApp {
 
     this.updateStats();
     this.updateFilterBars();
+    this._updateDownloadButtonTag();
   }
 
   updateStats() {
@@ -1121,6 +1122,45 @@ class OrderFlowApp {
     if (this.summaryModal && !this.summaryModal.classList.contains('hidden')) {
       this.renderSummaryModalContent();
     }
+  }
+
+
+  // Download naam ka tag: courier chuna ho to courier naam (ExpressBees,
+  // Blue Dart, Delhivery, Amazon Courier...), sirf ek platform (jaise
+  // Meesho) ho to platform naam, warna All-Labels. Naam mein OrderFlow nahi.
+  _downloadTag(raw) {
+    const key = String(raw || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const map = {
+      'xpressbees': 'ExpressBees', 'expressbees': 'ExpressBees', 'xpress bees': 'ExpressBees',
+      'blue dart': 'Blue_Dart', 'bluedart': 'Blue_Dart',
+      'amazon shipping ats': 'Amazon_Courier', 'amazon shipping': 'Amazon_Courier',
+      'amazon': 'Amazon', 'meesho': 'Meesho', 'flipkart': 'Flipkart', 'healthmug': 'Healthmug',
+      'delhivery': 'Delhivery', 'shadowfax': 'Shadowfax', 'ekart logistics': 'Ekart',
+      'ekart': 'Ekart', 'dtdc': 'DTDC', 'valmo': 'Valmo', 'ecom express': 'Ecom_Express'
+    };
+    if (map[key]) return map[key];
+    const pretty = String(raw || '').trim().replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    return pretty || 'Labels';
+  }
+
+  _downloadTagForOrders(orders, preferred) {
+    if (preferred && preferred !== 'ALL' && preferred !== 'All') return this._downloadTag(preferred);
+    const list = orders || [];
+    const couriers = [...new Set(list.map(o => (o.courier || '').trim()).filter(c => c && c !== 'Other' && c !== 'Unassigned'))];
+    const platforms = [...new Set(list.map(o => (o.platform || '').trim()).filter(Boolean))];
+    if (couriers.length === 1) return this._downloadTag(couriers[0]);
+    if (platforms.length === 1) return this._downloadTag(platforms[0]);
+    return 'All';
+  }
+
+  _updateDownloadButtonTag() {
+    if (!this.btnDownloadProductWisePDF) return;
+    const selected = this.getFilteredOrders().filter(o => o.selected !== false);
+    const tag = this._downloadTagForOrders(selected, this.activeFilterCourier);
+    const label = tag === 'All' ? 'Download All Labels PDF' : `Download ${tag.replace(/_/g, ' ')} PDF`;
+    const textNode = Array.from(this.btnDownloadProductWisePDF.childNodes).find(n => n.nodeType === 3 && n.textContent.trim());
+    if (textNode) textNode.textContent = '\n            ' + label + '\n          ';
+    this.btnDownloadProductWisePDF.title = label + ' (ShipCrop_' + tag + '_Labels.pdf)';
   }
 
   updateFilterBars() {
@@ -1156,6 +1196,7 @@ class OrderFlowApp {
         this.activeFilterCourier = c;
         this.updateFilterBars();
         this.render();
+        this._updateDownloadButtonTag();
       });
     });
   }
@@ -1618,7 +1659,7 @@ class OrderFlowApp {
 
     const safeOrderId = (order.orderId || 'Order').replace(/[^A-Za-z0-9_-]/g, '_');
     const safeCourier = (order.courier || 'Courier').replace(/[^A-Za-z0-9_-]/g, '_');
-    const filename = `${safeCourier}_${safeOrderId}_Original.pdf`;
+    const filename = `ShipCrop_${this._downloadTag(order.courier || order.platform || 'Courier')}_${safeOrderId}.pdf`;
 
     try {
       if (!window.PDFLib) {
@@ -1992,7 +2033,7 @@ class OrderFlowApp {
       }
       const titleX = MARGIN + (logoImg ? 50 : 0);
       currentPage.drawText('ShipCrop', { x: titleX, y: y - 18, size: 19, font: fontBold, color: DARK });
-      currentPage.drawText('OrderFlow  |  Courier & Order Summary', { x: titleX, y: y - 33, size: 9.5, font: fontRegular, color: GREY });
+      currentPage.drawText('Courier & Order Summary', { x: titleX, y: y - 33, size: 9.5, font: fontRegular, color: GREY });
 
       const dateText = summary.generatedAt;
       const dateW = fontRegular.widthOfTextAtSize(dateText, 8.5);
@@ -2052,7 +2093,7 @@ class OrderFlowApp {
           pagesList.push(currentPage);
           y = PAGE_HEIGHT - MARGIN;
           if (logoImg) currentPage.drawImage(logoImg, { x: MARGIN, y: y - 24, width: 24, height: 24 });
-          currentPage.drawText('ShipCrop OrderFlow - Summary (Continued)', {
+          currentPage.drawText('ShipCrop - Summary (Continued)', {
             x: MARGIN + (logoImg ? 32 : 0), y: y - 16, size: 10, font: fontBold, color: DARK
           });
           y -= 38;
@@ -2132,8 +2173,8 @@ class OrderFlowApp {
 
       const pdfBytes = await pdfDoc.save();
       const blob = new Blob([pdfBytes], { type: 'application/pdf' });
-      const suffix = courierFilter !== 'All' ? `_${clean(courierFilter).replace(/\s+/g, '-')}` : '';
-      this._triggerBlobDownload(blob, `ShipCrop_OrderFlow_Summary${suffix}.pdf`);
+      const tag = this._downloadTagForOrders(this.getSummaryOrders(), courierFilter);
+      this._triggerBlobDownload(blob, `ShipCrop_${tag}_Summary.pdf`);
 
     } catch (err) {
       console.error('Failed to generate Summary PDF:', err);
@@ -2188,7 +2229,7 @@ class OrderFlowApp {
 
     const csvContent = '\uFEFF' + rows.join('\r\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const filename = `OrderFlow_Summary_${Date.now()}.csv`;
+    const filename = `ShipCrop_${this._downloadTagForOrders(this.getSummaryOrders(), this.summaryCourierFilter)}_Summary.csv`;
     this._triggerBlobDownload(blob, filename);
   }
 
@@ -2196,7 +2237,7 @@ class OrderFlowApp {
     const summary = this.getSummaryData(this.getSummaryOrders());
     if (summary.totalOrders === 0) return;
 
-    let text = `ORDERFLOW COURIER & PRODUCT SUMMARY MANIFEST\n`;
+    let text = `SHIP CROP COURIER & PRODUCT SUMMARY\n`;
     text += `Generated: ${summary.generatedAt}\n`;
     text += `Total Orders: ${summary.totalOrders} | Distinct Products: ${summary.uniqueProducts} | Total Units: ${summary.totalItems}\n`;
     text += `=================================================================\n\n`;
@@ -2389,7 +2430,7 @@ class OrderFlowApp {
       pdfLibDocCache.clear();
 
       const blob = new Blob([masterPdfBytes], { type: 'application/pdf' });
-      const downloadFilename = `OrderFlow_Organized_${Date.now()}.pdf`;
+      const downloadFilename = `ShipCrop_${this._downloadTagForOrders(selectedOrders, this.activeFilterCourier)}_Labels.pdf`;
       this._triggerBlobDownload(blob, downloadFilename);
 
       const genElapsed = ((performance.now() - this.processingStartTime) / 1000).toFixed(1);
@@ -2738,7 +2779,7 @@ class OrderFlowApp {
         if (this.platformOrganizer?.zipBytes) {
           ShipCropPlatformOrganizer.downloadBytes(
             this.platformOrganizer.zipBytes,
-            'ShipCrop_Organized_Shipment_Labels.zip',
+            'ShipCrop_All_Labels.zip',
             'application/zip'
           );
         }
@@ -2751,7 +2792,7 @@ class OrderFlowApp {
         if (this.platformOrganizer?.masterPdfBytes) {
           ShipCropPlatformOrganizer.downloadBytes(
             this.platformOrganizer.masterPdfBytes,
-            'ShipCrop_Master_Shipment_Labels.pdf',
+            'ShipCrop_All_Labels.pdf',
             'application/pdf'
           );
         }

@@ -25,7 +25,7 @@
     meesho: {
       id: 'meesho',
       name: 'Meesho',
-      outputFileName: 'Meesho_Shipment_Labels.pdf',
+      outputFileName: 'ShipCrop_Meesho_Labels.pdf',
       badgeColor: '#EC4899',
       badgeBg: '#FDF2F8',
       iconText: 'M',
@@ -34,7 +34,7 @@
     amazon: {
       id: 'amazon',
       name: 'Amazon',
-      outputFileName: 'Amazon_Shipment_Labels.pdf',
+      outputFileName: 'ShipCrop_Amazon_Labels.pdf',
       badgeColor: '#F59E0B',
       badgeBg: '#FFFBEB',
       iconText: 'A',
@@ -43,7 +43,7 @@
     flipkart: {
       id: 'flipkart',
       name: 'Flipkart',
-      outputFileName: 'Flipkart_Shipment_Labels.pdf',
+      outputFileName: 'ShipCrop_Flipkart_Labels.pdf',
       badgeColor: '#2563EB',
       badgeBg: '#EFF6FF',
       iconText: 'FK',
@@ -52,7 +52,7 @@
     healthmug: {
       id: 'healthmug',
       name: 'Healthmug',
-      outputFileName: 'Healthmug_Shipment_Labels.pdf',
+      outputFileName: 'ShipCrop_Healthmug_Labels.pdf',
       badgeColor: '#059669',
       badgeBg: '#ECFDF5',
       iconText: 'HM',
@@ -1179,8 +1179,9 @@
       this.generatedCourierPdfs = {};
       for (const [cName, cPages] of Object.entries(this.courierBatches)) {
         if (!cPages || cPages.length === 0) continue;
-        const safeName = cName.replace(/[^A-Za-z0-9_-]/g, '_');
-        const cFileName = `Courier_${safeName}_Labels.pdf`;
+        const tagMap = { 'xpressbees':'ExpressBees','expressbees':'ExpressBees','blue dart':'Blue_Dart','bluedart':'Blue_Dart','amazon shipping (ats)':'Amazon_Courier','amazon shipping':'Amazon_Courier','ekart logistics':'Ekart' };
+        const safeName = tagMap[cName.trim().toLowerCase()] || cName.trim().replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+        const cFileName = `ShipCrop_${safeName}_Labels.pdf`;
         let cBytes = null;
         if (pdfEngine && typeof pdfEngine.cropAndMergeLossless === 'function') {
           cBytes = await pdfEngine.cropAndMergeLossless(cPages);
@@ -1233,7 +1234,7 @@
         }
         // Include separate Courier-Wise PDFs inside ZIP archive
         if (this.generatedCourierPdfs && Object.keys(this.generatedCourierPdfs).length > 0) {
-          const courierFolder = zip.folder('Courier_Wise_Labels');
+          const courierFolder = zip.folder('Courier-Wise-Labels');
           for (const [cName, genCourier] of Object.entries(this.generatedCourierPdfs)) {
             courierFolder.file(genCourier.fileName, genCourier.bytes);
           }
@@ -1244,7 +1245,7 @@
         }
         // Include summary manifest text file in ZIP
         const manifestText = this._generateManifestText();
-        zip.file('ShipCrop_Processing_Summary.txt', manifestText);
+        zip.file('ShipCrop_Summary.txt', manifestText);
 
         const zipData = await zip.generateAsync({
           type: (typeof Buffer !== 'undefined' && !deps.forceBlob) ? 'nodebuffer' : 'uint8array',
