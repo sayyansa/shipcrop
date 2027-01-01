@@ -6941,23 +6941,12 @@ body[data-locked-platform] #platformTabButtons {
 }
 
 
-/* Meesho page mobile hero — pehle jaisa animation mobile par bhi dikhe
-   (Sayyan 2027-01-01: mobile section pehle jaisa karo). Desktop jaisa
-   hai waisa hi; sirf mobile par stage chhupa tha, woh wapas dikhaya,
-   floating side cards mobile par band hi rahenge. */
+/* Meesho page mobile — live (v139) jaisa hi: mobile par animation
+   section nahi dikhta, Upload button ke seedha baad Choose Marketplace
+   cards aate hain (Sayyan 2027-01-01: pehle jaisa tha waisa hi karo).
+   Desktop par homepage wala animation waisa hi rahega. */
 @media (max-width: 768px) {
   body.page-meesho .hero-stage-layout {
-    display: flex !important;
-    margin-top: 18px !important;
-    width: 100%;
-  }
-  body.page-meesho .floating-cards-column {
     display: none !important;
-  }
-  body.page-meesho .smart-pdf-showcase-wrapper {
-    display: block !important;
-    width: 100%;
-    max-width: 360px;
-    margin: 0 auto;
   }
 }
