@@ -67,7 +67,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20270101_amzhero1">
+  <link rel="stylesheet" href="css/style.css?v=20270101_amzanim1">
   <link rel="stylesheet" href="css/side-panel.css?v=20261209_panel4">
   <link rel="stylesheet" href="css/landing-animations.css?v=20261127_v3.0.0">
   <link rel="stylesheet" href="css/mobile-auth.css?v=20261127_v3.0.0">
@@ -575,204 +575,419 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <!-- Smart PDF Processing Animation Showcase (Pure Visual Demonstration) -->
-      <div class="smart-pdf-showcase-wrapper hero-animated" id="smartPdfShowcase" style="margin-top: 32px;">
-        <div class="smart-pdf-window" id="smartPdfWindow" role="region" aria-label="Smart PDF Processing Animation">
-          <!-- Window Header -->
-          <div class="smart-window-header">
-            <div class="smart-window-dots">
-              <span class="smart-dot dot-red"></span>
-              <span class="smart-dot dot-yellow"></span>
-              <span class="smart-dot dot-green"></span>
+      <div class="hero-stage-layout hero-animated" style="margin-top: 32px;">
+        <!-- Left Column: Floating Platform Labels (Amazon & Flipkart) -->
+        <div class="floating-cards-column floating-cards-left" aria-hidden="true">
+          <!-- Amazon Card -->
+          <div class="shipping-mock-card">
+            <div class="card-brand-header">
+              <span class="brand-text-amazon">amazon</span>
             </div>
-            <div class="smart-window-title">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
-              </svg>
-              <span>ShipCrop — Amazon Smart PDF Cropper</span>
+            <div class="card-barcode-row">
+              <img src="assets/barcodes/barcode-amazon.svg" alt="Amazon Shipping Barcode" class="real-barcode-img">
+              <img src="assets/barcodes/qr-amazon.svg" alt="Amazon Shipping QR Code" class="real-qr-img">
             </div>
-            <div class="smart-window-badge">
-              <span class="smart-live-dot"></span>
-              <span>Auto-Detect</span>
+            <div class="card-address-lines">
+              <span class="card-address-line w-full"></span>
+              <span class="card-address-line w-80"></span>
+              <span class="card-address-line w-45"></span>
             </div>
           </div>
 
-          <!-- Window Body: The Animation Stage -->
-          <div class="smart-window-stage smart-stage-state-1" id="smartStage">
-            <!-- Animated Gradient Background & Ambient Light Orbs -->
-            <div class="smart-bg-orb orb-1"></div>
-            <div class="smart-bg-orb orb-2"></div>
-            <div class="smart-grid-pattern"></div>
-
-            <!-- Floating Decorative Micro-Badges -->
-            <div class="smart-floating-badge badge-format" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
-              <span>Multi-Page PDF</span>
-            </div>
-            <div class="smart-floating-badge badge-thermal" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>Standard 4×6 Size</span>
-            </div>
-            <div class="smart-floating-badge badge-instant" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-              <span>Instant Extraction</span>
-            </div>
-
-            <!-- Main Animation Viewport -->
-            <div class="smart-anim-viewport">
-
-              <!-- 1 & 2: Full Document Sheet (Before Crop) -->
-              <div class="smart-full-doc" id="smartFullDoc">
-                <!-- Top Half: Shipping Label Zone -->
-                <div class="smart-doc-label-zone" id="smartDocLabelZone">
-                  <div class="smart-label-topbar">
-                    <span class="smart-carrier-tag">AMAZON EASY SHIP • ATS</span>
-                    <span class="smart-prepaid-tag">PREPAID</span>
-                  </div>
-                  <div class="smart-label-barcode-row">
-                    <img src="assets/barcodes/barcode-demo.svg" alt="Shipping Barcode" class="smart-barcode-img">
-                    <div class="smart-qr-preview">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="#0f172a"><path d="M3 3h6v6H3V3zm2 2v2h2V5H5zm8-2h6v6h-6V3zm2 2v2h2V5h-2zM3 13h6v6H3v-6zm2 2v2h2v-2H5zm13-2h3v3h-3v-3zm-5 0h3v3h-3v-3zm0 5h3v3h-3v-3zm5 0h3v3h-3v-3z"/></svg>
-                    </div>
-                  </div>
-                  <div class="smart-label-info-rows">
-                    <div class="smart-info-col">
-                      <span class="smart-info-line w-90"></span>
-                      <span class="smart-info-line w-70"></span>
-                      <span class="smart-info-line w-50"></span>
-                    </div>
-                    <div class="smart-info-meta">
-                      <span class="smart-meta-badge">DELHI • 110001</span>
-                      <span class="smart-meta-awb">AWB: 4098 7654 3210</span>
-                    </div>
-                  </div>
-
-                  <!-- Intelligent Detection Boundary & Corner Brackets -->
-                  <div class="smart-detection-frame" id="smartDetectFrame">
-                    <span class="smart-bracket bracket-tl"></span>
-                    <span class="smart-bracket bracket-tr"></span>
-                    <span class="smart-bracket bracket-bl"></span>
-                    <span class="smart-bracket bracket-br"></span>
-                    <div class="smart-detect-chip">
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                      <span>Amazon Label Detected (4×6)</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Bottom Half: Tax Invoice & Excess Margins (Unwanted area to be cropped) -->
-                <div class="smart-doc-invoice-zone" id="smartDocInvoiceZone">
-                  <div class="smart-invoice-divider">
-                    <span class="smart-cut-line"></span>
-                    <span class="smart-cut-tag">Auto-Crop Division</span>
-                  </div>
-                  <div class="smart-inv-header">
-                    <span class="smart-inv-title">TAX INVOICE &bull; PACKING SLIP</span>
-                    <span class="smart-inv-pill">Excluded</span>
-                  </div>
-                  <div class="smart-inv-table-mock">
-                    <div class="smart-inv-row header-row">
-                      <span class="mock-cell w-40"></span>
-                      <span class="mock-cell w-20"></span>
-                      <span class="mock-cell w-20"></span>
-                    </div>
-                    <div class="smart-inv-row">
-                      <span class="mock-cell w-50"></span>
-                      <span class="mock-cell w-15"></span>
-                      <span class="mock-cell w-25"></span>
-                    </div>
-                    <div class="smart-inv-row">
-                      <span class="mock-cell w-45"></span>
-                      <span class="mock-cell w-20"></span>
-                      <span class="mock-cell w-20"></span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Blue Scanning Laser Beam -->
-                <div class="smart-scanner-beam" id="smartScannerBeam">
-                  <div class="smart-beam-core"></div>
-                  <div class="smart-beam-glow"></div>
-                </div>
+          <!-- Flipkart Card -->
+          <div class="shipping-mock-card">
+            <div class="card-brand-header">
+              <div class="brand-wrap-flipkart">
+                <span>Flipkart</span>
+                <span class="flipkart-bag-icon">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2874F0" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                </span>
               </div>
+            </div>
+            <div class="card-barcode-row">
+              <img src="assets/barcodes/barcode-flipkart.svg" alt="Flipkart Shipping Barcode" class="real-barcode-img">
+              <img src="assets/barcodes/qr-flipkart.svg" alt="Flipkart Shipping QR Code" class="real-qr-img">
+            </div>
+            <div class="card-address-lines">
+              <span class="card-address-line w-full"></span>
+              <span class="card-address-line w-80"></span>
+              <span class="card-address-line w-60"></span>
+            </div>
+          </div>
+        </div>
 
-              <!-- 3 & 4: Resulting Clean 4×6 Shipping Label (After Crop) -->
-              <div class="smart-clean-label" id="smartCleanLabel">
-                <div class="smart-clean-card-header">
-                  <div class="clean-brand-wrap">
-                    <span class="clean-brand-text">amazon</span>
-                    <span class="clean-service-badge">EASY SHIP</span>
-                  </div>
-                  <span class="clean-prepaid-pill">PREPAID</span>
-                </div>
-
-                <!-- Crisp Thermal Barcode -->
-                <div class="smart-clean-barcode-wrap">
-                  <img src="assets/barcodes/barcode-thermal-ready.svg" alt="4x6 Thermal Barcode" class="smart-thermal-barcode-img">
-                </div>
-
-                <div class="smart-clean-details-grid">
-                  <div class="clean-address-box">
-                    <div class="clean-ship-to">SHIP TO:</div>
-                    <div class="clean-addr-line bold">Rahul Sharma, Flat 402, Lotus Towers</div>
-                    <div class="clean-addr-line">Connaught Place, Central Delhi</div>
-                    <div class="clean-addr-line font-mono">NEW DELHI, DL - 110001</div>
-                  </div>
-                  <div class="clean-routing-box">
-                    <div class="clean-hub-code">DEL / O-14</div>
-                    <div class="clean-qr-code">
-                      <img src="assets/barcodes/qr-amazon.svg" alt="QR Code" class="smart-clean-qr-img">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="smart-clean-footer">
-                  <span class="clean-sku-tag">SKU: PROD-8820 &bull; QTY: 1</span>
-                  <span class="clean-thermal-tag">4×6 THERMAL (100×150mm)</span>
-                </div>
-
-                <!-- Subtle Success Animation Overlay -->
-                <div class="smart-success-overlay" id="smartSuccessOverlay">
-                  <div class="smart-success-badge">
-                    <div class="smart-check-circle">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                      </svg>
-                    </div>
-                    <div class="smart-success-texts">
-                      <strong>Amazon 4×6 Ready</strong>
-                      <span>Auto-Cropped &bull; 100% Vector Quality</span>
-                    </div>
-                  </div>
-                </div>
+        <!-- Center: Smart PDF Processing Animation Showcase (Pure Visual Demonstration) -->
+        <div class="smart-pdf-showcase-wrapper" id="smartPdfShowcase">
+          <div class="smart-pdf-window" id="smartPdfWindow" role="region" aria-label="Smart PDF Processing Animation">
+            <!-- Window Header -->
+            <div class="smart-window-header">
+              <div class="smart-window-dots">
+                <span class="smart-dot dot-red"></span>
+                <span class="smart-dot dot-yellow"></span>
+                <span class="smart-dot dot-green"></span>
               </div>
-
+              <div class="smart-window-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <span>ShipCrop — Smart PDF Cropper</span>
+              </div>
+              <div class="smart-window-badge">
+                <span class="smart-live-dot"></span>
+                <span>Auto-Detect</span>
+              </div>
             </div>
 
-            <!-- Interactive Loop Timeline Bar (Phase Indicators) -->
-            <div class="smart-timeline-bar" id="smartTimelineBar">
-              <div class="timeline-step active" id="step1Pill">
-                <span class="step-num">1</span>
-                <span class="step-label">PDF Load</span>
+            <!-- Window Body: The Animation Stage -->
+            <div class="smart-window-stage smart-stage-state-1" id="smartStage">
+              <!-- Animated Gradient Background & Ambient Light Orbs -->
+              <div class="smart-bg-orb orb-1"></div>
+              <div class="smart-bg-orb orb-2"></div>
+              <div class="smart-grid-pattern"></div>
+
+              <!-- Floating Decorative Micro-Badges -->
+              <div class="smart-floating-badge badge-format" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+                <span>Multi-Page PDF</span>
               </div>
-              <div class="timeline-line"><span class="line-fill fill-1"></span></div>
-              <div class="timeline-step" id="step2Pill">
-                <span class="step-num">2</span>
-                <span class="step-label">Smart Scan</span>
+              <div class="smart-floating-badge badge-thermal" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Standard 4×6 Size</span>
               </div>
-              <div class="timeline-line"><span class="line-fill fill-2"></span></div>
-              <div class="timeline-step" id="step3Pill">
-                <span class="step-num">3</span>
-                <span class="step-label">Auto-Crop</span>
+              <div class="smart-floating-badge badge-instant" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                <span>Instant Extraction</span>
               </div>
-              <div class="timeline-line"><span class="line-fill fill-3"></span></div>
-              <div class="timeline-step" id="step4Pill">
-                <span class="step-num">4</span>
-                <span class="step-label">4×6 Ready</span>
+
+              <!-- Main Animation Viewport: 3D Label Transformation Stage -->
+              <div class="smart-anim-viewport smart-3d-perspective-stage">
+                <div class="smart-3d-scene" id="smart3dScene">
+
+                  <!-- 1. Multi-Label Uploaded PDF Sheet (Uncropped Base in 3D Perspective) -->
+                  <div class="smart-3d-pdf-sheet" id="smart3dPdfSheet">
+                    <div class="smart-sheet-topbar">
+                      <div class="sheet-file-info">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                        <span>Multi_Batch_Orders.pdf</span>
+                      </div>
+                      <span class="sheet-courier-tag">4 Multi-Marketplace Labels</span>
+                    </div>
+
+                    <!-- 2x2 Grid of 4 Marketplace Labels inside uncropped sheet -->
+                    <div class="smart-sheet-labels-grid">
+
+                      <!-- Sheet Item 1: Amazon -->
+                      <div class="sheet-cell cell-amazon" id="sheetCellAmz">
+                        <div class="cell-head">
+                          <span class="cell-tag tag-amz">amazon</span>
+                          <span class="cell-prepaid">PREPAID</span>
+                        </div>
+                        <div class="cell-barcode-mock">
+                          <span class="bar-stub"></span>
+                        </div>
+                        <div class="cell-meta-mock">
+                          <span class="line-mock w-85"></span>
+                          <span class="line-mock w-60"></span>
+                        </div>
+                        <div class="cell-crop-zone">
+                          <span class="cut-line-dash"></span>
+                          <span class="cut-sub">GST Invoice</span>
+                        </div>
+                        <div class="cell-3d-bracket">
+                          <span class="b-corner b-tl"></span><span class="b-corner b-tr"></span>
+                          <span class="b-corner b-bl"></span><span class="b-corner b-br"></span>
+                        </div>
+                      </div>
+
+                      <!-- Sheet Item 2: Flipkart -->
+                      <div class="sheet-cell cell-flipkart" id="sheetCellFk">
+                        <div class="cell-head">
+                          <span class="cell-tag tag-fk">Flipkart</span>
+                          <span class="cell-prepaid">FMPP</span>
+                        </div>
+                        <div class="cell-barcode-mock">
+                          <span class="bar-stub"></span>
+                        </div>
+                        <div class="cell-meta-mock">
+                          <span class="line-mock w-75"></span>
+                          <span class="line-mock w-50"></span>
+                        </div>
+                        <div class="cell-crop-zone">
+                          <span class="cut-line-dash"></span>
+                          <span class="cut-sub">Tax Invoice</span>
+                        </div>
+                        <div class="cell-3d-bracket">
+                          <span class="b-corner b-tl"></span><span class="b-corner b-tr"></span>
+                          <span class="b-corner b-bl"></span><span class="b-corner b-br"></span>
+                        </div>
+                      </div>
+
+                      <!-- Sheet Item 3: Meesho -->
+                      <div class="sheet-cell cell-meesho" id="sheetCellMsh">
+                        <div class="cell-head">
+                          <span class="cell-tag tag-msh">meesho</span>
+                          <span class="cell-cod">COD</span>
+                        </div>
+                        <div class="cell-barcode-mock">
+                          <span class="bar-stub"></span>
+                        </div>
+                        <div class="cell-meta-mock">
+                          <span class="line-mock w-70"></span>
+                          <span class="line-mock w-55"></span>
+                        </div>
+                        <div class="cell-crop-zone">
+                          <span class="cut-line-dash"></span>
+                          <span class="cut-sub">Packing Slip</span>
+                        </div>
+                        <div class="cell-3d-bracket">
+                          <span class="b-corner b-tl"></span><span class="b-corner b-tr"></span>
+                          <span class="b-corner b-bl"></span><span class="b-corner b-br"></span>
+                        </div>
+                      </div>
+
+                      <!-- Sheet Item 4: Healthmug -->
+                      <div class="sheet-cell cell-healthmug" id="sheetCellHm">
+                        <div class="cell-head">
+                          <span class="cell-tag tag-hm">Healthmug</span>
+                          <span class="cell-prepaid">ATS</span>
+                        </div>
+                        <div class="cell-barcode-mock">
+                          <span class="bar-stub"></span>
+                        </div>
+                        <div class="cell-meta-mock">
+                          <span class="line-mock w-80"></span>
+                          <span class="line-mock w-65"></span>
+                        </div>
+                        <div class="cell-crop-zone">
+                          <span class="cut-line-dash"></span>
+                          <span class="cut-sub">GST Bill</span>
+                        </div>
+                        <div class="cell-3d-bracket">
+                          <span class="b-corner b-tl"></span><span class="b-corner b-tr"></span>
+                          <span class="b-corner b-bl"></span><span class="b-corner b-br"></span>
+                        </div>
+                      </div>
+
+                    </div>
+
+                    <!-- Glowing Blue 3D Laser Beam -->
+                    <div class="smart-3d-scanner-beam" id="smart3dScannerBeam">
+                      <div class="smart-laser-core"></div>
+                      <div class="smart-laser-glow"></div>
+                    </div>
+                  </div>
+
+                  <!-- 3D AI Detected Pill Banner -->
+                  <div class="smart-3d-detect-pill" id="smart3dDetectPill">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>4 Shipping Labels Detected (4×6 Thermal)</span>
+                  </div>
+
+                  <!-- 2. Separated & Transformed 3D Thermal Cards Cluster -->
+                  <div class="smart-3d-cards-cluster" id="smart3dCardsCluster">
+
+                    <!-- Thermal Card 1: Amazon 4x6 Label -->
+                    <div class="thermal-3d-card card-amz" id="thermalCardAmz">
+                      <div class="thermal-card-inner">
+                        <div class="t-header">
+                          <div class="t-brand-amz"><span>amazon</span> <small>EASY SHIP</small></div>
+                          <span class="t-prepaid">PREPAID</span>
+                        </div>
+                        <div class="t-barcode-row">
+                          <img src="assets/barcodes/barcode-amazon.svg" alt="Amazon Barcode" class="t-barcode-svg">
+                        </div>
+                        <div class="t-grid">
+                          <div class="t-addr">
+                            <span class="t-st">SHIP TO:</span>
+                            <strong class="t-name">Rahul Sharma</strong>
+                            <span class="t-loc">Connaught Place, Delhi</span>
+                            <span class="t-pin font-mono">NEW DELHI - 110001</span>
+                          </div>
+                          <div class="t-routing">
+                            <span class="t-hub">DEL / O-14</span>
+                            <img src="assets/barcodes/qr-amazon.svg" alt="Amazon QR" class="t-qr-svg">
+                          </div>
+                        </div>
+                        <div class="t-footer">
+                          <span class="t-sku">SKU: PROD-8820 • QTY: 1</span>
+                          <span class="t-size">4×6 THERMAL</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Thermal Card 2: Flipkart 4x6 Label -->
+                    <div class="thermal-3d-card card-fk" id="thermalCardFk">
+                      <div class="thermal-card-inner">
+                        <div class="t-header">
+                          <div class="t-brand-fk"><span>Flipkart</span> <small>FMPP</small></div>
+                          <span class="t-prepaid">PREPAID</span>
+                        </div>
+                        <div class="t-barcode-row">
+                          <img src="assets/barcodes/barcode-flipkart.svg" alt="Flipkart Barcode" class="t-barcode-svg">
+                        </div>
+                        <div class="t-grid">
+                          <div class="t-addr">
+                            <span class="t-st">DELIVER TO:</span>
+                            <strong class="t-name">Amit Verma</strong>
+                            <span class="t-loc">Sector 62, Noida, UP</span>
+                            <span class="t-pin font-mono">NOIDA - 201309</span>
+                          </div>
+                          <div class="t-routing">
+                            <span class="t-hub">FMPC / N-02</span>
+                            <img src="assets/barcodes/qr-flipkart.svg" alt="Flipkart QR" class="t-qr-svg">
+                          </div>
+                        </div>
+                        <div class="t-footer">
+                          <span class="t-sku">SKU: BLU-SHIRT-M • QTY: 2</span>
+                          <span class="t-size">4×6 THERMAL</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Thermal Card 3: Meesho 4x6 Label -->
+                    <div class="thermal-3d-card card-msh" id="thermalCardMsh">
+                      <div class="thermal-card-inner">
+                        <div class="t-header">
+                          <div class="t-brand-msh"><span>meesho</span> <small>EXPRESS</small></div>
+                          <span class="t-cod">COD: ₹499</span>
+                        </div>
+                        <div class="t-barcode-row">
+                          <img src="assets/barcodes/barcode-meesho.svg" alt="Meesho Barcode" class="t-barcode-svg">
+                        </div>
+                        <div class="t-grid">
+                          <div class="t-addr">
+                            <span class="t-st">CUSTOMER:</span>
+                            <strong class="t-name">Pooja Patel</strong>
+                            <span class="t-loc">Navrangpura, Ahmedabad</span>
+                            <span class="t-pin font-mono">GUJ - 380009</span>
+                          </div>
+                          <div class="t-routing">
+                            <span class="t-hub">AMD / SUR-1</span>
+                            <img src="assets/barcodes/qr-meesho.svg" alt="Meesho QR" class="t-qr-svg">
+                          </div>
+                        </div>
+                        <div class="t-footer">
+                          <span class="t-sku">SKU: SAREE-RED-01 • QTY: 1</span>
+                          <span class="t-size">4×6 THERMAL</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Thermal Card 4: Healthmug 4x6 Label -->
+                    <div class="thermal-3d-card card-hm" id="thermalCardHm">
+                      <div class="thermal-card-inner">
+                        <div class="t-header">
+                          <div class="t-brand-hm"><span>Healthmug</span> <small>ATS</small></div>
+                          <span class="t-prepaid">PREPAID</span>
+                        </div>
+                        <div class="t-barcode-row">
+                          <img src="assets/barcodes/barcode-healthmug.svg" alt="Healthmug Barcode" class="t-barcode-svg">
+                        </div>
+                        <div class="t-grid">
+                          <div class="t-addr">
+                            <span class="t-st">SHIP TO:</span>
+                            <strong class="t-name">Poovarasan K</strong>
+                            <span class="t-loc">Villivakkam, Chennai</span>
+                            <span class="t-pin font-mono">TN - 600049</span>
+                          </div>
+                          <div class="t-routing">
+                            <span class="t-hub">MAAK / S-04</span>
+                            <img src="assets/barcodes/qr-healthmug.svg" alt="Healthmug QR" class="t-qr-svg">
+                          </div>
+                        </div>
+                        <div class="t-footer">
+                          <span class="t-sku">[✓] SKU: Ujooba Cream | QTY: 1</span>
+                          <span class="t-size">4×6 THERMAL</span>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <!-- 3. Neat 3D Stack Download Ready Overlay -->
+                  <div class="smart-3d-download-overlay" id="smart3dDownloadOverlay">
+                    <div class="smart-dl-card">
+                      <div class="smart-dl-icon-ring">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </div>
+                      <div class="smart-dl-texts">
+                        <strong>Download Ready</strong>
+                        <span>4 Clean 4×6 Labels • Batch Thermal PDF</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
               </div>
+
+              <!-- Interactive Loop Timeline Bar (Phase Indicators) -->
+              <div class="smart-timeline-bar" id="smartTimelineBar">
+                <div class="timeline-step active" id="step1Pill">
+                  <span class="step-num">1</span>
+                  <span class="step-label">PDF Load</span>
+                </div>
+                <div class="timeline-line"><span class="line-fill fill-1"></span></div>
+                <div class="timeline-step" id="step2Pill">
+                  <span class="step-num">2</span>
+                  <span class="step-label">3D Scan</span>
+                </div>
+                <div class="timeline-line"><span class="line-fill fill-2"></span></div>
+                <div class="timeline-step" id="step3Pill">
+                  <span class="step-num">3</span>
+                  <span class="step-label">Separate</span>
+                </div>
+                <div class="timeline-line"><span class="line-fill fill-3"></span></div>
+                <div class="timeline-step" id="step4Pill">
+                  <span class="step-num">4</span>
+                  <span class="step-label">4×6 Stack Ready</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Floating Platform Labels (Meesho & Healthmug) -->
+        <div class="floating-cards-column floating-cards-right" aria-hidden="true">
+          <!-- Meesho Card -->
+          <div class="shipping-mock-card">
+            <div class="card-brand-header">
+              <span class="brand-text-meesho">meesho</span>
+            </div>
+            <div class="card-barcode-row">
+              <img src="assets/barcodes/barcode-meesho.svg" alt="Meesho Shipping Barcode" class="real-barcode-img">
+              <img src="assets/barcodes/qr-meesho.svg" alt="Meesho Shipping QR Code" class="real-qr-img">
+            </div>
+            <div class="card-address-lines">
+              <span class="card-address-line w-full"></span>
+              <span class="card-address-line w-80"></span>
+              <span class="card-address-line w-45"></span>
+            </div>
+          </div>
+
+          <!-- Healthmug Card -->
+          <div class="shipping-mock-card">
+            <div class="card-brand-header">
+              <div class="brand-wrap-healthmug">
+                <span class="healthmug-leaf-icon">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#16A34A"><path d="M11 20A7 7 0 0 1 4 13a10 10 0 0 1 10-10c.8 0 1.5.1 2 .2A7 7 0 0 1 20 11a10 10 0 0 1-9 9z"></path></svg>
+                </span>
+                <span>Healthmug</span>
+              </div>
+            </div>
+            <div class="card-barcode-row">
+              <img src="assets/barcodes/barcode-healthmug.svg" alt="Healthmug Shipping Barcode" class="real-barcode-img">
+              <img src="assets/barcodes/qr-healthmug.svg" alt="Healthmug Shipping QR Code" class="real-qr-img">
+            </div>
+            <div class="card-address-lines">
+              <span class="card-address-line w-full"></span>
+              <span class="card-address-line w-80"></span>
+              <span class="card-address-line w-60"></span>
             </div>
           </div>
         </div>
