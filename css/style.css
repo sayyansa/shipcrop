@@ -6939,3 +6939,25 @@ body[data-locked-platform] #platformTabButtons {
   .btn-double-action{padding:10px 14px;font-size:14px}
   .double-modal-foot .btn-primary-action,.double-modal-foot .btn-secondary{flex:1;justify-content:center}
 }
+
+
+/* Meesho page mobile hero — pehle jaisa animation mobile par bhi dikhe
+   (Sayyan 2027-01-01: mobile section pehle jaisa karo). Desktop jaisa
+   hai waisa hi; sirf mobile par stage chhupa tha, woh wapas dikhaya,
+   floating side cards mobile par band hi rahenge. */
+@media (max-width: 768px) {
+  body.page-meesho .hero-stage-layout {
+    display: flex !important;
+    margin-top: 18px !important;
+    width: 100%;
+  }
+  body.page-meesho .floating-cards-column {
+    display: none !important;
+  }
+  body.page-meesho .smart-pdf-showcase-wrapper {
+    display: block !important;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}

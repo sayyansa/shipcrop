@@ -68,7 +68,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20270101_double2">
+  <link rel="stylesheet" href="css/style.css?v=20270101_meeshomobile1">
   <link rel="stylesheet" href="css/side-panel.css?v=20261209_panel4">
   <link rel="stylesheet" href="css/landing-animations.css?v=20261127_v3.0.0">
   <link rel="stylesheet" href="css/mobile-auth.css?v=20261127_v3.0.0">
@@ -246,7 +246,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="stylesheet" href="css/support-chat.css?v=20261228_replyfix1">
   <link rel="stylesheet" href="css/apple-compact.css?v=20261215_demo1">
 </head>
-<body>
+<body class="page-meesho">
   <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9V69SM"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -2454,7 +2454,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const subEl = document.querySelector('.hero-subtitle');
         if (subEl) {
           const hasRotator = subEl.querySelector('.marketplace-rotator');
-          if (!hasRotator) {
+          const isPlatformPage = document.title.includes("Flipkart") || document.title.includes("Meesho") || document.title.includes("Amazon") || document.title.includes("Healthmug");
+          if (!hasRotator && !isPlatformPage) {
             subEl.textContent = settings.heroSubtitle;
           }
           if (window.ShipCropAnimations && window.ShipCropAnimations.initMarketplaceRotator) {
