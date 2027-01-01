@@ -6915,3 +6915,27 @@ body[data-locked-platform] #platformTabButtons {
   grid-template-columns: minmax(0, 1fr) !important;
 }
 
+/* Double (2 per page) preview — Sayyan 2027-01-01 */
+.btn-double-action{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;font-size:15px;font-weight:600;color:#1d4ed8;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;cursor:pointer;min-height:44px}
+.btn-double-action:hover{background:#dbeafe}
+.btn-double-action:disabled{opacity:.6;cursor:wait}
+.double-modal{position:fixed;inset:0;z-index:9999}
+.double-modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.55)}
+.double-modal-card{position:relative;max-width:640px;margin:4vh auto;background:#fff;border-radius:16px;padding:18px;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.double-modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.double-modal-head strong{font-size:18px;color:#0f172a}
+.double-modal-info{font-size:13px;color:#64748b;margin-top:2px}
+.double-modal-close{border:none;background:#f1f5f9;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1}
+.double-modal-body{margin:14px 0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;text-align:center;min-height:200px}
+.double-modal-body canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.double-preview-loading{padding:60px 10px;color:#475569;font-size:14px}
+.double-modal-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-size:14px;font-weight:600;color:#334155}
+.double-modal-nav .btn-secondary{padding:8px 14px;min-height:38px}
+.double-modal-nav button:disabled{opacity:.45}
+.double-modal-foot{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.double-modal-foot .btn-secondary{padding:12px 18px;min-height:44px}
+@media (max-width:640px){
+  .double-modal-card{margin:2vh 10px;padding:14px;max-height:96vh}
+  .btn-double-action{padding:10px 14px;font-size:14px}
+  .double-modal-foot .btn-primary-action,.double-modal-foot .btn-secondary{flex:1;justify-content:center}
+}
