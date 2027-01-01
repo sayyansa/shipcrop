@@ -6895,3 +6895,21 @@ html.mobile-nav-open {
     height: 48px;
   }
 }
+
+/* Dedicated single-marketplace page (Meesho): one centred card/tab */
+body[data-locked-platform] .ecommerce-cards-grid,
+body[data-locked-platform] .platforms-grid {
+  grid-template-columns: minmax(0, 420px) !important;
+  justify-content: center !important;
+}
+body[data-locked-platform] .platform-tab-buttons .btn-plat-tab {
+  flex: 1 1 auto;
+}
+body[data-locked-platform] #platformCardsGroup,
+body[data-locked-platform] .platforms-grid {
+  grid-template-columns: minmax(0, 420px) !important;
+  justify-content: center !important;
+}
+body[data-locked-platform] #platformTabButtons {
+  grid-template-columns: minmax(0, 1fr) !important;
+}

@@ -5178,7 +5178,8 @@ class ShipCropApp {
     this.pagesData = []; // Array of { pageNum, canvas, textContent, box, rotation, platform, reason, originalWidth, originalHeight }
     this.allRawPagesData = [];
     this.loadedPdfFiles = []; // Preserves all parsed pages for dynamic in-session courier filtering
-    this.selectedPlatformId = 'flipkart'; // Default active platform is Flipkart
+    this.lockedPlatformId = document.body?.dataset?.lockedPlatform || null;
+    this.selectedPlatformId = this.lockedPlatformId || 'flipkart'; // Dedicated pages stay on their platform
     this.selectedCourier = localStorage.getItem('shipcrop_selected_courier') || 'all'; // Default: All Couriers
 
     this.cropperUI = null;
@@ -5260,7 +5261,7 @@ class ShipCropApp {
       (pathLower.includes('meesho') ? 'meesho' :
       (pathLower.includes('amazon') ? 'amazon' :
       (pathLower.includes('healthmug') ? 'healthmug' : null))));
-    let savedPlatform = urlPlat || localStorage.getItem("shipcrop_active_platform");
+    let savedPlatform = this.lockedPlatformId || urlPlat || localStorage.getItem("shipcrop_active_platform");
     if ((savedPlatform === 'auto' || savedPlatform === 'multi') && !ShipCropApp.isMultiPlatformAllowedUser()) {
       savedPlatform = 'flipkart';
     }
@@ -5414,7 +5415,7 @@ class ShipCropApp {
   populatePlatforms() {
     platformManager.loadLiveConfig();
     const plats = platformManager.getAll();
-    const activePlatforms = plats.filter(p => !p.isAuto && p.enabled !== false && p.status !== 'disabled');
+    const activePlatforms = plats.filter(p => !p.isAuto && p.enabled !== false && p.status !== 'disabled' && (!this.lockedPlatformId || p.id === this.lockedPlatformId));
 
     // Display e-commerce platforms in alphabetical order: Amazon, Flipkart, Healthmug, Meesho, followed by others
     const priorityList = ['amazon', 'flipkart', 'healthmug', 'meesho'];
@@ -5430,7 +5431,7 @@ class ShipCropApp {
     // 1. Populate Dropdown if present
     if (this.platformSelect) {
       this.platformSelect.innerHTML = `
-        <option value="auto">Auto Detect (Recommended)</option>
+        ${this.lockedPlatformId ? '' : '<option value="auto">Auto Detect (Recommended)</option>'}
         ${activePlatforms.map(p => `
           <option value="${p.id}" ${p.id === this.selectedPlatformId ? 'selected' : ''}>${p.name}</option>
         `).join("")}
@@ -5532,7 +5533,7 @@ class ShipCropApp {
         }).join('');
 
         // 2b. Append Multi-Platform Organizer Card (Phase 1: Meesho, Amazon, Flipkart, Healthmug)
-        const isMultiAllowed = ShipCropApp.isMultiPlatformAllowedUser();
+        const isMultiAllowed = !this.lockedPlatformId && ShipCropApp.isMultiPlatformAllowedUser();
         const isAutoActive = (this.selectedPlatformId === 'auto' || this.selectedPlatformId === 'multi');
         if (isMultiAllowed) {
           cardsContainer.classList.add('has-multiplatform');
@@ -5602,7 +5603,7 @@ class ShipCropApp {
     // 3. Dynamically Populate Platform Quick Tabs if element exists
     const tabsContainer = document.getElementById('platformTabButtons');
     if (tabsContainer) {
-      const isMultiAllowed = ShipCropApp.isMultiPlatformAllowedUser();
+      const isMultiAllowed = !this.lockedPlatformId && ShipCropApp.isMultiPlatformAllowedUser();
       const isAutoActive = (this.selectedPlatformId === 'auto' || this.selectedPlatformId === 'multi');
       const tabsHtml = activePlatforms.map(p => {
         let icon = '';
@@ -5649,7 +5650,7 @@ class ShipCropApp {
     }
 
     // Ensure selected platform is valid among active platforms
-    const isMultiAllowed = ShipCropApp.isMultiPlatformAllowedUser();
+    const isMultiAllowed = !this.lockedPlatformId && ShipCropApp.isMultiPlatformAllowedUser();
     if (!this.selectedPlatformId || (this.selectedPlatformId !== 'auto' && this.selectedPlatformId !== 'multi' && activePlatforms.length > 0 && !activePlatforms.some(p => p.id === this.selectedPlatformId))) {
       this.selectedPlatformId = activePlatforms[0]?.id || 'flipkart';
     }
@@ -5853,7 +5854,7 @@ class ShipCropApp {
     // 3. Platform Dropdown Change
     if (this.platformSelect) {
       this.platformSelect.addEventListener('change', (e) => {
-        this.selectedPlatformId = e.target.value;
+        this.selectedPlatformId = this.lockedPlatformId || e.target.value;
         if (this.pagesData.length > 0) {
           this.applyPlatformToAll(this.selectedPlatformId);
         }
@@ -5863,7 +5864,7 @@ class ShipCropApp {
     // 4. Uncertain Platform Choice Buttons
     this.platformChoices.forEach(btn => {
       btn.addEventListener('click', () => {
-        const platId = btn.dataset.platform;
+        const platId = this.lockedPlatformId || btn.dataset.platform;
         this.selectedPlatformId = platId;
         if (this.platformSelect) this.platformSelect.value = platId;
         this.applyPlatformToAll(platId);
@@ -5883,6 +5884,7 @@ class ShipCropApp {
 
     // 7. Presets in Adjust Mode
     const setPreset = (platId) => {
+      if (this.lockedPlatformId) platId = this.lockedPlatformId;
       const p = platformManager.get(platId);
       if (!p || !this.cropperUI) return;
       const cr = p.cropRatio || { top: 0.02, bottom: 0.50, left: 0.02, right: 0.02 };
@@ -6246,11 +6248,12 @@ class ShipCropApp {
   }
 
   selectPlatform(platformId, shouldReset = true) {
+    if (this.lockedPlatformId) platformId = this.lockedPlatformId;
     if ((platformId === 'auto' || platformId === 'multi') && !ShipCropApp.isMultiPlatformAllowedUser()) {
       platformId = 'flipkart';
     }
     this.selectedPlatformId = platformId;
-    localStorage.setItem('shipcrop_active_platform', platformId);
+    if (!this.lockedPlatformId) localStorage.setItem('shipcrop_active_platform', platformId);
 
     // Track live platform selection in analytics
     if (shouldReset && platformId) {
