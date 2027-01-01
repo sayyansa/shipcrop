@@ -5628,6 +5628,34 @@ textarea.contact-input-control {
   transform: translateY(0);
 }
 
+/* ONE BY ONE: ek page par ek label, 100 x 150 mm thermal download */
+.btn-ctrl-onebyone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 7px 14px !important;
+  min-height: 36px !important;
+  border-radius: 8px !important;
+  border: 1px solid #93c5fd !important;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.10) !important;
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn-ctrl-onebyone:hover {
+  background: #dbeafe !important;
+  border-color: #60a5fa !important;
+  transform: translateY(-1px);
+}
+.btn-ctrl-onebyone:active { transform: translateY(0); }
+.btn-ctrl-onebyone:disabled { opacity: 0.65; cursor: wait; transform: none; }
+
 /* 2. REPLACE: Secondary Action Button */
 .btn-ctrl-replace,
 .btn-action-replace-pdf {
@@ -5711,6 +5739,7 @@ textarea.contact-input-control {
     margin-top: 6px;
   }
   .btn-ctrl-add,
+  .btn-ctrl-onebyone,
   .btn-ctrl-replace,
   .btn-ctrl-clear {
     flex: 1 1 auto;

@@ -3711,7 +3711,7 @@ class PDFEngine {
    * @param {Function|null} onProgress - optional progress callback (current, total, message)
    * @returns {Promise<Uint8Array>} merged and cropped PDF bytes
    */
-  async cropAndMergeLossless(pagesList, onProgress = null) {
+  async cropAndMergeLossless(pagesList, onProgress = null, options = {}) {
     const { PDFDocument, degrees } = this.getPDFLib();
     const finalDoc = await PDFDocument.create();
 
@@ -4398,7 +4398,8 @@ class PDFEngine {
       // Auto-Fit / Meesho / Healthmug: Output the natural complete label with zero top/bottom white margins
       const isMeesho = item.platform?.id === 'meesho' || (item.courier && (item.courier.toLowerCase().includes('shadowfax') || item.courier.toLowerCase().includes('delhivery')) && item.box?.targetSize === '210 × 120 mm');
       const isHealthmugAuto = item.platform?.id === 'healthmug' && (!item.platform.customWidth || !item.platform.customHeight || item.platform.outputSize === 'auto');
-      const isAutoFit = isMeesho || isHealthmugAuto || box.forceAutoFit === true || !item.platform || item.platform.outputSize === 'auto' || (!item.platform.customWidth && !item.platform.customHeight);
+      const oneByOne = options && options.oneByOne === true;
+      const isAutoFit = !oneByOne && (isMeesho || isHealthmugAuto || box.forceAutoFit === true || !item.platform || item.platform.outputSize === 'auto' || (!item.platform.customWidth && !item.platform.customHeight));
 
       if (isAutoFit) {
         // Direct lossless vector page with exact CropBox and MediaBox
@@ -4415,8 +4416,10 @@ class PDFEngine {
         if (plat.unit === 'inch' || plat.unit === 'in') multiplier = 72;
         if (plat.unit === 'pt' || plat.unit === 'px') multiplier = 1;
 
-        const targetWidth = (plat.customWidth || 100) * multiplier;
-        const targetHeight = (plat.customHeight || 150) * multiplier;
+        // One by One: har label alag 100 x 150 mm thermal page par,
+        // poora label fit (contain), beech mein — kata nahi.
+        const targetWidth = (oneByOne ? 100 : (plat.customWidth || 100)) * (oneByOne ? (72 / 25.4) : multiplier);
+        const targetHeight = (oneByOne ? 150 : (plat.customHeight || 150)) * (oneByOne ? (72 / 25.4) : multiplier);
 
         const embedded = await finalDoc.embedPage(copiedPage, {
           left: safeX,
@@ -4429,7 +4432,17 @@ class PDFEngine {
         const targetRatio = targetWidth / targetHeight;
         const srcRatio = safeW / safeH;
 
-        if (plat.id === 'flipkart') {
+        if (oneByOne) {
+          const scale = Math.min(targetWidth / safeW, targetHeight / safeH);
+          const drawW = safeW * scale;
+          const drawH = safeH * scale;
+          newPage.drawPage(embedded, {
+            x: (targetWidth - drawW) / 2,
+            y: (targetHeight - drawH) / 2,
+            width: drawW,
+            height: drawH
+          });
+        } else if (plat.id === 'flipkart') {
           // Flipkart: 75 × 125 mm exact thermal label fit with clearly visible, crisp border finishing
           // 1.2 mm uniform margin ensures the entire outer black border line is 100% visible and not cut off
           const margin = 1.2 * multiplier;
@@ -5404,6 +5417,7 @@ class ShipCropApp {
 
     // Action buttons
     this.btnDownload = document.getElementById('btnDownload');
+    this.btnOneByOne = document.getElementById('btnOneByOne');
     this.btnDownloadInvoice = document.getElementById('btnDownloadInvoice');
     this.btnDownloadInvoiceRetention = document.getElementById('btnDownloadInvoiceRetention');
     this.btnPrint = document.getElementById('btnPrint');
@@ -5914,6 +5928,7 @@ class ShipCropApp {
 
     // 8. Main Actions: Download, Print, New PDF
     if (this.btnDownload) this.btnDownload.addEventListener('click', () => this.downloadCroppedPDF());
+    if (this.btnOneByOne) this.btnOneByOne.addEventListener('click', () => this.downloadOneByOnePDF());
     if (this.btnDownloadInvoice) this.btnDownloadInvoice.addEventListener('click', () => this.downloadInvoicePDF());
     if (this.btnDownloadInvoiceRetention) this.btnDownloadInvoiceRetention.addEventListener('click', () => this.downloadInvoicePDF());
     if (this.btnPrint) this.btnPrint.addEventListener('click', () => this.printCroppedLabel());
@@ -8380,6 +8395,54 @@ class ShipCropApp {
       alert('Error creating invoice PDF: ' + err.message);
     } finally {
       btns.forEach(b => { b.disabled = false; });
+    }
+  }
+
+  // One by One (Sayyan, 2027-01-01): ek page par ek label,
+  // 100 x 150 mm thermal size. Normal download se alag option hai;
+  // workspace clear nahi hota, taaki normal download bhi ho sake.
+  async downloadOneByOnePDF() {
+    const btn = this.btnOneByOne;
+    const originalHtml = btn ? btn.innerHTML : '';
+    try {
+      if (!this.pagesData || this.pagesData.length === 0) {
+        throw new Error('No labels available. Please upload your shipping label PDF first.');
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner-small"></span> One by One...`;
+      }
+      const progressCb = (cur, total) => {
+        if (btn) btn.innerHTML = `<span class="spinner-small"></span> ${cur}/${total}`;
+      };
+      const bytes = await pdfEngine.cropAndMergeLossless(this.pagesData, progressCb, { oneByOne: true });
+      const curPlat = this.pagesData[0]?.platform?.name || 'Labels';
+      const cleanPlat = curPlat.replace(/[^a-zA-Z0-9]/g, '_');
+      const outFilename = `ShipCrop_${cleanPlat}_OneByOne_Labels.pdf`;
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = outFilename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      try {
+        if (window.sidePanel && typeof window.sidePanel.addGeneratedFile === 'function') {
+          window.sidePanel.addGeneratedFile({ name: outFilename, size: blob.size, count: this.pagesData.length, blob, url });
+        }
+      } catch (e) {}
+      if (window.ShipCropAnimations && typeof window.ShipCropAnimations.showDownloadSuccess === 'function') {
+        window.ShipCropAnimations.showDownloadSuccess();
+      }
+    } catch (err) {
+      alert('Error creating One by One PDF: ' + err.message);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
     }
   }
 
