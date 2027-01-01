@@ -917,3 +917,50 @@ a[href="tracking.html"].mega-item,
 .mobile-menu-item[href="tracking.html"] {
   display: flex !important;
 }
+
+/* Header glitch fix (Sayyan 2027-01-01): mobile par Desktop Mode ON karne
+   se viewport 769-1023px ho jata hai. Wahan style.css ka purana tablet
+   rule (.nav-links column, .nav-container top:64 glass box) aur desktop
+   nav dono lag rahe the — links vertical stack hokar title ke upar
+   glitch jaise chipke dikh rahe the. Ab is width par bhi proper ek
+   line wala desktop nav, compact size mein. */
+@media (min-width: 769px) {
+  .site-header .container,
+  .site-header .header-inner { height: 56px !important; }
+  .site-header .nav-container { height: 56px !important; }
+}
+@media (min-width: 769px) and (max-width: 1023px) {
+  .site-header .container,
+  .site-header .header-inner { padding: 0 16px !important; }
+  .site-header .brand-link { width: auto !important; }
+  .site-header .header-desktop-actions { width: auto !important; }
+  .site-header .nav-container {
+    top: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    max-height: none !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+  .site-header .nav-links {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 2px !important;
+    width: max-content !important;
+  }
+  .site-header .nav-links li { width: auto !important; }
+  .site-header .nav-links > li > a {
+    width: auto !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 0 9px !important;
+    font-size: 12.5px !important;
+  }
+}
+@media (min-width: 769px) and (max-width: 860px) {
+  .site-header .brand-tagline { display: none !important; }
+}
