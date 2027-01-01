@@ -68,7 +68,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20270101_meeshoonly">
+  <link rel="stylesheet" href="css/style.css?v=20270101_revert1">
   <link rel="stylesheet" href="css/side-panel.css?v=20261209_panel4">
   <link rel="stylesheet" href="css/landing-animations.css?v=20261127_v3.0.0">
   <link rel="stylesheet" href="css/mobile-auth.css?v=20261127_v3.0.0">
@@ -246,7 +246,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="stylesheet" href="css/support-chat.css?v=20261228_replyfix1">
   <link rel="stylesheet" href="css/apple-compact.css?v=20261215_demo1">
 </head>
-<body data-locked-platform="meesho">
+<body>
   <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9V69SM"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -783,17 +783,89 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="ecommerce-hub-section" id="ecommerceSection">
     <div class="container">
       <div class="ecommerce-hub-header">
-        <span class="hub-pill">Meesho Only</span>
-        <h2 class="hub-title">Meesho Label Cropper</h2>
-        <p class="hub-desc">This page is set for Meesho labels only.</p>
+        <span class="hub-pill">Marketplaces</span>
+        <h2 class="hub-title">Choose Marketplace</h2>
+        <p class="hub-desc">Select a marketplace to format labels for 4×6 thermal printing.</p>
       </div>
 
       <div class="ecommerce-cards-grid" id="platformCardsGroup">
+        <!-- Amazon Card -->
+        <div class="ecommerce-card" data-platform="amazon" id="cardAmazon" role="button" tabindex="0" aria-label="Select Amazon and open label cropper">
+          <div class="ecom-card-top">
+            <div class="ecom-logo-badge ecom-az">
+              <img src="assets/amazon-logo.svg" alt="Amazon Shipping Label Cropper" width="48" height="48" class="ecom-logo-img">
+            </div>
+            <div class="ecom-top-badge-wrap">
+              <span class="ecom-status-tag">100 × 150 mm</span>
+            </div>
+          </div>
+          <div class="ecom-card-body">
+            <h3 class="ecom-name">Amazon</h3>
+            <div class="ecom-rule-wrap">
+              <span class="ecom-rule-tag">Invoice Cut</span>
+            </div>
+            <p class="ecom-desc">4×6 thermal labels for Easy Ship and ATS orders.</p>
+          </div>
+          <div class="ecom-card-footer">
+            <span class="btn-ecom-action">
+              <span>Open Cropper</span>
+              <span class="ecom-action-arrow">&rarr;</span>
+            </span>
+          </div>
+        </div>
 
+        <!-- Flipkart Card -->
+        <div class="ecommerce-card active" data-platform="flipkart" id="cardFlipkart" role="button" tabindex="0" aria-label="Select Flipkart and open label cropper">
+          <div class="ecom-card-top">
+            <div class="ecom-logo-badge ecom-fk">
+              <img src="assets/flipkart-logo.svg" alt="Flipkart Shipping Label Cropper" width="48" height="48" class="ecom-logo-img">
+            </div>
+            <div class="ecom-top-badge-wrap">
+              <span class="ecom-status-tag">75 × 125 mm</span>
+            </div>
+          </div>
+          <div class="ecom-card-body">
+            <h3 class="ecom-name">Flipkart</h3>
+            <div class="ecom-rule-wrap">
+              <span class="ecom-rule-tag">Tax Invoice Cut</span>
+            </div>
+            <p class="ecom-desc">Ekart and courier labels separated from invoice.</p>
+          </div>
+          <div class="ecom-card-footer">
+            <span class="btn-ecom-action">
+              <span>Active Platform</span>
+              <span class="ecom-action-arrow">✓</span>
+            </span>
+          </div>
+        </div>
 
+        <!-- Healthmug Card -->
+        <div class="ecommerce-card" data-platform="healthmug" id="cardHealthmug" role="button" tabindex="0" aria-label="Select Healthmug and open label cropper">
+          <div class="ecom-card-top">
+            <div class="ecom-logo-badge ecom-hm">
+              <img src="assets/healthmug-logo.png" alt="Healthmug Shipping Label Cropper" width="48" height="48" class="ecom-logo-img">
+            </div>
+            <div class="ecom-top-badge-wrap">
+              <span class="ecom-status-tag">115 × 163 mm</span>
+            </div>
+          </div>
+          <div class="ecom-card-body">
+            <h3 class="ecom-name">Healthmug</h3>
+            <div class="ecom-rule-wrap">
+              <span class="ecom-rule-tag">Smart Auto-Crop</span>
+            </div>
+            <p class="ecom-desc">Dispatch labels with barcodes and routing codes.</p>
+          </div>
+          <div class="ecom-card-footer">
+            <span class="btn-ecom-action">
+              <span>Open Cropper</span>
+              <span class="ecom-action-arrow">&rarr;</span>
+            </span>
+          </div>
+        </div>
 
         <!-- Meesho Card -->
-        <div class="ecommerce-card active" data-platform="meesho" id="cardMeesho" role="button" tabindex="0" aria-label="Select Meesho and open label cropper">
+        <div class="ecommerce-card" data-platform="meesho" id="cardMeesho" role="button" tabindex="0" aria-label="Select Meesho and open label cropper">
           <div class="ecom-card-top">
             <div class="ecom-logo-badge ecom-ms">
               <img src="assets/meesho-logo.png" alt="Meesho Shipping Label Cropper" width="48" height="48" class="ecom-logo-img">
@@ -811,8 +883,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="ecom-card-footer">
             <span class="btn-ecom-action">
-              <span>Active Platform</span>
-              <span class="ecom-action-arrow">✓</span>
+              <span>Open Cropper</span>
+              <span class="ecom-action-arrow">&rarr;</span>
             </span>
           </div>
         </div>
@@ -830,7 +902,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <!-- Step 1: Quick Platform Switch Tabs -->
         <div class="platform-tab-buttons" id="platformTabButtons">
-          <button type="button" class="btn-plat-tab active" data-platform="meesho" id="tabPlatMeesho">
+          <button type="button" class="btn-plat-tab" data-platform="amazon" id="tabPlatAmazon">
+            <span class="plat-tag">Amazon</span>
+            <span class="plat-desc">Easy Ship & ATS</span>
+          </button>
+          <button type="button" class="btn-plat-tab" data-platform="flipkart" id="tabPlatFlipkart">
+            <span class="plat-tag">Flipkart</span>
+            <span class="plat-desc">Ekart & couriers</span>
+          </button>
+          <button type="button" class="btn-plat-tab" data-platform="healthmug" id="tabPlatHealthmug">
+            <span class="plat-tag">Healthmug</span>
+            <span class="plat-desc">Dispatch slips</span>
+          </button>
+          <button type="button" class="btn-plat-tab" data-platform="meesho" id="tabPlatMeesho" class="btn-plat-tab active">
             <span class="plat-tag">Meesho</span>
             <span class="plat-desc">Cutoff line</span>
           </button>
@@ -934,11 +1018,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="uncertain-header">
               
               <div>
-                <strong>Meesho label not identified automatically.</strong>
-                <div style="font-size:13px; color:var(--navy-700);">Use the Meesho layout to format your label:</div>
+                <strong>Marketplace not identified automatically.</strong>
+                <div style="font-size:13px; color:var(--navy-700);">Choose a marketplace layout to format your label:</div>
               </div>
             </div>
             <div class="uncertain-btn-group">
+              <button type="button" class="btn-platform-choice" data-platform="amazon">Amazon</button>
+              <button type="button" class="btn-platform-choice" data-platform="flipkart">Flipkart</button>
+              <button type="button" class="btn-platform-choice" data-platform="healthmug">Healthmug</button>
               <button type="button" class="btn-platform-choice" data-platform="meesho">Meesho</button>
             </div>
           </div>
@@ -946,8 +1033,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <!-- Toolbar with Metadata -->
           <div class="preview-toolbar">
             <div class="preview-info-group">
-              <span id="badgePlatform" class="platform-badge">Meesho</span>
-              <span id="badgeCourierSummary" class="badge-courier">Meesho Courier</span>
+              <span id="badgePlatform" class="platform-badge">Flipkart</span>
+              <span id="badgeCourierSummary" class="badge-courier badge-courier-ekart">Ekart Logistics</span>
               <span id="badgeFilteredCourier" class="badge-filter-notice hidden" style="display:none;"></span>
               <span id="previewPageCount" style="font-size:13px; font-weight:600; color:var(--navy-800);">1 Page</span>
               <span id="previewOriginalSize" style="font-size:12px; color:var(--gray-500); border-left:1px solid var(--gray-300); padding-left:10px;">A4 (210×297mm)</span>
@@ -999,6 +1086,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div id="adjustControls" class="adjust-presets-bar hidden">
             <div class="adjust-presets-group">
               <span style="font-size: 12px; font-weight: 600; color: #475569;">Crop Presets:</span>
+              <button id="btnPresetAmazon" class="preset-btn">Amazon</button>
+              <button id="btnPresetFlipkart" class="preset-btn">Flipkart</button>
+              <button id="btnPresetHealthmug" class="preset-btn">Healthmug</button>
               <button id="btnPresetMeesho" class="preset-btn">Meesho</button>
               <button id="btnPresetRotate" class="preset-btn">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
@@ -1157,7 +1247,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="setting-item" id="panelDefaultPresetWrap" style="display: none !important;">
                 <label class="setting-label" for="panelDefaultPreset">Default Shipping Preset</label>
                 <select id="panelDefaultPreset" class="panel-select">
-                  <option value="meesho" selected>Meesho Label (Crop &amp; Rotate)</option>
+                  <option value="auto" selected>Auto-Detect Marketplace</option>
+                  <option value="amazon">Amazon Shipping (4×6 Thermal)</option>
+                  <option value="flipkart">Flipkart Standard (4×6 + Invoice Cut)</option>
+                  <option value="meesho">Meesho Label (Crop &amp; Rotate)</option>
+                  <option value="healthmug">Healthmug Medicine Label</option>
+                  <option value="custom">Custom Dimensions</option>
                 </select>
               </div>
 
@@ -1167,6 +1262,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <select id="panelSettingSize" class="panel-select">
                   <option value="auto" selected>Auto-Fit (Meesho Standard)</option>
                   <option value="4x6">4×6" Thermal (100×150 mm)</option>
+                  <option value="3x5">3×5" Thermal (75×125 mm Flipkart)</option>
+                  <option value="115x163">115×163 mm (Healthmug Standard)</option>
                   <option value="a4">A4 Full Sheet</option>
                   <option value="4x4">4×4" Square Label</option>
                 </select>
@@ -1191,6 +1288,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <option value="delhivery">Delhivery Only</option>
                   <option value="shadowfax">Shadowfax Only</option>
                   <option value="xpressbees">XpressBees Only</option>
+                  <option value="ekart">Ekart Logistics Only</option>
+                  <option value="amazon">Amazon Shipping Only</option>
                   <option value="dtdc">DTDC Only</option>
                   <option value="bluedart">Blue Dart Only</option>
                   <option value="valmo">Valmo Only</option>
@@ -1235,15 +1334,57 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="setting-item" style="margin-top: 16px;">
                 <label class="setting-label">Invoice — Optional</label>
                 <div class="setting-switches-list">
+                  <label class="panel-switch-row" for="panelSwitchInvoiceAmazon">
+                    <span class="switch-text">Amazon Invoice</span>
+                    <input type="checkbox" id="panelSwitchInvoiceAmazon" class="panel-switch-input">
+                    <span class="panel-switch-slider"></span>
+                  </label>
+                  <label class="panel-switch-row" for="panelSwitchInvoiceFlipkart">
+                    <span class="switch-text">Flipkart Invoice</span>
+                    <input type="checkbox" id="panelSwitchInvoiceFlipkart" class="panel-switch-input">
+                    <span class="panel-switch-slider"></span>
+                  </label>
+                  <label class="panel-switch-row" for="panelSwitchInvoiceHealthmug">
+                    <span class="switch-text">Healthmug Invoice</span>
+                    <input type="checkbox" id="panelSwitchInvoiceHealthmug" class="panel-switch-input">
+                    <span class="panel-switch-slider"></span>
+                  </label>
                   <label class="panel-switch-row" for="panelSwitchInvoiceMeesho">
                     <span class="switch-text">Meesho Invoice</span>
                     <input type="checkbox" id="panelSwitchInvoiceMeesho" class="panel-switch-input">
+                    <span class="panel-switch-slider"></span>
+                  </label>
+                  <label class="panel-switch-row" for="panelSwitchInvoiceMulti">
+                    <span class="switch-text">Multi-Platform Invoice</span>
+                    <input type="checkbox" id="panelSwitchInvoiceMulti" class="panel-switch-input">
                     <span class="panel-switch-slider"></span>
                   </label>
                 </div>
                 <p style="font-size: 11.5px; line-height: 1.5; color: #64748b; margin: 8px 0 0;">ON: after processing, a separate &ldquo;Download Invoice&rdquo; button appears — invoices download as their own PDF (full invoice pages, or the invoice part below the label). OFF: shipping label only.</p>
               </div>
 
+                            <!-- Healthmug Label Format + SKU (Ship, TASK 2, 2026-12-09) -->
+              <div class="setting-item" style="margin-top: 16px;">
+                <label class="setting-label">Healthmug — Label Format</label>
+                <div class="panel-format-options">
+                  <label class="panel-format-option" for="panelFormatHmFull">
+                    <input type="radio" name="panelHealthmugFormat" id="panelFormatHmFull" value="full" checked>
+                    <span>Original Full Border Label — 115 × 163 mm</span>
+                  </label>
+                  <label class="panel-format-option" for="panelFormatHmSmall">
+                    <input type="radio" name="panelHealthmugFormat" id="panelFormatHmSmall" value="small">
+                    <span>Small Cropped Label — border only</span>
+                  </label>
+                </div>
+                <div class="setting-switches-list" style="margin-top: 10px;">
+                  <label class="panel-switch-row" for="panelSwitchHealthmugSku">
+                    <span class="switch-text">SKU on Small Label</span>
+                    <input type="checkbox" id="panelSwitchHealthmugSku" class="panel-switch-input" checked>
+                    <span class="panel-switch-slider"></span>
+                  </label>
+                </div>
+                <p style="font-size: 11.5px; line-height: 1.5; color: #64748b; margin: 8px 0 0;">Small format: the label is cropped to its dotted border only. With SKU ON, the SKU + quantity print in the blank space beside the Order ID. Applies to Healthmug labels only.</p>
+              </div>
 
               <!-- Interface Language -->
               <div class="setting-item" id="panelSettingLanguageWrap" style="display: none !important;">
@@ -1651,12 +1792,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="section-platforms" id="platforms">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Supported Marketplace</h2>
-        <p class="section-desc">Pre-configured crop dimensions for Meesho labels.</p>
+        <h2 class="section-title">Supported Marketplaces</h2>
+        <p class="section-desc">Pre-configured crop dimensions for popular platforms.</p>
       </div>
 
       <div class="platforms-grid">
+        <div class="platform-card">
+          <div>
+            <h3 class="plat-title">Flipkart</h3>
+            <p class="plat-desc">Separates the top Ekart shipping label from the lower invoice on A4 sheets.</p>
+          </div>
+          <span class="plat-badge">Top Half / 4×6</span>
+        </div>
 
+        <div class="platform-card">
+          <div>
+            <h3 class="plat-title">Amazon</h3>
+            <p class="plat-desc">Formats Easy Ship and ATS labels to standard 4×6 inch thermal size.</p>
+          </div>
+          <span class="plat-badge">4×6 Thermal</span>
+        </div>
 
         <div class="platform-card">
           <div>
@@ -1666,6 +1821,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="plat-badge">Cutoff Line Split</span>
         </div>
 
+        <div class="platform-card">
+          <div>
+            <h3 class="plat-title">Healthmug</h3>
+            <p class="plat-desc">Trims dispatch labels with barcodes and addresses for standard rolls.</p>
+          </div>
+          <span class="plat-badge">Thermal Ready</span>
+        </div>
       </div>
     </div>
   </section>
@@ -2032,7 +2194,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Application Modules -->
   <script src="js/tool-lock.js?v=20261127_v3.0.0"></script>
   <script src="js/nav-dropdown.js?v=20261127_v3.0.0"></script>
-  <script src="js/app.js?v=20270101_meeshoonly"></script>
+  <script src="js/app.js?v=20270101_revert1"></script>
   <script src="js/side-panel.js?v=20261209_panel4"></script>
   <script src="js/landing-animations.js?v=20261127_v3.0.0"></script>
   <script src="js/smart-pdf-animation.js?v=20261127_v3.0.0"></script>
@@ -2085,8 +2247,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
       }
 
-      // 3. Active Marketplaces (dedicated Meesho page stays Meesho-only)
-      if (!document.body.dataset.lockedPlatform && settings.activeMarketplaces) {
+      // 3. Active Marketplaces
+      if (settings.activeMarketplaces) {
         const platforms = ['amazon', 'flipkart', 'healthmug', 'meesho'];
         platforms.forEach(plat => {
           const cap = plat.charAt(0).toUpperCase() + plat.slice(1);
@@ -2099,7 +2261,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
 
       // 4. Default Marketplace selection
-      if (!document.body.dataset.lockedPlatform && settings.defaultMarketplace && !window._userChangedMarketplace) {
+      if (settings.defaultMarketplace && !window._userChangedMarketplace) {
         const defaultPlat = settings.defaultMarketplace.toLowerCase();
         const cap = defaultPlat.charAt(0).toUpperCase() + defaultPlat.slice(1);
         const tab = document.getElementById('tabPlat' + cap);
