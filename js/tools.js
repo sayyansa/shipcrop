@@ -178,7 +178,7 @@ window.updateShipCropRing = function (ringId, pctId, pct) {
       };
 
       this.toolTitles = {
-        orderflow: 'OrderFlow - Courier & Order Organizer',
+        orderflow: 'ShipSort - Courier & Order Organizer',
         crop: 'Crop PDF - Thermal 4×6 Cropper',
         merge: 'Merge PDF Files',
         split: 'Split PDF Pages',

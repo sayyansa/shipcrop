@@ -930,7 +930,7 @@ function renderDashboardStats(stats) {
       <div class="sc-stat-info">
         <div class="sc-stat-value">${tools}</div>
         <div class="sc-stat-label">Active PDF Tools</div>
-        <div class="sc-stat-trend up" style="font-size:11px;">Merge, Split, OrderFlow...</div>
+        <div class="sc-stat-trend up" style="font-size:11px;">Merge, Split, ShipSort...</div>
       </div>
     </div>
     <div class="sc-stat-card">

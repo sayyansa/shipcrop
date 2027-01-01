@@ -48,7 +48,7 @@
 
     const mobHome = document.getElementById('mobMenuItemHome');
     const mobTools = document.getElementById('mobMenuItemTools') || document.getElementById('mobBtnToolsAccordion');
-    const mobOF = document.getElementById('mobMenuItemOrderFlow');
+    const mobOF = document.getElementById('mobMenuItemShipSort');
     const mobTrack = document.getElementById('mobMenuItemTracking');
     const mobShip = document.getElementById('mobMenuItemShippingLabels');
     const mobContact = document.getElementById('mobMenuItemContact');

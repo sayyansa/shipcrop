@@ -57,9 +57,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "ShipCrop PDF Tools Suite",
-    "url": "https://shipcrop.com/tools",
-    "description": "Comprehensive, private in-browser PDF suite for e-commerce sellers: Merge, Split, Compress, Crop, Remove Pages, PDF to Image, Image to PDF, and OrderFlow.",
+    "name": "ShipCrop Merge PDF",
+    "url": "https://shipcrop.com/merge-pdf",
+    "description": "Merge multiple PDF files into one online free, privately in your browser.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "All",
     "offers": {
@@ -68,7 +68,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "priceCurrency": "INR"
     },
     "featureList": [
-      "OrderFlow PDF Organizer",
+      "ShipSort PDF Organizer",
       "Merge PDF Files",
       "Split PDF Pages",
       "Crop PDF Labels",
@@ -88,7 +88,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   
   <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=20270101_clickfix">
+  <link rel="stylesheet" href="css/style.css?v=20270101_shipsort1">
   <link rel="stylesheet" href="css/tools.css?v=20261209_multi8">
   
   <!-- Vendor Libraries -->
@@ -252,7 +252,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                       </div>
                       <div class="mega-info">
                         <div class="mega-item-name-wrap">
-                          <span class="mega-item-name">OrderFlow</span>
+                          <span class="mega-item-name">ShipSort</span>
                           <span class="mega-badge-tag tag-new">Auto</span>
                         </div>
                         <span class="mega-item-desc">Group orders &amp; invoices by courier</span>
@@ -275,7 +275,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="mega-group" data-group="organize">
                   <div class="mega-group-title">Organize &amp; Edit</div>
                   <div class="mega-group-grid">
-                    <a href="tools.html?tool=merge" class="mega-item" data-tool-id="merge" data-keywords="merge combine join unite append pdf documents multiple">
+                    <a href="merge-pdf.html" class="mega-item" data-tool-id="merge" data-keywords="merge combine join unite append pdf documents multiple">
                       <div class="mega-icon-box" style="background: #F0FDF4; color: #16A34A;">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
                       </div>
@@ -285,7 +285,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                       </div>
                     </a>
 
-                    <a href="tools.html?tool=split" class="mega-item" data-tool-id="split" data-keywords="split extract separate cut divide break pdf pages ranges">
+                    <a href="split-pdf.html" class="mega-item" data-tool-id="split" data-keywords="split extract separate cut divide break pdf pages ranges">
                       <div class="mega-icon-box" style="background: #FFFBEB; color: #D97706;">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
                       </div>
@@ -294,7 +294,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <span class="mega-item-desc">Separate pages or extract ranges</span>
                       </div>
                     </a>
-                    <a href="tools.html?tool=compress" class="mega-item" data-tool-id="compress" data-keywords="compress reduce size shrink smaller pdf file whatsapp email optimize">
+                    <a href="compress-pdf.html" class="mega-item" data-tool-id="compress" data-keywords="compress reduce size shrink smaller pdf file whatsapp email optimize">
                       <div class="mega-icon-box" style="background: #ECFEFF; color: #0E7490;">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                       </div>
@@ -304,7 +304,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                       </div>
                     </a>
 
-                    <a href="tools.html?tool=remove" class="mega-item" data-tool-id="remove" data-keywords="remove delete erase cut unwanted pages from pdf document">
+                    <a href="remove-pdf-pages.html" class="mega-item" data-tool-id="remove" data-keywords="remove delete erase cut unwanted pages from pdf document">
                       <div class="mega-icon-box" style="background: #FEF2F2; color: #DC2626;">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                       </div>
@@ -320,7 +320,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="mega-group" data-group="convert">
                   <div class="mega-group-title">Convert &amp; Export</div>
                   <div class="mega-group-grid">
-                    <a href="tools.html?tool=pdf2img" class="mega-item" data-tool-id="pdf2img" data-keywords="pdf to image jpg png export convert high res pictures">
+                    <a href="pdf-to-image.html" class="mega-item" data-tool-id="pdf2img" data-keywords="pdf to image jpg png export convert high res pictures">
                       <div class="mega-icon-box" style="background: #F5F3FF; color: #7C3AED;">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
                       </div>
@@ -330,7 +330,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                       </div>
                     </a>
 
-                    <a href="tools.html?tool=img2pdf" class="mega-item" data-tool-id="img2pdf" data-keywords="image to pdf photos pictures convert jpg png to single document">
+                    <a href="image-to-pdf.html" class="mega-item" data-tool-id="img2pdf" data-keywords="image to pdf photos pictures convert jpg png to single document">
                       <div class="mega-icon-box" style="background: #EEF2FF; color: #4F46E5;">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><circle cx="10" cy="13" r="2"></circle><path d="m20 17-1.09-1.09a2 2 0 0 0-2.82 0L10 22"></path></svg>
                       </div>
@@ -353,7 +353,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
           </li>
           <li><a href="index.html#ecommerceSection" class="nav-ecommerce-highlight">Shipping Labels</a></li>
-          <li><a href="orderflow.html">OrderFlow</a></li>
+          <li><a href="orderflow.html">ShipSort</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
 
@@ -378,12 +378,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <svg class="mobile-menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </a>
 
-            <a href="orderflow.html" class="mobile-menu-item" id="mobMenuItemOrderFlow">
+            <a href="orderflow.html" class="mobile-menu-item" id="mobMenuItemShipSort">
               <div class="mobile-menu-icon" style="background: #F0FDF4; color: #16A34A;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16.5 9.4 7.55 4.24"></polyline><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
               </div>
               <div class="mobile-menu-text">
-                <span class="mobile-menu-title">OrderFlow</span>
+                <span class="mobile-menu-title">ShipSort</span>
                 <span class="mobile-menu-desc">Group orders &amp; invoices by courier</span>
               </div>
               <svg class="mobile-menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -501,7 +501,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="tool-title-group">
           <div class="tool-icon-large" style="background: #EFF6FF; color: #2563EB;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.55" y2="4.24"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></div>
           <div class="tool-title-text">
-            <h2>OrderFlow - Courier &amp; Order Organizer</h2>
+            <h2>ShipSort - Courier &amp; Order Organizer</h2>
             <p>Organize shipping label and invoice orders by courier without modifying original files.</p>
           </div>
         </div>
@@ -521,7 +521,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </p>
         <a href="orderflow.html" class="btn-action-primary of-launcher-cta">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          Open OrderFlow Workspace
+          Open ShipSort Workspace
         </a>
       </div>
     </section>
@@ -2165,7 +2165,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <h4 class="footer-col-title">Navigation</h4>
             <ul class="footer-nav">
               <li><a href="index.html">Cropper Tool</a></li>
-              <li><a href="orderflow.html">OrderFlow Organizer</a></li>
+              <li><a href="orderflow.html">ShipSort Organizer</a></li>
               <li><a href="tools.html">PDF Tools</a></li>
               <li><a href="guides.html">Seller Guides</a></li>
               <li><a href="about.html">About ShipCrop</a></li>
@@ -2311,14 +2311,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </svg>
       <span>Tools</span>
     </a>
-    <a href="orderflow.html" class="mobile-nav-item" id="mobNavOrderflow" aria-label="OrderFlow">
+    <a href="orderflow.html" class="mobile-nav-item" id="mobNavOrderflow" aria-label="ShipSort">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="8" y="2" width="8" height="4" rx="1"></rect>
         <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
         <path d="M9 12h6"></path>
         <path d="M9 16h4"></path>
       </svg>
-      <span>OrderFlow</span>
+      <span>ShipSort</span>
     </a>
     <button type="button" class="mobile-nav-item" id="mobNavProfile" aria-label="Profile">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">

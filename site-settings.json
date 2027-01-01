@@ -2,7 +2,7 @@
   "siteTitle": "ShipCrop",
   "siteTagline": "Shipping Label Cropper",
   "heroHeading": "Shipping Labels Made Simple",
-  "heroSubtitle": "Crop Amazon, Flipkart, Meesho and Healthmug shipping labels to 4×6 thermal size — free, in your browser. Your files never leave your computer.",
+  "heroSubtitle": "Crop Amazon, Flipkart, Meesho and Healthmug shipping labels to 4\u00d76 thermal size \u2014 free, in your browser. Your files never leave your computer.",
   "announcement": {
     "enabled": false,
     "message": "Welcome to ShipCrop 2026",
@@ -10,7 +10,6 @@
   },
   "toolLock": {
     "enabled": false,
-    "password": "2026",
     "unlockedTools": [
       "orderflow"
     ]

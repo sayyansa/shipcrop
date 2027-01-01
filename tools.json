@@ -1,7 +1,7 @@
 [
   {
     "id": "orderflow",
-    "name": "OrderFlow",
+    "name": "ShipSort",
     "badge": "OF",
     "badgeBg": "#EFF6FF",
     "badgeColor": "#2563EB",
