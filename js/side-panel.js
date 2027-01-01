@@ -15,6 +15,7 @@ class ShipCropSidePanel {
 
     this.initDOM();
     this.bindEvents();
+    this.initSavedPill();
     this.restoreState();
     this.initMobileChipsAndNav();
     this.startAutoCleanupTimer();
@@ -527,6 +528,29 @@ class ShipCropSidePanel {
     if (!this.sectionActivity) return;
     const isCollapsed = this.sectionActivity.classList.toggle('is-collapsed');
     localStorage.setItem('shipcrop_activity_collapsed', isCollapsed ? 'true' : 'false');
+    if (this.btnToggleActivity) {
+      this.btnToggleActivity.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+    }
+  }
+
+  // "Saved" pill (Sayyan, 2027-01-01): koi bhi setting badle to header
+  // mein chhota sa Saved dikhta hai, taaki pata chale setting save ho gayi.
+  initSavedPill() {
+    if (!this.panel) return;
+    const actions = this.panel.querySelector('.panel-header-actions');
+    if (!actions || actions.querySelector('.panel-saved-pill')) return;
+    const pill = document.createElement('span');
+    pill.className = 'panel-saved-pill';
+    pill.setAttribute('aria-live', 'polite');
+    pill.textContent = '✓ Saved';
+    actions.insertBefore(pill, actions.firstChild);
+    let hideTimer = null;
+    this.panel.addEventListener('change', (e) => {
+      if (!e.target.matches('input[type="checkbox"], input[type="radio"], select')) return;
+      pill.classList.add('is-visible');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => pill.classList.remove('is-visible'), 1600);
+    });
   }
 
   clearAllActivity() {

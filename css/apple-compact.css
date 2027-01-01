@@ -330,40 +330,284 @@ h1, h2, h3, h4 {
   font-size: 11.5px !important;
 }
 
-/* ---------- 8. Settings & Activity Panel (compact) ---------- */
-.side-panel {
+/* ---------- 8. Settings & Activity Panel (professional, comfortable) ---------- */
+/* Sayyan, 2027-01-01: panel properly improve — functional + professional.
+   Sirf design/size; koi setting, ID ya logic nahi badla. */
+.shipcrop-side-panel {
+  border-radius: 16px;
+}
+.shipcrop-side-panel .panel-header {
+  padding: 14px 16px;
+  gap: 10px;
+}
+.shipcrop-side-panel .panel-icon-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  border: none;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+}
+.shipcrop-side-panel .panel-title {
+  font-size: 16px !important;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.shipcrop-side-panel .panel-subtitle {
+  font-size: 12px !important;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shipcrop-side-panel .panel-body {
+  padding: 14px 14px 20px;
+  gap: 14px;
+  background: #f6f9fd;
+}
+.shipcrop-side-panel .panel-section {
+  padding: 14px !important;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.shipcrop-side-panel .panel-section-header-static {
+  padding: 0 0 10px;
+  margin-bottom: 2px;
+}
+.shipcrop-side-panel .section-header-title {
+  font-size: 14.5px !important;
+  font-weight: 700;
+  gap: 8px;
+}
+.shipcrop-side-panel .panel-section-content {
+  gap: 14px;
+}
+.shipcrop-side-panel .panel-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: -6px;
+}
+.shipcrop-side-panel .setting-label {
+  font-size: 13.5px !important;
+  font-weight: 700;
+  color: #1e293b;
+}
+.shipcrop-side-panel .panel-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #64748b;
+  margin: 8px 0 0;
+}
+.shipcrop-side-panel .setting-switches-list {
+  background: #f8fafc;
+  border: 1px solid #e8eef6;
+  border-radius: 12px;
+  padding: 2px 14px;
+}
+.shipcrop-side-panel .panel-switch-row {
+  padding: 10px 0 !important;
+  min-height: 44px;
+  gap: 14px;
+  border-bottom: 1px solid #edf2f7;
+  border-radius: 6px;
+}
+.shipcrop-side-panel .panel-switch-row:active .switch-text {
+  color: #2563eb;
+}
+.shipcrop-side-panel .switch-text {
+  font-size: 13.5px !important;
+  font-weight: 550;
+  line-height: 1.35;
+}
+.shipcrop-side-panel .panel-switch-slider {
+  width: 44px;
+  height: 26px;
+}
+.shipcrop-side-panel .panel-switch-slider::before {
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+}
+.shipcrop-side-panel .panel-switch-input:checked + .panel-switch-slider::before {
+  transform: translateX(18px);
+}
+.shipcrop-side-panel .panel-format-option {
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  min-height: 44px;
+}
+.shipcrop-side-panel .privacy-guarantee-card {
+  border-radius: 12px;
+  padding: 12px;
+  background: #eff6ff;
+  border-color: #dbeafe;
+}
+.shipcrop-side-panel .privacy-badge-body {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.shipcrop-side-panel .privacy-badge-body strong {
+  font-size: 13px;
+}
+/* Activity card */
+.shipcrop-side-panel .panel-section-activity {
+  padding: 0 !important;
+  overflow: hidden;
+}
+.shipcrop-side-panel .panel-activity-header {
+  padding: 12px 14px;
+  font-size: 13px !important;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+.shipcrop-side-panel .panel-activity-clear-btn {
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  min-height: 28px;
+}
+.shipcrop-side-panel .panel-activity-toggle-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+.shipcrop-side-panel .panel-activity-list {
+  padding: 12px 14px 14px;
+  gap: 8px;
+}
+.shipcrop-side-panel .panel-empty-state {
+  padding: 18px 10px 14px;
+}
+.shipcrop-side-panel .empty-title {
   font-size: 13.5px;
 }
-.panel-section {
-  padding: 12px 14px !important;
+.shipcrop-side-panel .empty-desc {
+  font-size: 12px;
+  line-height: 1.5;
 }
-.panel-section-header-static,
-.panel-activity-header {
-  font-size: 13px !important;
+.shipcrop-side-panel .activity-row-log,
+.shipcrop-side-panel .activity-card-file {
+  padding: 10px 12px !important;
+  border-radius: 11px !important;
 }
-.panel-switch-row {
-  padding: 7px 0 !important;
-  min-height: 36px;
+.shipcrop-side-panel .activity-file-title,
+.shipcrop-side-panel .activity-log-title {
+  font-size: 13px;
 }
-.panel-switch-label {
-  font-size: 13px !important;
+.shipcrop-side-panel .btn-activity-download,
+.shipcrop-side-panel .btn-activity-open {
+  height: 32px;
+  border-radius: 8px;
+  font-size: 12.5px;
 }
-.panel-radio-option {
-  padding: 7px 10px !important;
-  border-radius: 9px !important;
-  font-size: 13px !important;
+.shipcrop-side-panel .btn-activity-delete {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
 }
-.activity-row-log,
-.activity-card-file {
-  padding: 8px 10px !important;
-  border-radius: 9px !important;
+/* "Saved" pill — switch badalte hi header mein dikhta hai (side-panel.js) */
+.shipcrop-side-panel .panel-header {
+  position: relative;
 }
+.panel-saved-pill {
+  position: absolute;
+  right: 14px;
+  bottom: -13px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.18);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+  padding: 3px 9px;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.panel-saved-pill.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Floating trigger */
 #btnSidePanelFloat {
-  height: 38px !important;
-  padding: 0 14px !important;
-  font-size: 13px !important;
+  height: 42px !important;
+  padding: 0 16px !important;
+  font-size: 13.5px !important;
+  font-weight: 700;
   border-radius: 999px !important;
-  box-shadow: var(--sc-shadow-md) !important;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.5) !important;
+}
+#btnSidePanelFloat:active {
+  transform: scale(0.97);
+}
+#btnSidePanelFloat:focus-visible,
+.shipcrop-side-panel button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+/* Mobile drawer: comfortable, kuch kata nahi */
+@media (max-width: 1120px) {
+  .shipcrop-side-panel {
+    border-radius: 0;
+  }
+  .shipcrop-side-panel .panel-body {
+    padding: 12px 12px calc(64px + env(safe-area-inset-bottom, 20px) + 20px);
+    gap: 12px;
+  }
+  .shipcrop-side-panel .panel-section {
+    padding: 13px !important;
+  }
+  .shipcrop-side-panel .panel-switch-row {
+    min-height: 46px;
+  }
+}
+@media (max-width: 480px) {
+  .shipcrop-side-panel .panel-title {
+    font-size: 15.5px !important;
+  }
+  .shipcrop-side-panel .switch-text {
+    font-size: 13.5px !important;
+  }
+  .shipcrop-side-panel .panel-activity-list {
+    max-height: 260px;
+  }
+}
+/* Dark theme: naye card/group rang */
+[data-theme="dark"] .shipcrop-side-panel .panel-body {
+  background: #0b1220;
+}
+[data-theme="dark"] .shipcrop-side-panel .panel-section {
+  background: #111827;
+  border-color: #1f2937;
+}
+[data-theme="dark"] .shipcrop-side-panel .panel-group-label,
+[data-theme="dark"] .shipcrop-side-panel .panel-note {
+  color: #94a3b8;
+}
+[data-theme="dark"] .shipcrop-side-panel .setting-label {
+  color: #cbd5e1;
+}
+[data-theme="dark"] .shipcrop-side-panel .privacy-guarantee-card {
+  background: #0f1e33;
+  border-color: #1e3a5f;
 }
 
 /* ---------- 9. Forms & Inputs (app-style) ---------- */
