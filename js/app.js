@@ -3605,7 +3605,7 @@ class PDFEngine {
       return {
         pdfDoc,
         pageCount: pdfDoc.numPages,
-        rawBuffer: arrayBuffer.slice(0) // Return a fresh master clone
+        rawBuffer: arrayBuffer // no extra clone (large-batch memory)
       };
     } catch (err) {
       if (err.name === 'PasswordException') {
@@ -3757,11 +3757,16 @@ class PDFEngine {
 
     const copiedPagesByIndex = new Array(pagesList.length);
     for (const [srcDoc, entries] of srcDocEntries.entries()) {
-      const pageIndices = entries.map(e => e.pIdx);
-      const copiedList = await finalDoc.copyPages(srcDoc, pageIndices);
-      entries.forEach((entry, i) => {
-        copiedPagesByIndex[entry.listIndex] = copiedList[i];
-      });
+      // Chunked copy (100 pages at a time) so 500-600 order batches
+      // do not spike memory / freeze the tab.
+      for (let c = 0; c < entries.length; c += 100) {
+        const chunk = entries.slice(c, c + 100);
+        const copiedList = await finalDoc.copyPages(srcDoc, chunk.map(e => e.pIdx));
+        chunk.forEach((entry, i) => {
+          copiedPagesByIndex[entry.listIndex] = copiedList[i];
+        });
+        await new Promise(r => setTimeout(r, 0));
+      }
     }
 
     for (let idx = 0; idx < pagesList.length; idx++) {
@@ -6117,6 +6122,14 @@ class ShipCropApp {
     if (typeof pageData.canvasLoader === 'function') {
       try {
         pageData.canvas = await pageData.canvasLoader();
+        // Large batch: keep at most 12 full-size canvases in memory
+        // (each A4 canvas is ~6.5MB; 600 pages would be ~4GB and crash).
+        const withCanvas = (this.pagesData || []).filter(pg => pg.canvas && pg !== pageData);
+        while (withCanvas.length >= 12) {
+          const old = withCanvas.shift();
+          try { old.canvas.width = 0; old.canvas.height = 0; } catch (e) {}
+          old.canvas = null;
+        }
         return pageData.canvas;
       } catch (err) {
         console.warn('Canvas on-demand rendering notice:', err);
@@ -6128,7 +6141,9 @@ class ShipCropApp {
   scheduleBackgroundCanvasRendering() {
     if (this.bgRenderActive) return;
     this.bgRenderActive = true;
-    const pagesToRender = (this.pagesData || []).filter(p => !p.canvas && typeof p.canvasLoader === 'function');
+    // Large batch: background-render only the first 12 pages at full size;
+    // the rest render on demand when opened (thumbnails are low-res).
+    const pagesToRender = (this.pagesData || []).filter(p => !p.canvas && typeof p.canvasLoader === 'function').slice(0, 12);
     if (pagesToRender.length === 0) {
       this.bgRenderActive = false;
       return;
@@ -6473,8 +6488,8 @@ class ShipCropApp {
         if (this.fileInput) this.fileInput.value = '';
         return;
       }
-      if (f.size > 80 * 1024 * 1024) {
-        this.showError(`The file "${f.name}" exceeds the maximum allowed file size of 80MB.`);
+      if (f.size > 150 * 1024 * 1024) {
+        this.showError(`The file "${f.name}" exceeds the maximum allowed file size of 150MB.`);
         if (this.fileInput) this.fileInput.value = '';
         return;
       }
@@ -6526,12 +6541,11 @@ class ShipCropApp {
         if (this.progressFilesCount) this.progressFilesCount.textContent = `Files: ${fIdx + 1} / ${targetFiles.length}`;
 
         try {
-          const buffer = await file.arrayBuffer();
-          const rawBuffer = buffer.slice(0); // pristine clone
-          const docResult = await pdfEngine.loadDocument(rawBuffer.slice(0));
+          const rawBuffer = await file.arrayBuffer(); // single copy; loadDocument clones only for the worker
+          const docResult = await pdfEngine.loadDocument(rawBuffer);
 
           // Save file payload to IndexedDB for seamless refresh restoration (capped to protect quota on large batches)
-          if (window.ShipCropIDB && targetFiles.length <= 30 && totalBytes <= 40 * 1024 * 1024) {
+          if (window.ShipCropIDB && targetFiles.length <= 100 && totalBytes <= 150 * 1024 * 1024) {
             try {
               const db = await window.ShipCropIDB.openDB();
               const tx = db.transaction(window.ShipCropIDB.storeName, 'readwrite');
@@ -6543,7 +6557,7 @@ class ShipCropApp {
                 type: file.type || 'application/pdf',
                 size: file.size,
                 lastModified: file.lastModified,
-                buffer: rawBuffer.slice(0)
+                buffer: rawBuffer // IndexedDB structured-clones it
               });
             } catch (e) {
               console.warn('IDB store warning:', e);
@@ -6922,6 +6936,7 @@ class ShipCropApp {
             canvasLoader: async () => {
               return await pdfEngine.renderPageCanvas(docResult.pdfDoc, p, 1.8);
             },
+            thumbLoader: async () => pdfEngine.renderPageCanvas(docResult.pdfDoc, p, 0.35),
             textContent: pageMeta.textContent,
             viewport: pageMeta.viewport,
             originalWidth: pageMeta.originalWidth,
@@ -6983,6 +6998,7 @@ class ShipCropApp {
               rawBuffer: rawBuffer,
               canvas: canvas,
               canvasLoader: async () => pdfEngine.renderPageCanvas(docResult.pdfDoc, p, 1.8),
+              thumbLoader: async () => pdfEngine.renderPageCanvas(docResult.pdfDoc, p, 0.35),
               textContent: cachedMeta?.pMeta?.textContent,
               viewport: cachedMeta?.pMeta?.viewport,
               originalWidth: cachedMeta?.pMeta?.originalWidth,
@@ -7022,6 +7038,8 @@ class ShipCropApp {
           }
         }
         allPagesData.push(...filePages);
+        // Free PDF.js page caches for this file (large-batch memory)
+        try { pageMetas.forEach(pm => { try { pm.pMeta?.pdfPage?.cleanup(); } catch (e) {} }); } catch (e) {}
       }
 
       if (allPagesData.length === 0) {
@@ -7447,19 +7465,28 @@ class ShipCropApp {
     const imgs = this.batchThumbnails.querySelectorAll('.batch-thumb-item .thumb-img');
     if (!imgs.length) return;
     let idx = 0;
-    let missing = false;
-    const step = () => {
+    const step = async () => {
       const end = Math.min(this.pagesData.length, idx + 4);
       for (; idx < end; idx++) {
         const page = this.pagesData[idx];
         const img = imgs[idx];
-        if (!img) continue;
-        if (!page._thumbUrl) page._thumbUrl = this.makeThumbDataUrl(page);
-        if (page._thumbUrl) { img.src = page._thumbUrl; }
-        else missing = true;
+        if (!img || !page) continue;
+        if (!page._thumbUrl && page.canvas) page._thumbUrl = this.makeThumbDataUrl(page);
+        if (!page._thumbUrl && typeof page.thumbLoader === 'function') {
+          // Low-res thumbnail render, canvas released right away —
+          // full-size canvas is NOT kept for every page (large batch).
+          try {
+            const tc = await page.thumbLoader();
+            const keep = page.canvas;
+            page.canvas = tc;
+            page._thumbUrl = this.makeThumbDataUrl(page);
+            page.canvas = keep;
+            try { tc.width = 0; tc.height = 0; } catch (e) {}
+          } catch (e) {}
+        }
+        if (page._thumbUrl) img.src = page._thumbUrl;
       }
-      if (idx < this.pagesData.length) { setTimeout(step, 40); return; }
-      if (missing && !retry) setTimeout(() => this.fillBatchThumbs(true), 1500);
+      if (idx < this.pagesData.length) setTimeout(step, 30);
     };
     setTimeout(step, 50);
   }
