@@ -6950,3 +6950,33 @@ body[data-locked-platform] #platformTabButtons {
     display: none !important;
   }
 }
+
+/* Seller Essentials — affiliate sample section (Sayyan 2027-01-03).
+   White/blue theme, professional cards, dummy links for now. */
+.section-essentials{padding:56px 0 8px;scroll-margin-top:96px}
+.essentials-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9999px;padding:5px 12px;margin-bottom:12px}
+.essentials-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.essential-card{position:relative;display:flex;flex-direction:column;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:24px 20px;box-shadow:0 4px 18px rgba(15,23,42,.06);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.essential-card:hover{transform:translateY(-3px);border-color:#bfdbfe;box-shadow:0 12px 28px rgba(37,99,235,.13)}
+.essential-icon{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#2563eb;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.essential-tag{position:absolute;top:18px;right:16px;font-size:11px;font-weight:700;color:#1d4ed8;background:#eff6ff;border:1px solid #dbeafe;border-radius:9999px;padding:3px 9px;white-space:nowrap}
+.essential-name{font-size:17px;font-weight:800;color:#0f172a;letter-spacing:-.3px;margin:0 0 7px}
+.essential-desc{font-size:14px;line-height:1.55;color:#475569;margin:0 0 18px;flex:1}
+.essential-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:11px 16px;border-radius:10px;background:#2563eb;color:#ffffff;font-size:14.5px;font-weight:700;text-decoration:none;transition:background .15s ease}
+.essential-btn:hover{background:#1d4ed8;color:#ffffff}
+.essentials-note{text-align:center;font-size:12.5px;color:#94a3b8;margin:20px auto 0;max-width:640px}
+@media (max-width:1023px){
+  .essentials-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .section-essentials{padding:40px 0 4px}
+  .essentials-grid{gap:12px}
+  .essential-card{padding:16px 14px;border-radius:14px}
+  .essential-icon{width:46px;height:46px;border-radius:13px;margin-bottom:11px}
+  .essential-icon svg{width:24px;height:24px}
+  .essential-tag{top:12px;right:10px;font-size:10px;padding:2px 7px}
+  .essential-name{font-size:14.5px}
+  .essential-desc{font-size:12.5px;line-height:1.5;margin-bottom:13px}
+  .essential-btn{min-height:40px;padding:9px 10px;font-size:13px;border-radius:9px}
+  .essentials-note{font-size:11.5px;padding:0 6px}
+}
